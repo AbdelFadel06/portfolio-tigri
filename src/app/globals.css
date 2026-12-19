@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #14232e;
+  --color-ink-soft: #33454f;
+  --color-accent: #1f5e4f;
+  --color-accent-dark: #14423a;
+  --color-muted: #4a5a63;
+  --color-subtle: #66767e;
+  --color-tint: #f2f6f4;
+  --color-tint-soft: #f5f8f7;
+  --color-badge: #e6f0ec;
+  --color-line: #e3eae7;
+  --color-line-strong: #c9d5d1;
+  --color-line-dark: #2b3d48;
+  --color-on-dark: #b8c7c2;
+  --color-on-dark-strong: #dce6e2;
+
+  --container-site: 75rem;
+  /* Largeur à partir de laquelle le menu complet tient sur une ligne */
+  --breakpoint-nav: 70rem;
+
+  --text-eyebrow: 0.8125rem;
+  --tracking-eyebrow: 0.12em;
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), Georgia, serif;
+}
+
+@layer base {
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  /* Pas de défilement de la page derrière le menu mobile */
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+}
+
+@utility site-container {
+  @apply mx-auto w-full max-w-site px-5 md:px-8;
+}
+
+@utility eyebrow {
+  @apply text-eyebrow font-semibold tracking-eyebrow text-accent uppercase;
+}
+
+/* Menu mobile : glisse depuis la droite, à l'ouverture comme à la fermeture */
+.mobile-menu {
+  translate: 100% 0;
+  transition:
+    translate 300ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    display 300ms allow-discrete,
+    overlay 300ms allow-discrete;
+
+  &[open] {
+    translate: 0 0;
+  }
+
+  @starting-style {
+    &[open] {
+      translate: 100% 0;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after,
+  ::backdrop {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
