@@ -1,0 +1,43 @@
+{
+  "Site": {
+    "name": "Stéphania Tigri",
+    "jobTitle": "Gestion de projets | Suivi et évaluation",
+    "description": "Site professionnel de Stéphania Tigri, spécialiste en gestion de projets et suivi-évaluation."
+  },
+  "Navigation": {
+    "main": "Menu principal",
+    "footer": "Pied de page",
+    "skipToContent": "Aller au contenu",
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu",
+    "menu": "Menu",
+    "home": "Accueil",
+    "about": "À propos",
+    "news": "Actualités",
+    "resources": "Ressources",
+    "testimonials": "Témoignages",
+    "contact": "Contact",
+    "privacy": "Politique de confidentialité",
+    "legalNotice": "Mentions légales",
+    "contactMe": "Me contacter"
+  },
+  "LanguageSwitcher": {
+    "label": "Langue",
+    "fr": "FR : version française",
+    "en": "EN : version anglaise",
+    "switchTo": "{current} : langue actuelle. Passer en {target, select, fr {français} other {anglais}}"
+  },
+  "Home": {
+    "welcome": "Bienvenue sur mon espace professionnel",
+    "seeNews": "Voir mes actualités"
+  },
+  "Placeholder": {
+    "message": "Cette page est en préparation."
+  },
+  "NotFound": {
+    "eyebrow": "Erreur 404",
+    "title": "Page introuvable",
+    "message": "Cette page n'existe pas ou a été déplacée.",
+    "backHome": "Retour à l'accueil"
+  }
+}
