@@ -1,14 +1,81 @@
-import { useTranslations } from "next-intl";
-import { getTranslations } from "next-intl/server";
-import { PlaceholderPage } from "@/components/sections/placeholder-page";
+import { getLocale, getTranslations } from "next-intl/server";
+import { TestimonialForm } from "@/components/sections/testimonials/testimonial-form";
+import { PageHeader } from "@/components/ui/page-header";
+import { TestimonialCard } from "@/components/ui/testimonial-card";
+import { Link } from "@/i18n/navigation";
 import { buildMetadata } from "@/lib/metadata";
+import { getTestimonials } from "@/lib/sanity/queries";
+import { submitTestimonial } from "./actions";
 
 export async function generateMetadata() {
-  const t = await getTranslations("Navigation");
-  return buildMetadata({ href: "/temoignages", title: t("testimonials") });
+  const [t, tNav] = await Promise.all([
+    getTranslations("Testimonials"),
+    getTranslations("Navigation"),
+  ]);
+  return buildMetadata({
+    href: "/temoignages",
+    title: tNav("testimonials"),
+    description: t("intro"),
+  });
 }
 
-export default function TestimonialsPage() {
-  const t = useTranslations("Navigation");
-  return <PlaceholderPage title={t("testimonials")} />;
+export default async function TestimonialsPage() {
+  const locale = await getLocale();
+  const [testimonials, t, tNav] = await Promise.all([
+    getTestimonials(locale),
+    getTranslations("Testimonials"),
+    getTranslations("Navigation"),
+  ]);
+
+  return (
+    <>
+      <PageHeader title={tNav("testimonials")} intro={t("intro")} />
+      <section className="site-container pb-12 md:pb-24">
+        {testimonials.length > 0 ? (
+          <ul className="grid gap-5 md:grid-cols-2 md:gap-7">
+            {testimonials.map((testimonial) => (
+              <li key={testimonial._id}>
+                <TestimonialCard testimonial={testimonial} />
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="text-[17px] text-muted">{t("empty")}</p>
+        )}
+      </section>
+      <section id="formulaire" className="scroll-mt-20 bg-tint-soft">
+        <div className="site-container grid gap-8 py-10 md:py-22 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
+          <div className="flex flex-col gap-4">
+            <h2 className="font-serif text-3xl leading-[1.15] font-medium md:text-[42px]">
+              {t("form.title")}
+            </h2>
+            <p className="text-[17px] leading-relaxed text-muted">{t("form.intro")}</p>
+          </div>
+          <TestimonialForm
+            action={submitTestimonial.bind(null, locale)}
+            labels={{
+              name: t("form.name"),
+              role: t("form.role"),
+              organization: t("form.organization"),
+              quote: t("form.quote"),
+              quoteHint: t("form.quoteHint"),
+              submit: t("form.submit"),
+              pending: t("form.pending"),
+              successTitle: t("form.successTitle"),
+            }}
+            consentLabel={t.rich("form.consent", {
+              link: (chunks) => (
+                <Link
+                  href="/confidentialite"
+                  className="text-accent underline underline-offset-4"
+                >
+                  {chunks}
+                </Link>
+              ),
+            })}
+          />
+        </div>
+      </section>
+    </>
+  );
 }

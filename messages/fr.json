@@ -111,6 +111,34 @@
       "copied": "Lien copié"
     }
   },
+  "Testimonials": {
+    "intro": "Les mots de personnes et d'équipes qui ont collaboré avec moi.",
+    "empty": "Aucun témoignage publié pour le moment.",
+    "form": {
+      "title": "Laisser un témoignage",
+      "intro": "Nous avons travaillé ensemble ? Votre retour m'intéresse. Il sera relu avant d'être publié.",
+      "name": "Nom et prénom",
+      "role": "Fonction (facultatif)",
+      "organization": "Structure (facultatif)",
+      "quote": "Votre témoignage",
+      "quoteHint": "Entre 20 et 1 500 caractères.",
+      "consent": "J'accepte que mon nom, ma fonction, ma structure et mon témoignage soient publiés sur ce site. <link>Politique de confidentialité</link>",
+      "submit": "Envoyer mon témoignage",
+      "pending": "Envoi en cours…",
+      "successTitle": "Merci pour votre témoignage !"
+    },
+    "success": "Il a bien été reçu et sera publié après relecture.",
+    "errors": {
+      "form": "Certains champs sont à corriger.",
+      "name": "Indiquez votre nom et votre prénom (100 caractères au maximum).",
+      "tooLong": "Ce texte est trop long : 120 caractères au maximum.",
+      "quoteShort": "Votre témoignage est trop court : 20 caractères au minimum.",
+      "quoteLong": "Votre témoignage est trop long : 1 500 caractères au maximum.",
+      "consent": "Votre accord est nécessaire pour publier le témoignage.",
+      "antiSpam": "La vérification anti-robot n'a pas abouti. Patientez quelques secondes, puis réessayez.",
+      "server": "L'envoi n'a pas fonctionné. Votre texte est conservé : réessayez dans quelques minutes."
+    }
+  },
   "Placeholder": {
     "message": "Cette page est en préparation."
   },
