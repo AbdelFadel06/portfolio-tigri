@@ -8,14 +8,16 @@ import { useAlternates } from "./alternate-links";
 
 /**
  * Page à ouvrir dans une langue : l'adresse fournie par la page (article,
- * catégorie), sinon la même page, sinon la liste des actualités.
+ * catégorie), sinon la même page, sinon la rubrique (/actualites/… → /actualites).
  */
 function useSwitchTarget() {
   const pathname = usePathname();
   const alternates = useAlternates();
   return (locale: Locale): Href =>
     alternates?.[locale] ??
-    (pathname.includes("[") ? "/actualites" : (pathname as StaticPathname));
+    ((pathname.includes("[")
+      ? `/${pathname.split("/")[1]}`
+      : pathname) as StaticPathname);
 }
 
 type Props = {

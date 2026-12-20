@@ -64,12 +64,16 @@
     }
   },
   "Resources": {
+    "intro": "Reports, articles, guides and presentations to read or download.",
+    "empty": "No resources yet.",
+    "filters": "Filter by document type",
+    "all": "All",
     "types": {
       "report": "Report",
       "article": "Article",
       "guide": "Methodology guide",
       "presentation": "Presentation",
-      "other": "Document"
+      "other": "Other document"
     },
     "download": "Download",
     "view": "View",

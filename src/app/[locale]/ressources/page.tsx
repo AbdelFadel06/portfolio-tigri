@@ -1,14 +1,10 @@
-import { useTranslations } from "next-intl";
-import { getTranslations } from "next-intl/server";
-import { PlaceholderPage } from "@/components/sections/placeholder-page";
-import { buildMetadata } from "@/lib/metadata";
+import {
+  getResourceListMetadata,
+  ResourceList,
+} from "@/components/sections/resources/resource-list";
 
-export async function generateMetadata() {
-  const t = await getTranslations("Navigation");
-  return buildMetadata({ href: "/ressources", title: t("resources") });
-}
+export const generateMetadata = () => getResourceListMetadata({});
 
 export default function ResourcesPage() {
-  const t = useTranslations("Navigation");
-  return <PlaceholderPage title={t("resources")} />;
+  return <ResourceList />;
 }
