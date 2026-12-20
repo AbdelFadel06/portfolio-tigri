@@ -1,5 +1,5 @@
 import { useTranslations } from "next-intl";
-import { ResourceRow } from "@/components/ui/resource-row";
+import { FileRow } from "@/components/ui/file-row";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { TextLink } from "@/components/ui/text-link";
 import type { ResourceCard } from "@/lib/sanity/types";
@@ -12,6 +12,7 @@ export function FeaturedResources({
   resources: ResourceCard[];
 }) {
   const t = useTranslations("Home");
+  const tResources = useTranslations("Resources");
 
   return (
     <section className="bg-tint-soft">
@@ -23,7 +24,13 @@ export function FeaturedResources({
         />
         <div className="flex flex-col gap-3.5">
           {resources.map((resource) => (
-            <ResourceRow key={resource._id} resource={resource} />
+            <FileRow
+              key={resource._id}
+              title={resource.title}
+              type={tResources(`types.${resource.resourceType}`)}
+              file={resource.file}
+              downloadable={resource.downloadable}
+            />
           ))}
         </div>
       </div>

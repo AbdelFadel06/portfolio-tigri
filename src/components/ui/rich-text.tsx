@@ -4,6 +4,7 @@ import {
   type PortableTextComponents,
 } from "next-sanity";
 import type { SanityImageSource } from "@sanity/image-url";
+import { getImageSize } from "@/lib/sanity/image";
 import { SanityImage } from "./sanity-image";
 
 const components: PortableTextComponents = {
@@ -52,14 +53,14 @@ const components: PortableTextComponents = {
       value: SanityImageSource & { asset?: unknown; alt?: string; caption?: string };
     }) =>
       value.asset ? (
-        <figure className="flex flex-col gap-2 py-2">
+        <figure className="flex flex-col items-start gap-2 py-2">
           <SanityImage
             image={value}
             alt={value.alt ?? ""}
-            width={1200}
-            height={750}
+            {...getImageSize(value)}
             sizes="(min-width: 768px) 720px, 100vw"
-            className="h-auto w-full rounded-2xl"
+            // Une photo verticale ne dépasse pas la hauteur de l'écran
+            className="h-auto max-h-[80vh] w-auto max-w-full rounded-2xl"
           />
           {value.caption && (
             <figcaption className="text-sm text-subtle">{value.caption}</figcaption>

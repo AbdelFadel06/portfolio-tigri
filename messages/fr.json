@@ -82,6 +82,31 @@
     "education": "Formations",
     "downloadCv": "Télécharger mon CV (PDF)"
   },
+  "News": {
+    "intro": "Missions, ateliers, réflexions et retours d'expérience.",
+    "empty": "Aucune actualité pour le moment.",
+    "filters": "Filtrer par catégorie",
+    "all": "Toutes",
+    "pagination": "Pagination",
+    "previous": "Page précédente",
+    "next": "Page suivante",
+    "page": "Page {page}",
+    "pageTitle": "{title} (page {page})",
+    "backToList": "Toutes les actualités",
+    "gallery": "Photos",
+    "attachments": "Documents joints",
+    "related": "Publications similaires",
+    "share": {
+      "title": "Partager",
+      "whatsapp": "WhatsApp",
+      "linkedin": "LinkedIn",
+      "facebook": "Facebook",
+      "email": "E-mail",
+      "newTab": "Partager sur {network} (nouvel onglet)",
+      "copy": "Copier le lien",
+      "copied": "Lien copié"
+    }
+  },
   "Placeholder": {
     "message": "Cette page est en préparation."
   },

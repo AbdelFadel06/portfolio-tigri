@@ -10,6 +10,11 @@ export const routing = defineRouting({
     "/": "/",
     "/a-propos": { en: "/about" },
     "/actualites": { en: "/news" },
+    "/actualites/page/[page]": { en: "/news/page/[page]" },
+    "/actualites/categorie/[slug]": { en: "/news/category/[slug]" },
+    "/actualites/categorie/[slug]/page/[page]": {
+      en: "/news/category/[slug]/page/[page]",
+    },
     "/actualites/[slug]": { en: "/news/[slug]" },
     "/ressources": { en: "/resources" },
     "/temoignages": { en: "/testimonials" },

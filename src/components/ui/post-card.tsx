@@ -3,7 +3,13 @@ import { Link } from "@/i18n/navigation";
 import type { PostCard as Post } from "@/lib/sanity/types";
 import { SanityImage } from "./sanity-image";
 
-export function PostCard({ post }: { post: Post }) {
+type Props = {
+  post: Post;
+  /** Niveau du titre, selon la place de la carte dans la page */
+  heading?: "h2" | "h3";
+};
+
+export function PostCard({ post, heading: Heading = "h3" }: Props) {
   const format = useFormatter();
 
   return (
@@ -33,7 +39,7 @@ export function PostCard({ post }: { post: Post }) {
             })}
           </time>
         </div>
-        <h3 className="text-[17px] leading-[1.4] font-semibold md:text-[19px]">
+        <Heading className="text-[17px] leading-[1.4] font-semibold md:text-[19px]">
           {/* Le lien couvre toute la carte, mais seul le titre est lu */}
           <Link
             href={{ pathname: "/actualites/[slug]", params: { slug: post.slug } }}
@@ -41,7 +47,7 @@ export function PostCard({ post }: { post: Post }) {
           >
             {post.title}
           </Link>
-        </h3>
+        </Heading>
         {post.excerpt && (
           <p className="line-clamp-3 text-[15px] leading-[1.6] text-muted">
             {post.excerpt}

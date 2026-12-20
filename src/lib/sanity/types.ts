@@ -48,6 +48,23 @@ export type PostCard = {
   coverImage: SanityImage | null;
 };
 
+export type Category = { _id: string; name: string; slug: string };
+
+/** Adresses d'un contenu dans chaque langue ; null s'il n'est pas traduit */
+export type LocalizedSlugs = { fr: string | null; en: string | null };
+
+export type SanityFile = { url: string; extension: string; size: number };
+
+export type Post = Omit<PostCard, "category"> & {
+  category: Category | null;
+  body: PortableTextBlock[] | null;
+  gallery: (SanityImage & { _key: string; caption: string | null })[] | null;
+  attachments: { _key: string; title: string; file: SanityFile | null }[] | null;
+  seo: Seo;
+  translationSlug: string | null;
+  related: PostCard[];
+};
+
 export type ResourceType =
   | "report"
   | "article"
@@ -60,7 +77,7 @@ export type ResourceCard = {
   title: string;
   resourceType: ResourceType;
   downloadable: boolean;
-  file: { url: string; extension: string; size: number };
+  file: SanityFile;
 };
 
 export type Testimonial = {

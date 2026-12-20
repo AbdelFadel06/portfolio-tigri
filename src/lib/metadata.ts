@@ -1,7 +1,9 @@
+import type { SanityImageSource } from "@sanity/image-url";
 import type { Metadata } from "next";
+import type { Locale } from "next-intl";
 import { getLocale } from "next-intl/server";
-import { getPathname } from "@/i18n/navigation";
-import { routing, type StaticPathname } from "@/i18n/routing";
+import { getPathname, type Href } from "@/i18n/navigation";
+import { routing } from "@/i18n/routing";
 import { urlFor } from "./sanity/image";
 import type { Seo } from "./sanity/types";
 import { getSiteIdentity } from "./site-identity";
@@ -9,25 +11,64 @@ import { getSiteIdentity } from "./site-identity";
 export const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 
+type Options = {
+  href: Href;
+  /** Titre de la page ; absent sur l'accueil, qui porte le nom du site */
+  title?: string;
+  description?: string | null;
+  image?: SanityImageSource | null;
+  /** Texte saisi dans le Studio, prioritaire */
+  seo?: Seo;
+  /**
+   * Adresse de la page dans chaque langue. Par défaut, la même page partout ;
+   * null si la page n'existe que dans la langue actuelle.
+   */
+  alternates?: Partial<Record<Locale, Href>> | null;
+  publishedTime?: string;
+};
+
 /** Métadonnées communes : canonical, hreflang (x-default → /fr) et Open Graph. */
 export async function buildMetadata({
   href,
   title,
+  description: pageDescription,
+  image: pageImage,
   seo,
-}: {
-  href: StaticPathname;
-  /** Titre de la page ; absent sur l'accueil, qui porte le nom du site */
-  title?: string;
-  /** Texte saisi dans le Studio, prioritaire */
-  seo?: Seo;
-}): Promise<Metadata> {
+  alternates = { fr: href, en: href },
+  publishedTime,
+}: Options): Promise<Metadata> {
   const locale = await getLocale();
   const site = await getSiteIdentity(locale);
   const url = getPathname({ locale, href });
   const pageTitle = seo?.title || title;
   const homeTitle = site.seo.title || `${site.name} | ${site.jobTitle}`;
-  const description = seo?.description || site.seo.description;
-  const image = seo?.image ?? site.seo.image ?? site.photo;
+  const description = seo?.description || pageDescription || site.seo.description;
+  const image = seo?.image ?? pageImage ?? site.seo.image ?? site.photo;
+  const shared = {
+    siteName: site.name,
+    title: pageTitle || homeTitle,
+    description,
+    url,
+    locale: locale === "fr" ? "fr_FR" : "en_US",
+    ...(image && {
+      images: [
+        {
+          url: urlFor(image).width(1200).height(630).fit("crop").url(),
+          width: 1200,
+          height: 630,
+        },
+      ],
+    }),
+  };
+
+  const languages: Record<string, string> = {};
+  for (const l of routing.locales) {
+    const target = alternates?.[l];
+    if (target) languages[l] = getPathname({ locale: l, href: target });
+  }
+  if (languages[routing.defaultLocale]) {
+    languages["x-default"] = languages[routing.defaultLocale];
+  }
 
   return {
     title: pageTitle
@@ -38,29 +79,10 @@ export async function buildMetadata({
     description,
     alternates: {
       canonical: url,
-      languages: {
-        ...Object.fromEntries(
-          routing.locales.map((l) => [l, getPathname({ locale: l, href })]),
-        ),
-        "x-default": getPathname({ locale: routing.defaultLocale, href }),
-      },
+      ...(alternates && { languages }),
     },
-    openGraph: {
-      type: "website",
-      siteName: site.name,
-      title: pageTitle || homeTitle,
-      description,
-      url,
-      locale: locale === "fr" ? "fr_FR" : "en_US",
-      ...(image && {
-        images: [
-          {
-            url: urlFor(image).width(1200).height(630).fit("crop").url(),
-            width: 1200,
-            height: 630,
-          },
-        ],
-      }),
-    },
+    openGraph: publishedTime
+      ? { type: "article", publishedTime, ...shared }
+      : { type: "website", ...shared },
   };
 }
