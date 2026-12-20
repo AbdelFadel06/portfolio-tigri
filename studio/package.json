@@ -8,7 +8,9 @@
     "build": "sanity build",
     "deploy": "sanity deploy",
     "typecheck": "tsc --noEmit",
-    "validate": "sanity schema validate"
+    "validate": "sanity schema validate",
+    "demo:import": "node demo/content.mjs && sanity datasets import demo/demo.ndjson --dataset production --missing",
+    "demo:remove": "sanity exec demo/remove.mjs --with-user-token"
   },
   "dependencies": {
     "@sanity/document-internationalization": "^7.0.4",
