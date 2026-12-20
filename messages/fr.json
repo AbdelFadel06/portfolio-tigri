@@ -64,12 +64,16 @@
     }
   },
   "Resources": {
+    "intro": "Rapports, articles, guides et supports à consulter ou à télécharger.",
+    "empty": "Aucune ressource pour le moment.",
+    "filters": "Filtrer par type de document",
+    "all": "Toutes",
     "types": {
       "report": "Rapport",
       "article": "Article",
       "guide": "Guide méthodologique",
       "presentation": "Support de présentation",
-      "other": "Document"
+      "other": "Autre document"
     },
     "download": "Télécharger",
     "view": "Consulter",

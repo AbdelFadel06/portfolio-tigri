@@ -17,6 +17,7 @@ export const routing = defineRouting({
     },
     "/actualites/[slug]": { en: "/news/[slug]" },
     "/ressources": { en: "/resources" },
+    "/ressources/type/[type]": { en: "/resources/type/[type]" },
     "/temoignages": { en: "/testimonials" },
     "/contact": "/contact",
     "/confidentialite": { en: "/privacy" },

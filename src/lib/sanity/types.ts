@@ -75,6 +75,9 @@ export type ResourceType =
 export type ResourceCard = {
   _id: string;
   title: string;
+  slug: string;
+  summary: string | null;
+  publishedAt: string;
   resourceType: ResourceType;
   downloadable: boolean;
   file: SanityFile;

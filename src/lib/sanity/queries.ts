@@ -8,6 +8,7 @@ import type {
   LocalizedSlugs,
   Post,
   PostCard,
+  ResourceCard,
   SiteSettings,
 } from "./types";
 
@@ -50,6 +51,9 @@ const postCard = `{
 const resourceCard = `{
   _id,
   title,
+  "slug": slug.current,
+  summary,
+  publishedAt,
   resourceType,
   "downloadable": downloadable != false,
   "file": file.asset->{ url, extension, size }
@@ -148,6 +152,15 @@ export const getCategories = cache((locale: Locale) =>
     }[count > 0] | order(name asc)`,
     { locale },
     ["category", "post"],
+  ),
+);
+
+export const getResources = cache((locale: Locale) =>
+  sanityFetch<ResourceCard[]>(
+    `*[_type == "resource" && language == $locale && defined(file.asset)]
+      | order(publishedAt desc, _createdAt desc)${resourceCard}`,
+    { locale },
+    ["resource"],
   ),
 );
 
