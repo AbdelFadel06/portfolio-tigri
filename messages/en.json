@@ -82,6 +82,31 @@
     "education": "Education",
     "downloadCv": "Download my CV (PDF)"
   },
+  "News": {
+    "intro": "Assignments, workshops, reflections and lessons learned.",
+    "empty": "No news yet.",
+    "filters": "Filter by category",
+    "all": "All",
+    "pagination": "Pagination",
+    "previous": "Previous page",
+    "next": "Next page",
+    "page": "Page {page}",
+    "pageTitle": "{title} (page {page})",
+    "backToList": "All news",
+    "gallery": "Photos",
+    "attachments": "Attachments",
+    "related": "Related posts",
+    "share": {
+      "title": "Share",
+      "whatsapp": "WhatsApp",
+      "linkedin": "LinkedIn",
+      "facebook": "Facebook",
+      "email": "Email",
+      "newTab": "Share on {network} (new tab)",
+      "copy": "Copy link",
+      "copied": "Link copied"
+    }
+  },
   "Placeholder": {
     "message": "This page is being prepared."
   },

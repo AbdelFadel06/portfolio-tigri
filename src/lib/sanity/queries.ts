@@ -1,7 +1,15 @@
 import type { Locale } from "next-intl";
 import { cache } from "react";
 import { sanityFetch } from "./client";
-import type { AboutPage, HomeData, SiteSettings } from "./types";
+import type {
+  AboutPage,
+  Category,
+  HomeData,
+  LocalizedSlugs,
+  Post,
+  PostCard,
+  SiteSettings,
+} from "./types";
 
 /** Champ traduit : langue demandée, sinon français. */
 const t = (field: string) =>
@@ -80,7 +88,7 @@ const homeQuery = `{
     contact{ enabled, ${t("title")}, ${t("text")} },
     ${seo}
   },
-  "posts": *[_type == "post" && language == $locale]
+  "posts": *[_type == "post" && language == $locale && defined(slug.current)]
     | order(publishedAt desc, _createdAt desc)[0...3]${postCard},
   "resources": *[
     _type == "resource" && language == $locale && featured == true && defined(file.asset)
@@ -113,4 +121,89 @@ const aboutQuery = `*[_id == "aboutPage"][0]{
 
 export const getAboutPage = cache((locale: Locale) =>
   sanityFetch<AboutPage>(aboutQuery, { locale }, ["aboutPage"]),
+);
+
+// Sans adresse anglaise, la catégorie garde son adresse française
+const category = `{
+  _id,
+  ${t("name")},
+  "slug": select(
+    $locale == "en" => coalesce(slug.en.current, slug.fr.current),
+    slug.fr.current
+  )
+}`;
+
+/** Catégories ayant au moins une actualité dans cette langue */
+export const getCategories = cache((locale: Locale) =>
+  sanityFetch<(Category & { slugs: LocalizedSlugs; count: number })[]>(
+    `*[_type == "category" && defined(slug.fr.current)]{
+      ...${category},
+      "slugs": {
+        "fr": slug.fr.current,
+        "en": coalesce(slug.en.current, slug.fr.current)
+      },
+      "count": count(*[
+        _type == "post" && language == $locale && category._ref == ^._id
+      ])
+    }[count > 0] | order(name asc)`,
+    { locale },
+    ["category", "post"],
+  ),
+);
+
+export const POSTS_PER_PAGE = 9;
+
+const postFilter = `_type == "post" && language == $locale && defined(slug.current)
+  && ($categoryId == null || category._ref == $categoryId)`;
+
+export const getPosts = cache(
+  (locale: Locale, page: number, categoryId: string | null) =>
+    sanityFetch<{ posts: PostCard[]; total: number }>(
+      `{
+        "posts": *[${postFilter}]
+          | order(publishedAt desc, _createdAt desc)[$start...$end]${postCard},
+        "total": count(*[${postFilter}])
+      }`,
+      {
+        locale,
+        categoryId,
+        start: (page - 1) * POSTS_PER_PAGE,
+        end: page * POSTS_PER_PAGE,
+      },
+      ["post", "category"],
+    ),
+);
+
+export const getPostSlugs = (locale: Locale) =>
+  sanityFetch<string[]>(
+    `*[_type == "post" && language == $locale && defined(slug.current)].slug.current`,
+    { locale },
+    ["post"],
+  );
+
+export const getPost = cache((locale: Locale, slug: string) =>
+  sanityFetch<Post | null>(
+    `*[_type == "post" && language == $locale && slug.current == $slug][0]{
+      _id,
+      title,
+      "slug": slug.current,
+      publishedAt,
+      excerpt,
+      category->${category},
+      coverImage,
+      body,
+      gallery[defined(asset)],
+      attachments[]{ _key, title, "file": file.asset->{ url, extension, size } },
+      seo,
+      "translationSlug": *[
+        _type == "translation.metadata" && references(^._id)
+      ][0].translations[language != $locale][0].value->slug.current,
+      "related": *[
+        _type == "post" && language == $locale && defined(slug.current)
+        && category._ref == ^.category._ref && _id != ^._id
+      ] | order(publishedAt desc)[0...3]${postCard}
+    }`,
+    { locale, slug },
+    ["post", "category", "translation.metadata"],
+  ),
 );
