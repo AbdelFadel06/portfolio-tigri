@@ -1,11 +1,12 @@
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { AlternateLinks } from "@/components/layout/alternate-links";
+import { FilterNav } from "@/components/ui/filter-nav";
+import { PageHeader } from "@/components/ui/page-header";
 import { PostCard } from "@/components/ui/post-card";
 import type { Href } from "@/i18n/navigation";
 import { buildMetadata } from "@/lib/metadata";
 import { getCategories, getPosts, POSTS_PER_PAGE } from "@/lib/sanity/queries";
-import { CategoryFilter } from "./category-filter";
 import { Pagination } from "./pagination";
 
 type Params = {
@@ -92,22 +93,25 @@ export async function NewsList(params: Params) {
   return (
     <>
       {category && <AlternateLinks alternates={getAlternates(category.slugs)} />}
-      <section className="bg-linear-to-b from-tint to-white">
-        <div className="site-container flex flex-col gap-5 pt-10 pb-8 md:pt-24 md:pb-12">
-          {category && <p className="eyebrow">{tNav("news")}</p>}
-          <h1 className="font-serif text-[42px] leading-tight font-medium md:text-6xl">
-            {category?.name ?? tNav("news")}
-          </h1>
-          {!category && (
-            <p className="text-[17px] leading-relaxed text-muted">{t("intro")}</p>
-          )}
-          {categories.length > 1 && (
-            <div className="pt-3">
-              <CategoryFilter categories={categories} activeId={category?._id ?? null} />
-            </div>
-          )}
-        </div>
-      </section>
+      <PageHeader
+        title={category?.name ?? tNav("news")}
+        eyebrow={category && tNav("news")}
+        intro={category ? undefined : t("intro")}
+      >
+        {categories.length > 1 && (
+          <FilterNav
+            label={t("filters")}
+            items={[
+              { name: t("all"), href: getListHref(1), active: !category },
+              ...categories.map(({ _id, name, slug }) => ({
+                name,
+                href: getListHref(1, slug),
+                active: _id === category?._id,
+              })),
+            ]}
+          />
+        )}
+      </PageHeader>
       <section className="site-container flex flex-col gap-10 pb-12 md:gap-14 md:pb-24">
         {posts.length > 0 ? (
           <div className="grid gap-5 md:grid-cols-2 md:gap-7 lg:grid-cols-3">
