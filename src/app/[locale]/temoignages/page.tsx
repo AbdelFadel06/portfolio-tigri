@@ -21,10 +21,11 @@ export async function generateMetadata() {
 
 export default async function TestimonialsPage() {
   const locale = await getLocale();
-  const [testimonials, t, tNav] = await Promise.all([
+  const [testimonials, t, tNav, tForms] = await Promise.all([
     getTestimonials(locale),
     getTranslations("Testimonials"),
     getTranslations("Navigation"),
+    getTranslations("Forms"),
   ]);
 
   return (
@@ -60,7 +61,7 @@ export default async function TestimonialsPage() {
               quote: t("form.quote"),
               quoteHint: t("form.quoteHint"),
               submit: t("form.submit"),
-              pending: t("form.pending"),
+              pending: tForms("pending"),
               successTitle: t("form.successTitle"),
             }}
             consentLabel={t.rich("form.consent", {
