@@ -61,7 +61,9 @@ export function MobileMenu({ links, labels, siteName, footer }: Props) {
           </div>
           <nav aria-label={labels.nav} className="flex flex-col py-6">
             {links.map(({ href, label }) => {
-              const active = pathname === href;
+              // « Actualités » reste active sur un article
+        const active =
+          pathname === href || (href !== "/" && pathname.startsWith(`${href}/`));
               return (
                 <Link
                   key={href}

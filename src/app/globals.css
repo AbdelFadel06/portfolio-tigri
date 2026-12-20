@@ -15,6 +15,9 @@
   --color-line-dark: #2b3d48;
   --color-on-dark: #b8c7c2;
   --color-on-dark-strong: #dce6e2;
+  --color-on-accent: #d3e5de;
+  --color-portrait: #dce8e3;
+  --color-quote: #bfd6cd;
 
   --container-site: 75rem;
   /* Largeur à partir de laquelle le menu complet tient sur une ligne */
@@ -51,6 +54,28 @@
 
 @utility eyebrow {
   @apply text-eyebrow font-semibold tracking-eyebrow text-accent uppercase;
+}
+
+/* Cartes : légère élévation, et zoom de l'image à 1,03 */
+@media (hover: hover) {
+  .card {
+    transition:
+      translate 250ms ease,
+      box-shadow 250ms ease;
+
+    &:hover {
+      translate: 0 -4px;
+      box-shadow: 0 14px 30px rgb(20 35 46 / 0.08);
+    }
+
+    & .card-image {
+      transition: scale 400ms ease;
+    }
+
+    &:hover .card-image {
+      scale: 1.03;
+    }
+  }
 }
 
 /* Menu mobile : glisse depuis la droite, à l'ouverture comme à la fermeture */

@@ -19,7 +19,9 @@
     "contact": "Contact",
     "privacy": "Privacy policy",
     "legalNotice": "Legal notice",
-    "contactMe": "Contact me"
+    "contactMe": "Contact me",
+    "linkedin": "LinkedIn",
+    "facebook": "Facebook"
   },
   "LanguageSwitcher": {
     "label": "Language",
@@ -29,7 +31,56 @@
   },
   "Home": {
     "welcome": "Welcome to my professional space",
-    "seeNews": "See my news"
+    "seeNews": "See my news",
+    "expertise": {
+      "eyebrow": "Areas of expertise",
+      "title": "What I bring to your projects"
+    },
+    "stats": {
+      "label": "Key figures"
+    },
+    "news": {
+      "eyebrow": "News",
+      "title": "My latest posts",
+      "all": "All news"
+    },
+    "resources": {
+      "eyebrow": "Resources",
+      "title": "Documents to explore",
+      "all": "All resources"
+    },
+    "testimonials": {
+      "eyebrow": "Testimonials",
+      "title": "They have worked with me",
+      "previous": "Previous testimonials",
+      "next": "Next testimonials"
+    },
+    "partners": {
+      "title": "Partner organisations"
+    },
+    "contact": {
+      "title": "A project, an assignment, a collaboration?",
+      "text": "Write to me: I will reply as soon as possible."
+    }
+  },
+  "Resources": {
+    "types": {
+      "report": "Report",
+      "article": "Article",
+      "guide": "Methodology guide",
+      "presentation": "Presentation",
+      "other": "Document"
+    },
+    "download": "Download",
+    "view": "View",
+    "downloadLabel": "Download: {title}",
+    "viewLabel": "View: {title} (new tab)"
+  },
+  "About": {
+    "timeline": "My career",
+    "skills": "Skills",
+    "education": "Education",
+    "downloadCv": "Download my CV (PDF)"
   },
   "Placeholder": {
     "message": "This page is being prepared."

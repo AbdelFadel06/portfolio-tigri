@@ -7,6 +7,7 @@ import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { routing } from "@/i18n/routing";
 import { siteUrl } from "@/lib/metadata";
+import { getSiteIdentity } from "@/lib/site-identity";
 import "../globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
@@ -21,10 +22,10 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations("Site");
+  const { name } = await getSiteIdentity(await getLocale());
   return {
     metadataBase: new URL(siteUrl),
-    title: { default: t("name"), template: `%s | ${t("name")}` },
+    title: { default: name, template: `%s | ${name}` },
   };
 }
 

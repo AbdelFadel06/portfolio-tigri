@@ -1,8 +1,6 @@
-import type { AppPathname } from "@/i18n/routing";
-
-// TODO(étape 6) : remplacer par une requête Sanity. Le lien Témoignages reste
-// masqué tant qu'aucun témoignage n'est publié.
-const hasTestimonials = false;
+import type { Locale } from "next-intl";
+import type { StaticPathname } from "@/i18n/routing";
+import { getSiteSettings, hasTestimonials } from "./sanity/queries";
 
 const allItems = [
   { href: "/", key: "home" },
@@ -11,10 +9,19 @@ const allItems = [
   { href: "/ressources", key: "resources" },
   { href: "/temoignages", key: "testimonials" },
   { href: "/contact", key: "contact" },
-] as const satisfies readonly { href: AppPathname; key: string }[];
+] as const satisfies readonly { href: StaticPathname; key: string }[];
 
-export const navItems = allItems.filter(
-  (item) => item.key !== "testimonials" || hasTestimonials,
-);
+/** Accueil et Contact sont toujours visibles ; Témoignages exige un témoignage publié. */
+export async function getNavItems(locale: Locale) {
+  const [settings, withTestimonials] = await Promise.all([
+    getSiteSettings(locale),
+    hasTestimonials(),
+  ]);
+  return allItems.filter(({ key }) => {
+    if (key === "home" || key === "contact") return true;
+    if (key === "testimonials" && !withTestimonials) return false;
+    return settings?.menu?.[key] !== false;
+  });
+}
 
-export type NavLink = { href: AppPathname; label: string };
+export type NavLink = { href: StaticPathname; label: string };

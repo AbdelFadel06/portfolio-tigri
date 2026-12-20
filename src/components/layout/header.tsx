@@ -1,17 +1,21 @@
-import { useLocale, useTranslations } from "next-intl";
+import { getLocale, getTranslations } from "next-intl/server";
 import { ButtonLink } from "@/components/ui/button-link";
 import { Link } from "@/i18n/navigation";
-import { navItems } from "@/lib/nav-items";
+import { getNavItems } from "@/lib/nav-items";
+import { getSiteIdentity } from "@/lib/site-identity";
 import { HeaderShell } from "./header-shell";
 import { LanguageSwitcher, LanguageToggle } from "./language-switcher";
 import { MainNav } from "./main-nav";
 import { MobileMenu } from "./mobile-menu";
 
-export function Header() {
-  const t = useTranslations("Navigation");
-  const tSite = useTranslations("Site");
-  const tLang = useTranslations("LanguageSwitcher");
-  const locale = useLocale();
+export async function Header() {
+  const locale = await getLocale();
+  const [navItems, site, t, tLang] = await Promise.all([
+    getNavItems(locale),
+    getSiteIdentity(locale),
+    getTranslations("Navigation"),
+    getTranslations("LanguageSwitcher"),
+  ]);
 
   const links = navItems.map(({ href, key }) => ({ href, label: t(key) }));
   const switcher = (
@@ -28,7 +32,7 @@ export function Header() {
           href="/"
           className="flex min-h-11 items-center font-serif text-xl font-semibold whitespace-nowrap text-ink nav:text-[22px]"
         >
-          {tSite("name")}
+          {site.name}
         </Link>
         <MainNav label={t("main")} links={links} />
         <div className="hidden items-center gap-4 nav:flex">
@@ -46,14 +50,28 @@ export function Header() {
           />
           <MobileMenu
             links={links}
-            siteName={tSite("name")}
+            siteName={site.name}
             labels={{
               menu: t("menu"),
               open: t("openMenu"),
               close: t("closeMenu"),
               nav: t("main"),
             }}
-            footer={switcher}
+            footer={
+              <div className="flex items-center justify-between gap-4">
+                {switcher}
+                {site.linkedinUrl && (
+                  <a
+                    href={site.linkedinUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-11 items-center font-semibold text-accent"
+                  >
+                    {t("linkedin")}
+                  </a>
+                )}
+              </div>
+            }
           />
         </div>
       </div>

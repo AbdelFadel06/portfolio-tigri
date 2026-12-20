@@ -1,34 +1,84 @@
-import { useTranslations } from "next-intl";
-import { ButtonLink } from "@/components/ui/button-link";
+import { getLocale, getTranslations } from "next-intl/server";
+import { ContactCta } from "@/components/sections/home/contact-cta";
+import { Expertise } from "@/components/sections/home/expertise";
+import { FeaturedResources } from "@/components/sections/home/featured-resources";
+import { Hero } from "@/components/sections/home/hero";
+import { LatestNews } from "@/components/sections/home/latest-news";
+import { Partners } from "@/components/sections/home/partners";
+import { Stats } from "@/components/sections/home/stats";
+import { Testimonials } from "@/components/sections/home/testimonials";
 import { buildMetadata } from "@/lib/metadata";
+import { getHomeData } from "@/lib/sanity/queries";
+import { getSiteIdentity } from "@/lib/site-identity";
 
-export function generateMetadata() {
-  return buildMetadata({ href: "/" });
+export async function generateMetadata() {
+  const { page } = await getHomeData(await getLocale());
+  return buildMetadata({ href: "/", seo: page?.seo });
 }
 
-// Version provisoire : le hero complet et les autres sections arrivent à l'étape 3
-export default function HomePage() {
-  const t = useTranslations("Home");
-  const tSite = useTranslations("Site");
-  const tNav = useTranslations("Navigation");
+/** Une section s'affiche sauf si elle est désactivée dans le Studio. */
+const isOn = (section: { enabled?: boolean } | null | undefined) =>
+  section?.enabled !== false;
+
+export default async function HomePage() {
+  const locale = await getLocale();
+  const [{ page, posts, resources, testimonials }, site, t] = await Promise.all([
+    getHomeData(locale),
+    getSiteIdentity(locale),
+    getTranslations("Home"),
+  ]);
+  const expertise = page?.expertise?.items ?? [];
+  const stats = page?.stats?.items ?? [];
+  const partners = page?.partners?.items ?? [];
 
   return (
-    <section className="bg-linear-to-b from-tint to-white">
-      <div className="site-container flex flex-col gap-5 py-10 md:py-24">
-        <p className="eyebrow">{t("welcome")}</p>
-        <h1 className="font-serif text-[42px] leading-[1.04] font-medium tracking-[-.02em] md:text-[68px]">
-          {tSite("name")}
-        </h1>
-        <p className="text-[17px] font-medium text-ink-soft md:text-[22px]">
-          {tSite("jobTitle")}
-        </p>
-        <div className="flex flex-col gap-3 pt-2 sm:flex-row">
-          <ButtonLink href="/contact">{tNav("contactMe")}</ButtonLink>
-          <ButtonLink href="/actualites" variant="outline">
-            {t("seeNews")} →
-          </ButtonLink>
-        </div>
-      </div>
-    </section>
+    <>
+      {isOn(page?.hero) ? (
+        <Hero
+          welcome={page?.hero?.welcome || t("welcome")}
+          name={site.name}
+          jobTitle={site.jobTitle}
+          intro={page?.hero?.intro}
+          photo={site.photo}
+        />
+      ) : (
+        <h1 className="sr-only">{site.name}</h1>
+      )}
+      {isOn(page?.expertise) && expertise.length > 0 && (
+        <Expertise
+          title={page?.expertise?.title || t("expertise.title")}
+          items={expertise}
+        />
+      )}
+      {/* Chiffres et partenaires : masqués tant qu'ils ne sont pas activés */}
+      {page?.stats?.enabled && stats.length > 0 && <Stats items={stats} />}
+      {isOn(page?.news) && posts.length > 0 && (
+        <LatestNews title={page?.news?.title || t("news.title")} posts={posts} />
+      )}
+      {isOn(page?.resources) && resources.length > 0 && (
+        <FeaturedResources
+          title={page?.resources?.title || t("resources.title")}
+          resources={resources}
+        />
+      )}
+      {isOn(page?.testimonials) && testimonials.length > 0 && (
+        <Testimonials
+          title={page?.testimonials?.title || t("testimonials.title")}
+          testimonials={testimonials}
+        />
+      )}
+      {page?.partners?.enabled && partners.length > 0 && (
+        <Partners
+          title={page.partners.title || t("partners.title")}
+          items={partners}
+        />
+      )}
+      {isOn(page?.contact) && (
+        <ContactCta
+          title={page?.contact?.title || t("contact.title")}
+          text={page?.contact?.text || t("contact.text")}
+        />
+      )}
+    </>
   );
 }

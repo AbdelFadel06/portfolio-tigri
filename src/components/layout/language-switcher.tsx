@@ -3,7 +3,16 @@
 import { useLocale, type Locale } from "next-intl";
 import { Flag } from "@/components/ui/flag";
 import { Link, usePathname } from "@/i18n/navigation";
-import { routing } from "@/i18n/routing";
+import { routing, type StaticPathname } from "@/i18n/routing";
+
+/**
+ * Page à ouvrir dans l'autre langue. Sur un article, la liste des actualités ;
+ * l'étape 4 ajoutera le lien direct vers la traduction.
+ */
+function useSwitchTarget(): StaticPathname {
+  const pathname = usePathname();
+  return pathname === "/actualites/[slug]" ? "/actualites" : pathname;
+}
 
 type Props = {
   /** Nom accessible du groupe de liens */
@@ -16,7 +25,7 @@ type Props = {
 /** Les deux langues côte à côte, la langue active en surbrillance. */
 export function LanguageSwitcher({ label, localeLabels, tone = "light" }: Props) {
   const current = useLocale();
-  const pathname = usePathname();
+  const target = useSwitchTarget();
   const dark = tone === "dark";
 
   return (
@@ -37,7 +46,7 @@ export function LanguageSwitcher({ label, localeLabels, tone = "light" }: Props)
         return (
           <Link
             key={locale}
-            href={pathname}
+            href={target}
             locale={locale}
             hrefLang={locale}
             aria-label={localeLabels[locale]}
@@ -57,12 +66,12 @@ export function LanguageSwitcher({ label, localeLabels, tone = "light" }: Props)
 /** Version mobile : une pastille avec la langue active, qui mène à l'autre langue. */
 export function LanguageToggle({ label }: { label: string }) {
   const current = useLocale();
-  const pathname = usePathname();
+  const target = useSwitchTarget();
   const other = current === "fr" ? "en" : "fr";
 
   return (
     <Link
-      href={pathname}
+      href={target}
       locale={other}
       hrefLang={other}
       aria-label={label}
