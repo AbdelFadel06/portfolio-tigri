@@ -10,6 +10,7 @@ import type {
   PostCard,
   ResourceCard,
   SiteSettings,
+  Testimonial,
 } from "./types";
 
 /** Champ traduit : langue demandée, sinon français. */
@@ -161,6 +162,14 @@ export const getResources = cache((locale: Locale) =>
       | order(publishedAt desc, _createdAt desc)${resourceCard}`,
     { locale },
     ["resource"],
+  ),
+);
+
+export const getTestimonials = cache((locale: Locale) =>
+  sanityFetch<Testimonial[]>(
+    `*[_type == "testimonial"] | order(_createdAt desc)${testimonialCard}`,
+    { locale },
+    ["testimonial"],
   ),
 );
 

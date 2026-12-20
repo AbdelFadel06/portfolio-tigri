@@ -18,6 +18,9 @@
   --color-on-accent: #d3e5de;
   --color-portrait: #dce8e3;
   --color-quote: #bfd6cd;
+  --color-danger: #a3312a;
+  /* Bord des champs : contraste d'au moins 3:1 avec le fond */
+  --color-control: #7d8f89;
 
   --container-site: 75rem;
   /* Largeur à partir de laquelle le menu complet tient sur une ligne */

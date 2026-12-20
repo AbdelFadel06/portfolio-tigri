@@ -111,6 +111,34 @@
       "copied": "Link copied"
     }
   },
+  "Testimonials": {
+    "intro": "Words from people and teams who have worked with me.",
+    "empty": "No testimonials published yet.",
+    "form": {
+      "title": "Leave a testimonial",
+      "intro": "Have we worked together? I would love your feedback. It will be reviewed before being published.",
+      "name": "Full name",
+      "role": "Job title (optional)",
+      "organization": "Organisation (optional)",
+      "quote": "Your testimonial",
+      "quoteHint": "Between 20 and 1,500 characters.",
+      "consent": "I agree that my name, job title, organisation and testimonial may be published on this website. <link>Privacy policy</link>",
+      "submit": "Send my testimonial",
+      "pending": "Sending…",
+      "successTitle": "Thank you for your testimonial!"
+    },
+    "success": "It has been received and will be published after review.",
+    "errors": {
+      "form": "Some fields need to be corrected.",
+      "name": "Please enter your full name (100 characters at most).",
+      "tooLong": "This text is too long: 120 characters at most.",
+      "quoteShort": "Your testimonial is too short: at least 20 characters.",
+      "quoteLong": "Your testimonial is too long: 1,500 characters at most.",
+      "consent": "Your consent is required to publish the testimonial.",
+      "antiSpam": "The anti-robot check did not complete. Wait a few seconds, then try again.",
+      "server": "Sending failed. Your text has been kept: please try again in a few minutes."
+    }
+  },
   "Placeholder": {
     "message": "This page is being prepared."
   },
