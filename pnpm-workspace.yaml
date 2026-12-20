@@ -1,3 +1,6 @@
 ignoredBuiltDependencies:
   - sharp
   - unrs-resolver
+
+# next-sanity déclare le Studio complet comme dépendance ; le site n'en a pas besoin
+autoInstallPeers: false
