@@ -1,0 +1,43 @@
+{
+  "Site": {
+    "name": "Stéphania Tigri",
+    "jobTitle": "Project management | Monitoring and evaluation",
+    "description": "Professional website of Stéphania Tigri, specialist in project management and monitoring and evaluation."
+  },
+  "Navigation": {
+    "main": "Main menu",
+    "footer": "Footer",
+    "skipToContent": "Skip to content",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "menu": "Menu",
+    "home": "Home",
+    "about": "About",
+    "news": "News",
+    "resources": "Resources",
+    "testimonials": "Testimonials",
+    "contact": "Contact",
+    "privacy": "Privacy policy",
+    "legalNotice": "Legal notice",
+    "contactMe": "Contact me"
+  },
+  "LanguageSwitcher": {
+    "label": "Language",
+    "fr": "FR: French version",
+    "en": "EN: English version",
+    "switchTo": "{current}: current language. Switch to {target, select, fr {French} other {English}}"
+  },
+  "Home": {
+    "welcome": "Welcome to my professional space",
+    "seeNews": "See my news"
+  },
+  "Placeholder": {
+    "message": "This page is being prepared."
+  },
+  "NotFound": {
+    "eyebrow": "Error 404",
+    "title": "Page not found",
+    "message": "This page does not exist or has been moved.",
+    "backHome": "Back to home"
+  }
+}
