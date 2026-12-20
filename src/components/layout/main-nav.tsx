@@ -9,7 +9,9 @@ export function MainNav({ label, links }: { label: string; links: NavLink[] }) {
   return (
     <nav aria-label={label} className="hidden gap-7 text-[15px] nav:flex">
       {links.map(({ href, label }) => {
-        const active = pathname === href;
+        // « Actualités » reste active sur un article
+        const active =
+          pathname === href || (href !== "/" && pathname.startsWith(`${href}/`));
         return (
           <Link
             key={href}

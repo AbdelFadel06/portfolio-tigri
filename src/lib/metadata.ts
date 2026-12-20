@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
-import { getLocale, getTranslations } from "next-intl/server";
+import { getLocale } from "next-intl/server";
 import { getPathname } from "@/i18n/navigation";
-import { routing, type AppPathname } from "@/i18n/routing";
+import { routing, type StaticPathname } from "@/i18n/routing";
+import { urlFor } from "./sanity/image";
+import type { Seo } from "./sanity/types";
+import { getSiteIdentity } from "./site-identity";
 
 export const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
@@ -10,20 +13,29 @@ export const siteUrl =
 export async function buildMetadata({
   href,
   title,
-  description,
+  seo,
 }: {
-  href: AppPathname;
+  href: StaticPathname;
+  /** Titre de la page ; absent sur l'accueil, qui porte le nom du site */
   title?: string;
-  description?: string;
+  /** Texte saisi dans le Studio, prioritaire */
+  seo?: Seo;
 }): Promise<Metadata> {
   const locale = await getLocale();
-  const t = await getTranslations("Site");
+  const site = await getSiteIdentity(locale);
   const url = getPathname({ locale, href });
-  const summary = description ?? t("description");
+  const pageTitle = seo?.title || title;
+  const homeTitle = site.seo.title || `${site.name} | ${site.jobTitle}`;
+  const description = seo?.description || site.seo.description;
+  const image = seo?.image ?? site.seo.image ?? site.photo;
 
   return {
-    title,
-    description: summary,
+    title: pageTitle
+      ? href === "/"
+        ? { absolute: pageTitle }
+        : pageTitle
+      : { absolute: homeTitle },
+    description,
     alternates: {
       canonical: url,
       languages: {
@@ -35,11 +47,20 @@ export async function buildMetadata({
     },
     openGraph: {
       type: "website",
-      siteName: t("name"),
-      title: title ?? t("name"),
-      description: summary,
+      siteName: site.name,
+      title: pageTitle || homeTitle,
+      description,
       url,
       locale: locale === "fr" ? "fr_FR" : "en_US",
+      ...(image && {
+        images: [
+          {
+            url: urlFor(image).width(1200).height(630).fit("crop").url(),
+            width: 1200,
+            height: 630,
+          },
+        ],
+      }),
     },
   };
 }

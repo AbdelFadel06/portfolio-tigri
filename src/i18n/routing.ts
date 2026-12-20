@@ -10,6 +10,7 @@ export const routing = defineRouting({
     "/": "/",
     "/a-propos": { en: "/about" },
     "/actualites": { en: "/news" },
+    "/actualites/[slug]": { en: "/news/[slug]" },
     "/ressources": { en: "/resources" },
     "/temoignages": { en: "/testimonials" },
     "/contact": "/contact",
@@ -19,3 +20,6 @@ export const routing = defineRouting({
 });
 
 export type AppPathname = keyof typeof routing.pathnames;
+
+/** Pages sans paramètre dans l'URL */
+export type StaticPathname = Exclude<AppPathname, `${string}[${string}`>;
