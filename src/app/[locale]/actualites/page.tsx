@@ -1,14 +1,7 @@
-import { useTranslations } from "next-intl";
-import { getTranslations } from "next-intl/server";
-import { PlaceholderPage } from "@/components/sections/placeholder-page";
-import { buildMetadata } from "@/lib/metadata";
+import { getNewsListMetadata, NewsList } from "@/components/sections/news/news-list";
 
-export async function generateMetadata() {
-  const t = await getTranslations("Navigation");
-  return buildMetadata({ href: "/actualites", title: t("news") });
-}
+export const generateMetadata = () => getNewsListMetadata({});
 
 export default function NewsPage() {
-  const t = useTranslations("Navigation");
-  return <PlaceholderPage title={t("news")} />;
+  return <NewsList />;
 }
