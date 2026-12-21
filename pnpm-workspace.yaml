@@ -4,3 +4,8 @@ ignoredBuiltDependencies:
 
 # next-sanity déclare le Studio complet comme dépendance ; le site n'en a pas besoin
 autoInstallPeers: false
+
+# Binaires nécessaires au build et au déploiement Cloudflare (OpenNext, wrangler)
+onlyBuiltDependencies:
+  - esbuild
+  - workerd

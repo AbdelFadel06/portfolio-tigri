@@ -25,7 +25,7 @@ export function FeaturedResources({
           </ButtonLink>
         }
       />
-      <div className="grid gap-4 md:gap-6 lg:grid-cols-2">
+      <div data-reveal="stagger" className="grid gap-4 md:gap-6 lg:grid-cols-2">
         {resources.map((resource) => (
           <FileRow
             key={resource._id}

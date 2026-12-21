@@ -17,8 +17,13 @@ export const routing = defineRouting({
     },
     "/actualites/[slug]": { en: "/news/[slug]" },
     "/ressources": { en: "/resources" },
+    "/ressources/page/[page]": { en: "/resources/page/[page]" },
     "/ressources/type/[type]": { en: "/resources/type/[type]" },
+    "/ressources/type/[type]/page/[page]": {
+      en: "/resources/type/[type]/page/[page]",
+    },
     "/temoignages": { en: "/testimonials" },
+    "/temoignages/page/[page]": { en: "/testimonials/page/[page]" },
     "/contact": "/contact",
     "/confidentialite": { en: "/privacy" },
     "/mentions-legales": { en: "/legal-notice" },

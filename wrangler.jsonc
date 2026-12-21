@@ -1,0 +1,25 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "main": ".open-next/worker.js",
+  "name": "stephania-tigri",
+  "compatibility_date": "2026-12-16",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    {
+      // Référence à lui-même, exigée par OpenNext pour la régénération des pages
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "stephania-tigri"
+    }
+  ],
+  // Cache des pages et des étiquettes dans Workers KV (inclus dans le plan
+  // gratuit, contrairement à R2 qui doit être activé dans le tableau de bord)
+  "kv_namespaces": [
+    { "binding": "NEXT_INC_CACHE_KV", "id": "6baca080a1af49e8bfaf4544f9ed0b37" },
+    { "binding": "NEXT_TAG_CACHE_KV", "id": "5d3ad4bed09f4dc08895db077d5deeed" }
+  ],
+  "observability": { "enabled": true }
+}

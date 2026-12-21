@@ -74,7 +74,7 @@
 @utility display {
   font-family: var(--font-display);
   font-weight: 400;
-  line-height: 0.95;
+  line-height: 1.12;
   letter-spacing: var(--tracking-display);
   text-transform: uppercase;
 }
@@ -97,24 +97,46 @@
   width: 100%;
   max-width: var(--container-frame);
   margin-inline: auto;
+}
 
-  &::before {
-    content: "";
-    position: absolute;
-    inset: 0 var(--frame-pad);
-    z-index: -1;
-    display: none;
-    pointer-events: none;
-    background:
-      linear-gradient(to left, var(--color-line) 1px, transparent 1px),
-      linear-gradient(to right, var(--color-line) 1px, transparent 1px) 0 0 /
-        calc(100% / 6) 100%;
-    mask-image: repeating-linear-gradient(to bottom, #000 0 6px, transparent 6px 12px);
-
-    @variant md {
-      display: block;
-    }
+/*
+ * Apparition au défilement (voir reveal-observer.tsx) : fondu et montée de
+ * 20 px. Une animation plutôt qu'une transition, pour ne pas retarder ensuite
+ * le survol des cartes.
+ */
+@keyframes reveal-in {
+  from {
+    opacity: 0;
+    translate: 0 20px;
   }
+}
+
+.reveal-ready [data-reveal]:not([data-reveal="stagger"], [data-revealed]),
+.reveal-ready [data-reveal="stagger"]:not([data-revealed]) > * {
+  opacity: 0;
+}
+
+[data-reveal][data-revealed="in"]:not([data-reveal="stagger"]),
+[data-reveal="stagger"][data-revealed="in"] > * {
+  animation: reveal-in 550ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  animation-delay: var(--reveal-delay, 0ms);
+}
+
+/* Accueil : le contenu monte en cascade au chargement, sans fondu (le texte s'affiche tout de suite) */
+@keyframes rise {
+  from {
+    translate: 0 24px;
+  }
+}
+
+.hero-rise > * {
+  animation: rise 600ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  animation-delay: calc(var(--i, 0) * 80ms);
+}
+
+/* Changement de page : fondu simple, là où le navigateur le permet */
+::view-transition-group(*) {
+  animation-duration: 250ms;
 }
 
 /* Cartes : légère élévation, et zoom de l'image à 1,03 */
@@ -158,11 +180,77 @@
   }
 }
 
+/* Ouverture du menu déroulant des filtres */
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    translate: 0 -6px;
+  }
+}
+details[open] > .filter-menu {
+  animation: menu-in 200ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* Curseur clignotant du texte tapé dans la bande du médaillon */
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+.typing-caret {
+  display: inline-block;
+  width: 1.5px;
+  height: 1em;
+  margin-left: 2px;
+  vertical-align: -0.15em;
+  background: currentColor;
+  animation: caret-blink 1s steps(1) infinite;
+}
+
+/* Médaillon du hero : la bande se déroule, le rond apparaît, une onde part une fois */
+@keyframes medallion-drop {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes medallion-pop {
+  from {
+    opacity: 0;
+    scale: 0.8;
+  }
+}
+@keyframes medallion-ripple {
+  from {
+    opacity: 0.9;
+    scale: 1;
+  }
+  to {
+    opacity: 0;
+    scale: 1.25;
+  }
+}
+.medallion-strip {
+  animation: medallion-drop 600ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+.medallion-photo {
+  animation: medallion-pop 550ms cubic-bezier(0.34, 1.45, 0.5, 1) 380ms backwards;
+}
+.medallion-ripple {
+  opacity: 0;
+  animation: medallion-ripple 600ms ease-out 850ms;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   ::before,
   ::after,
-  ::backdrop {
+  ::backdrop,
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
     animation: none !important;
     transition: none !important;
     scroll-behavior: auto !important;

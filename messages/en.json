@@ -1,8 +1,8 @@
 {
   "Site": {
-    "name": "Stéphania Tigri",
-    "jobTitle": "Project management | Monitoring and evaluation",
-    "description": "Professional website of Stéphania Tigri, specialist in project management and monitoring and evaluation."
+    "name": "Stéphania TIGRI",
+    "jobTitle": "Project Manager",
+    "description": "Professional website of Stéphania TIGRI, specialist in project management and monitoring and evaluation."
   },
   "Navigation": {
     "main": "Main menu",
@@ -35,7 +35,9 @@
     "seeNews": "See my news",
     "expertise": {
       "eyebrow": "Areas of expertise",
-      "title": "What I bring to your projects"
+      "title": "What I bring to your projects",
+      "previous": "Previous area",
+      "next": "Next area"
     },
     "stats": {
       "label": "Key figures"
@@ -69,6 +71,7 @@
     "intro": "Reports, articles, guides and presentations to read or download.",
     "empty": "No resources yet.",
     "filters": "Filter by document type",
+    "filterBy": "Type",
     "all": "All",
     "types": {
       "report": "Report",
@@ -92,12 +95,8 @@
     "intro": "Assignments, workshops, reflections and lessons learned.",
     "empty": "No news yet.",
     "filters": "Filter by category",
+    "filterBy": "Category",
     "all": "All",
-    "pagination": "Pagination",
-    "previous": "Previous page",
-    "next": "Next page",
-    "page": "Page {page}",
-    "pageTitle": "{title} (page {page})",
     "backToList": "All news",
     "gallery": "Photos",
     "attachments": "Attachments",
@@ -176,5 +175,15 @@
     "title": "Page not found",
     "message": "This page does not exist or has been moved.",
     "backHome": "Back to home"
+  },
+  "Pagination": {
+    "label": "Pagination",
+    "previous": "Previous",
+    "next": "Next",
+    "previousLabel": "Previous page",
+    "nextLabel": "Next page",
+    "page": "Page {page}",
+    "status": "Page {page} of {count}",
+    "pageTitle": "{title} (page {page})"
   }
 }

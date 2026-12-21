@@ -129,7 +129,7 @@ export default async function PostPage({ params }: Props) {
                 })}
               </time>
             </div>
-            <h1 className="display text-[40px] leading-[0.98] text-balance md:text-[64px]">
+            <h1 className="display text-[40px] leading-[1.05] text-balance md:text-[64px]">
               <TitleText>{title}</TitleText>
             </h1>
             {post.excerpt && (

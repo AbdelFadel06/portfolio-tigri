@@ -1,8 +1,8 @@
 {
   "Site": {
-    "name": "Stéphania Tigri",
-    "jobTitle": "Gestion de projets | Suivi et évaluation",
-    "description": "Site professionnel de Stéphania Tigri, spécialiste en gestion de projets et suivi-évaluation."
+    "name": "Stéphania TIGRI",
+    "jobTitle": "Gestionnaire de projets",
+    "description": "Site professionnel de Stéphania TIGRI, spécialiste en gestion de projets et suivi-évaluation."
   },
   "Navigation": {
     "main": "Menu principal",
@@ -35,7 +35,9 @@
     "seeNews": "Voir mes actualités",
     "expertise": {
       "eyebrow": "Domaines d'expertise",
-      "title": "Ce que j'apporte à vos projets"
+      "title": "Ce que j'apporte à vos projets",
+      "previous": "Domaine précédent",
+      "next": "Domaine suivant"
     },
     "stats": {
       "label": "Quelques chiffres"
@@ -69,6 +71,7 @@
     "intro": "Rapports, articles, guides et supports à consulter ou à télécharger.",
     "empty": "Aucune ressource pour le moment.",
     "filters": "Filtrer par type de document",
+    "filterBy": "Type",
     "all": "Toutes",
     "types": {
       "report": "Rapport",
@@ -92,12 +95,8 @@
     "intro": "Missions, ateliers, réflexions et retours d'expérience.",
     "empty": "Aucune actualité pour le moment.",
     "filters": "Filtrer par catégorie",
+    "filterBy": "Catégorie",
     "all": "Toutes",
-    "pagination": "Pagination",
-    "previous": "Page précédente",
-    "next": "Page suivante",
-    "page": "Page {page}",
-    "pageTitle": "{title} (page {page})",
     "backToList": "Toutes les actualités",
     "gallery": "Photos",
     "attachments": "Documents joints",
@@ -176,5 +175,15 @@
     "title": "Page introuvable",
     "message": "Cette page n'existe pas ou a été déplacée.",
     "backHome": "Retour à l'accueil"
+  },
+  "Pagination": {
+    "label": "Pagination",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "previousLabel": "Page précédente",
+    "nextLabel": "Page suivante",
+    "page": "Page {page}",
+    "status": "Page {page} sur {count}",
+    "pageTitle": "{title} (page {page})"
   }
 }

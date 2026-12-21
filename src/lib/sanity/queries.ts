@@ -79,7 +79,7 @@ const testimonialCard = `{
 
 const homeQuery = `{
   "page": *[_id == "homePage"][0]{
-    hero{ enabled, ${t("welcome")}, ${t("intro")} },
+    hero{ enabled, ${t("welcome")}, ${t("intro")}, ${t("typedTitles")} },
     expertise{
       enabled,
       ${t("title")},
@@ -174,6 +174,14 @@ export const getTestimonials = cache((locale: Locale) =>
 );
 
 export const POSTS_PER_PAGE = 9;
+export const RESOURCES_PER_PAGE = 8;
+export const TESTIMONIALS_PER_PAGE = 6;
+
+/** Numéro de page lu dans l'URL : la page 1 n'a pas d'adresse /page/1 */
+export const parsePage = (value?: string) => {
+  if (value === undefined) return 1;
+  return /^([2-9]|[1-9]\d{1,3})$/.test(value) ? Number(value) : null;
+};
 
 const postFilter = `_type == "post" && language == $locale && defined(slug.current)
   && ($categoryId == null || category._ref == $categoryId)`;

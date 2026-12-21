@@ -90,7 +90,7 @@ Couleurs :
 
 - Typographie avec `next/font/google` : **Anton** (titres en capitales, utilitaire `display`) et **Inter** (texte, 400–600).
 - Titres terminés par un **point vert** (composant `TitleText`).
-- **Cadre de page** (utilitaire `frame`) : blanc, 1440 px max, sans marge extérieure, lignes verticales en pointillé derrière le contenu. Marge intérieure : 20 px sur mobile, 40 px sur tablette, 48 px sur ordinateur (`site-container`). Sections espacées d'environ 96 px (40 px sur mobile).
+- **Cadre de page** (utilitaire `frame`) : blanc, 1440 px max, sans marge extérieure, sans lignes de fond (les pointillés verticaux ont été retirés à la demande du porteur du projet). Marge intérieure : 20 px sur mobile, 40 px sur tablette, 48 px sur ordinateur (`site-container`). Sections espacées d'environ 96 px (40 px sur mobile).
 - Angles nets pour les cartes et les blocs ; boutons en pilule avec une flèche dans un rond (`ButtonLink`, `buttonClass`).
 - Sur-titres en Anton, capitales, couleur accent (utilitaire `eyebrow`), au-dessus de chaque titre de section.
 - Pas de barres de compétences en pourcentage ni de « récompenses » sans données réelles fournies par la cliente.
@@ -111,7 +111,7 @@ Discrètes et légères : le public a souvent une connexion lente.
 
 ## Composants serveur / client
 
-- Par défaut, tout est Server Component. `'use client'` seulement pour : sélecteur de langue, menu mobile, carrousel, formulaires, animations au défilement.
+- Par défaut, tout est Server Component. `'use client'` seulement pour : sélecteur de langue, menu mobile, menu déroulant des filtres, carrousel, formulaires, animations au défilement.
 - Les requêtes Sanity se font côté serveur, avec des tags de cache (`post`, `resource`, `testimonial`, `homePage`…).
 - Le webhook Sanity appelle `POST /api/revalidate` (secret vérifié) qui lance `revalidateTag`.
 
@@ -163,7 +163,7 @@ Ne jamais committer `.env*` (sauf `.env.example` sans valeurs). Ne jamais affich
 
 1. Avance **étape par étape** selon l'ordre de développement du cahier technique (section 8). Une étape = une branche et une série de commits cohérents.
 2. Avant une étape, annonce en quelques lignes ce que tu vas faire et les fichiers concernés.
-3. Ne crée jamais de faux contenu (faux témoignages, faux chiffres, fausses actualités). Les contenus de démonstration dans Sanity sont marqués `[EXEMPLE]`.
+3. Ne crée jamais de faux contenu (faux témoignages, faux chiffres, fausses actualités) en dehors des contenus de démonstration. Ceux-ci (`studio/demo`, identifiants `exemple-…`) ne portent plus de mention `[EXEMPLE]` à la demande du porteur du projet, décrivent un parcours de 4 à 5 ans, et doivent être retirés (`pnpm demo:remove`) ou remplacés avant la mise en ligne.
 4. Commits courts en anglais au format Conventional Commits (`feat:`, `fix:`, `chore:`…). Ne pousse pas et n'ouvre pas de PR sans qu'on te le demande.
 5. Pas de nouvelle dépendance sans expliquer pourquoi.
 6. Teste à 375 px, 768 px et 1280 px de large, dans les deux langues.

@@ -1,6 +1,17 @@
 import type { Testimonial } from "@/lib/sanity/types";
 import { SanityImage } from "./sanity-image";
 
+/** « Aïcha D. » → « AD » : deux lettres au plus, pour l'avatar */
+function getInitials(name: string) {
+  return name
+    .split(/\s+/)
+    .map((word) => word.match(/\p{L}/u)?.[0] ?? "")
+    .filter(Boolean)
+    .slice(0, 2)
+    .join("")
+    .toUpperCase();
+}
+
 export function TestimonialCard({ testimonial }: { testimonial: Testimonial }) {
   const { name, role, organization, photo, quote, quoteLanguage } = testimonial;
 
@@ -16,15 +27,22 @@ export function TestimonialCard({ testimonial }: { testimonial: Testimonial }) {
         {quote}
       </blockquote>
       <figcaption className="mt-auto flex items-center gap-4 border-t border-line pt-6">
-        {photo && (
+        {photo ? (
           <SanityImage
             image={photo}
             alt=""
             width={112}
             height={112}
             sizes="56px"
-            className="size-14 object-cover"
+            className="size-14 shrink-0 rounded-full object-cover"
           />
+        ) : (
+          <span
+            aria-hidden="true"
+            className="display flex size-14 shrink-0 items-center justify-center rounded-full bg-accent text-[22px] text-white"
+          >
+            {getInitials(name)}
+          </span>
         )}
         <div className="flex flex-col gap-1">
           <p className="display text-[22px]">{name}</p>

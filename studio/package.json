@@ -9,7 +9,7 @@
     "deploy": "sanity deploy",
     "typecheck": "tsc --noEmit",
     "validate": "sanity schema validate",
-    "demo:import": "node demo/content.mjs && sanity datasets import demo/demo.ndjson --dataset production --missing",
+    "demo:import": "node demo/content.mjs && sanity datasets import demo/demo.ndjson --dataset production --replace",
     "demo:remove": "sanity exec demo/remove.mjs --with-user-token"
   },
   "dependencies": {

@@ -18,7 +18,7 @@ export function LatestNews({ title, posts }: { title: string; posts: Post[] }) {
           </ButtonLink>
         }
       />
-      <div className="grid gap-4 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
+      <div data-reveal="stagger" className="grid gap-4 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
         {posts.map((post) => (
           <PostCard key={post._id} post={post} />
         ))}
