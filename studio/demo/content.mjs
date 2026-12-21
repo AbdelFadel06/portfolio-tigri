@@ -82,7 +82,7 @@ const siteSettings = {
   ),
   photo: {
     _type: "localizedImage",
-    _sanityAsset: asset("image", "photo-stephania.png"),
+    _sanityAsset: asset("image", "photo-stephania.webp"),
     alt: str("Portrait de Stéphania Tigri", "Portrait of Stéphania Tigri"),
   },
   menu: { about: true, news: true, resources: true, testimonials: true },

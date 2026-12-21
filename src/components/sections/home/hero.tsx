@@ -20,15 +20,28 @@ function Seal({ text }: { text: string }) {
   // Un titre court est écrit deux fois, pour faire le tour sans trop d'espace
   const ring = label.length < 30 ? `${label} · ${label} · ` : `${label} · `;
   return (
-    <svg viewBox="0 0 160 160" aria-hidden="true" className="size-36 lg:size-40">
-      <circle cx="80" cy="80" r="78" className="fill-accent stroke-white stroke-4" />
+    <svg
+      viewBox="0 0 160 160"
+      aria-hidden="true"
+      className="size-36 lg:size-40"
+    >
+      <circle
+        cx="80"
+        cy="80"
+        r="78"
+        className="fill-accent stroke-white stroke-4"
+      />
       <path
         id="seal-path"
         fill="none"
         d={`M80,80 m-${radius},0 a${radius},${radius} 0 1,1 ${radius * 2},0 a${radius},${radius} 0 1,1 -${radius * 2},0`}
       />
       <text className="fill-white text-[11px] font-semibold tracking-[.08em] uppercase">
-        <textPath href="#seal-path" textLength={2 * Math.PI * radius} lengthAdjust="spacing">
+        <textPath
+          href="#seal-path"
+          textLength={2 * Math.PI * radius}
+          lengthAdjust="spacing"
+        >
           {ring}
         </textPath>
       </text>
@@ -50,6 +63,11 @@ export function Hero({ welcome, name, jobTitle, intro, photo }: Props) {
       <section className="relative isolate overflow-hidden bg-accent-dark text-white">
         {photo && (
           <div className="relative md:absolute md:inset-y-0 md:right-0 md:w-1/2">
+            {/* Halo clair derrière le visage, pour détacher la photo du fond */}
+            <div
+              aria-hidden="true"
+              className="absolute inset-x-0 top-0 h-3/4 bg-[radial-gradient(closest-side,--theme(--color-accent/70%),transparent)]"
+            />
             <SanityImage
               image={photo}
               alt={photo.alt ?? name}
@@ -57,7 +75,7 @@ export function Hero({ welcome, name, jobTitle, intro, photo }: Props) {
               height={1053}
               sizes="(min-width: 768px) 50vw, 100vw"
               preload
-              className="aspect-square w-full object-contain object-bottom md:aspect-auto md:h-full"
+              className="relative h-auto w-full md:h-full md:object-contain md:object-bottom md:mask-l-from-85% md:mask-l-to-100%"
             />
             {/* Fondu vers le vert en bas de la photo, sur mobile, où le texte suit */}
             <div className="absolute inset-0 bg-linear-to-t from-accent-dark via-transparent via-30% to-transparent md:hidden" />
@@ -65,19 +83,29 @@ export function Hero({ welcome, name, jobTitle, intro, photo }: Props) {
         )}
         <div className="hero-rise site-container relative flex flex-col gap-6 pt-2 pb-10 md:min-h-[38rem] md:justify-end md:gap-8 md:py-16 lg:min-h-[44rem]">
           <p className="eyebrow text-accent-bright">{welcome}</p>
-          <h1 style={{ "--i": 1 } as CSSProperties} className="display pt-[0.12em] text-[clamp(4rem,18vw,11.5rem)] leading-[0.86] md:text-[min(10vw,9rem)]">
+          <h1
+            style={{ "--i": 1 } as CSSProperties}
+            className="display pt-[0.12em] text-[clamp(4rem,18vw,11.5rem)] leading-[0.86] md:text-[min(10vw,9rem)]"
+          >
             {words.map((word, index) => (
               <span key={index} className="block">
                 {index === words.length - 1 ? (
-                  <TitleText dotClassName="text-accent-bright">{word}</TitleText>
+                  <TitleText dotClassName="text-accent-bright">
+                    {word}
+                  </TitleText>
                 ) : (
                   word
                 )}
               </span>
             ))}
           </h1>
-          <div style={{ "--i": 2 } as CSSProperties} className="flex flex-col gap-5 md:max-w-[46%] md:gap-6">
-            <p className="text-sm font-semibold tracking-[.1em] uppercase">{jobTitle}</p>
+          <div
+            style={{ "--i": 2 } as CSSProperties}
+            className="flex flex-col gap-5 md:max-w-[46%] md:gap-6"
+          >
+            <p className="text-sm font-semibold tracking-[.1em] uppercase">
+              {jobTitle}
+            </p>
             {intro && (
               <p className="text-[15px] leading-[1.7] whitespace-pre-line text-on-accent md:text-[17px]">
                 {intro}
