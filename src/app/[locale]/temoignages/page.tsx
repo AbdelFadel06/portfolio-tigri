@@ -1,5 +1,6 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { TestimonialForm } from "@/components/sections/testimonials/testimonial-form";
+import { BreadcrumbJsonLd } from "@/components/seo/json-ld";
 import { PageHeader } from "@/components/ui/page-header";
 import { TestimonialCard } from "@/components/ui/testimonial-card";
 import { Link } from "@/i18n/navigation";
@@ -30,6 +31,7 @@ export default async function TestimonialsPage() {
 
   return (
     <>
+      <BreadcrumbJsonLd items={[{ name: tNav("testimonials"), href: "/temoignages" }]} />
       <PageHeader title={tNav("testimonials")} intro={t("intro")} />
       <section className="site-container pb-12 md:pb-24">
         {testimonials.length > 0 ? (

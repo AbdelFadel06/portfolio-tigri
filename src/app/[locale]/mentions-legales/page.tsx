@@ -5,7 +5,12 @@ import { buildMetadata } from "@/lib/metadata";
 
 export async function generateMetadata() {
   const t = await getTranslations("Navigation");
-  return buildMetadata({ href: "/mentions-legales", title: t("legalNotice") });
+  return buildMetadata({
+    href: "/mentions-legales",
+    title: t("legalNotice"),
+    // Page provisoire : hors des moteurs de recherche jusqu'à sa rédaction
+    noindex: true,
+  });
 }
 
 export default function LegalNoticePage() {

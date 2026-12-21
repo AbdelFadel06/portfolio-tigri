@@ -1,6 +1,7 @@
 import { Download } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { PlaceholderPage } from "@/components/sections/placeholder-page";
+import { BreadcrumbJsonLd } from "@/components/seo/json-ld";
 import { RichText } from "@/components/ui/rich-text";
 import { buildMetadata } from "@/lib/metadata";
 import { getAboutPage } from "@/lib/sanity/queries";
@@ -10,7 +11,13 @@ export async function generateMetadata() {
     getAboutPage(await getLocale()),
     getTranslations("Navigation"),
   ]);
-  return buildMetadata({ href: "/a-propos", title: t("about"), seo: page?.seo });
+  // Tant que la page n'est pas remplie, elle reste hors des moteurs de recherche
+  return buildMetadata({
+    href: "/a-propos",
+    title: t("about"),
+    seo: page?.seo,
+    noindex: !page,
+  });
 }
 
 const sectionTitle = "font-serif text-3xl leading-tight font-medium md:text-[42px]";
@@ -27,6 +34,7 @@ export default async function AboutPage() {
 
   return (
     <>
+      <BreadcrumbJsonLd items={[{ name: tNav("about"), href: "/a-propos" }]} />
       <section className="bg-linear-to-b from-tint to-white">
         <div className="site-container flex flex-col gap-8 py-10 md:py-24">
           <h1 className="font-serif text-[42px] leading-tight font-medium md:text-6xl">

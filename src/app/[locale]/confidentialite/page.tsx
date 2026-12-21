@@ -5,7 +5,12 @@ import { buildMetadata } from "@/lib/metadata";
 
 export async function generateMetadata() {
   const t = await getTranslations("Navigation");
-  return buildMetadata({ href: "/confidentialite", title: t("privacy") });
+  return buildMetadata({
+    href: "/confidentialite",
+    title: t("privacy"),
+    // Page provisoire : hors des moteurs de recherche jusqu'à sa rédaction
+    noindex: true,
+  });
 }
 
 export default function PrivacyPage() {

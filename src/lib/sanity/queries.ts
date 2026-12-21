@@ -203,10 +203,27 @@ export const getPostSlugs = (locale: Locale) =>
     ["post"],
   );
 
+/** Tout ce que le plan du site doit lister, en une requête */
+export const getSitemapData = () =>
+  sanityFetch<{
+    posts: { _id: string; language: Locale; slug: string; _updatedAt: string }[];
+    translations: { ids: string[] }[];
+  }>(
+    `{
+      "posts": *[_type == "post" && defined(slug.current) && language in ["fr", "en"]]{
+        _id, language, "slug": slug.current, _updatedAt
+      },
+      "translations": *[_type == "translation.metadata"]{ "ids": translations[].value._ref }
+    }`,
+    {},
+    ["post", "translation.metadata"],
+  );
+
 export const getPost = cache((locale: Locale, slug: string) =>
   sanityFetch<Post | null>(
     `*[_type == "post" && language == $locale && slug.current == $slug][0]{
       _id,
+      _updatedAt,
       title,
       "slug": slug.current,
       publishedAt,

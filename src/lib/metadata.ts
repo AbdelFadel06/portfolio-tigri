@@ -11,6 +11,10 @@ import { getSiteIdentity } from "./site-identity";
 export const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 
+/** Adresse complète d'une page, pour le plan du site et les données structurées */
+export const absoluteUrl = (locale: Locale, href: Href) =>
+  new URL(getPathname({ locale, href }), siteUrl).href;
+
 type Options = {
   href: Href;
   /** Titre de la page ; absent sur l'accueil, qui porte le nom du site */
@@ -25,6 +29,8 @@ type Options = {
    */
   alternates?: Partial<Record<Locale, Href>> | null;
   publishedTime?: string;
+  /** Page provisoire : les moteurs de recherche ne doivent pas la garder */
+  noindex?: boolean;
 };
 
 /** Métadonnées communes : canonical, hreflang (x-default → /fr) et Open Graph. */
@@ -36,6 +42,7 @@ export async function buildMetadata({
   seo,
   alternates = { fr: href, en: href },
   publishedTime,
+  noindex,
 }: Options): Promise<Metadata> {
   const locale = await getLocale();
   const site = await getSiteIdentity(locale);
@@ -84,5 +91,7 @@ export async function buildMetadata({
     openGraph: publishedTime
       ? { type: "article", publishedTime, ...shared }
       : { type: "website", ...shared },
+    ...(image && { twitter: { card: "summary_large_image" } }),
+    ...(noindex && { robots: { index: false } }),
   };
 }

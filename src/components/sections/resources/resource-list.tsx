@@ -3,6 +3,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { AlternateLinks } from "@/components/layout/alternate-links";
 import { FileRow } from "@/components/ui/file-row";
 import { FilterNav } from "@/components/ui/filter-nav";
+import { BreadcrumbJsonLd } from "@/components/seo/json-ld";
 import { PageHeader } from "@/components/ui/page-header";
 import type { Href } from "@/i18n/navigation";
 import { buildMetadata } from "@/lib/metadata";
@@ -87,6 +88,19 @@ export async function ResourceList(params: Params) {
       {activeType && translated && (
         <AlternateLinks alternates={getAlternates(activeType)} />
       )}
+      <BreadcrumbJsonLd
+        items={[
+          { name: tNav("resources"), href: "/ressources" },
+          ...(activeType
+            ? [
+                {
+                  name: t(`types.${activeType}`),
+                  href: getTypeHref(resourceTypeSlugs[activeType][locale]),
+                },
+              ]
+            : []),
+        ]}
+      />
       <PageHeader
         title={activeType ? t(`types.${activeType}`) : tNav("resources")}
         eyebrow={activeType && tNav("resources")}
