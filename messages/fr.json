@@ -1,7 +1,7 @@
 {
   "Site": {
     "name": "Stéphania Tigri",
-    "jobTitle": "Gestion de projets | Suivi et évaluation",
+    "jobTitle": "Gestionnaire de projets",
     "description": "Site professionnel de Stéphania Tigri, spécialiste en gestion de projets et suivi-évaluation."
   },
   "Navigation": {
@@ -35,7 +35,9 @@
     "seeNews": "Voir mes actualités",
     "expertise": {
       "eyebrow": "Domaines d'expertise",
-      "title": "Ce que j'apporte à vos projets"
+      "title": "Ce que j'apporte à vos projets",
+      "previous": "Domaine précédent",
+      "next": "Domaine suivant"
     },
     "stats": {
       "label": "Quelques chiffres"

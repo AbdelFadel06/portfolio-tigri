@@ -1,4 +1,5 @@
 import { useTranslations } from "next-intl";
+import type { CSSProperties } from "react";
 import { ButtonLink } from "@/components/ui/button-link";
 import { SanityImage } from "@/components/ui/sanity-image";
 import { TitleText } from "@/components/ui/title-text";
@@ -15,6 +16,9 @@ type Props = {
 /** Sceau rond : le titre professionnel écrit en cercle autour d'une étoile. */
 function Seal({ text }: { text: string }) {
   const radius = 56;
+  const label = text.replace(/\s*\|\s*/g, " · ");
+  // Un titre court est écrit deux fois, pour faire le tour sans trop d'espace
+  const ring = label.length < 30 ? `${label} · ${label} · ` : `${label} · `;
   return (
     <svg viewBox="0 0 160 160" aria-hidden="true" className="size-36 lg:size-40">
       <circle cx="80" cy="80" r="78" className="fill-accent stroke-white stroke-4" />
@@ -25,7 +29,7 @@ function Seal({ text }: { text: string }) {
       />
       <text className="fill-white text-[11px] font-semibold tracking-[.08em] uppercase">
         <textPath href="#seal-path" textLength={2 * Math.PI * radius} lengthAdjust="spacing">
-          {`${text.replace(/\s*\|\s*/g, " · ")} · `}
+          {ring}
         </textPath>
       </text>
       <path
@@ -50,18 +54,18 @@ export function Hero({ welcome, name, jobTitle, intro, photo }: Props) {
               image={photo}
               alt={photo.alt ?? name}
               width={960}
-              height={1200}
+              height={1053}
               sizes="(min-width: 768px) 50vw, 100vw"
               preload
-              className="aspect-square w-full object-cover md:aspect-auto md:h-full"
+              className="aspect-square w-full object-contain object-bottom md:aspect-auto md:h-full"
             />
-            {/* Fondu vers le vert : le nom reste lisible là où il chevauche la photo */}
-            <div className="absolute inset-0 bg-linear-to-t from-accent-dark via-transparent to-transparent md:bg-linear-to-r md:via-accent-dark/30" />
+            {/* Fondu vers le vert en bas de la photo, sur mobile, où le texte suit */}
+            <div className="absolute inset-0 bg-linear-to-t from-accent-dark via-transparent via-30% to-transparent md:hidden" />
           </div>
         )}
-        <div className="site-container relative flex flex-col gap-6 pt-2 pb-10 md:min-h-[38rem] md:justify-end md:gap-8 md:py-16 lg:min-h-[44rem]">
+        <div className="hero-rise site-container relative flex flex-col gap-6 pt-2 pb-10 md:min-h-[38rem] md:justify-end md:gap-8 md:py-16 lg:min-h-[44rem]">
           <p className="eyebrow text-accent-bright">{welcome}</p>
-          <h1 className="display pt-[0.12em] text-[clamp(4rem,18vw,11.5rem)] leading-[0.86]">
+          <h1 style={{ "--i": 1 } as CSSProperties} className="display pt-[0.12em] text-[clamp(4rem,18vw,11.5rem)] leading-[0.86] md:text-[min(10vw,9rem)]">
             {words.map((word, index) => (
               <span key={index} className="block">
                 {index === words.length - 1 ? (
@@ -72,7 +76,7 @@ export function Hero({ welcome, name, jobTitle, intro, photo }: Props) {
               </span>
             ))}
           </h1>
-          <div className="flex flex-col gap-5 md:max-w-[46%] md:gap-6">
+          <div style={{ "--i": 2 } as CSSProperties} className="flex flex-col gap-5 md:max-w-[46%] md:gap-6">
             <p className="text-sm font-semibold tracking-[.1em] uppercase">{jobTitle}</p>
             {intro && (
               <p className="text-[15px] leading-[1.7] whitespace-pre-line text-on-accent md:text-[17px]">
@@ -88,7 +92,7 @@ export function Hero({ welcome, name, jobTitle, intro, photo }: Props) {
           </div>
         </div>
       </section>
-      <div className="absolute right-[8%] bottom-0 z-1 hidden translate-y-1/2 md:block">
+      <div className="absolute bottom-0 left-1/2 z-1 hidden -translate-x-1/2 translate-y-1/2 md:block">
         <Seal text={jobTitle} />
       </div>
     </div>

@@ -1,7 +1,7 @@
 {
   "Site": {
     "name": "Stéphania Tigri",
-    "jobTitle": "Project management | Monitoring and evaluation",
+    "jobTitle": "Project Manager",
     "description": "Professional website of Stéphania Tigri, specialist in project management and monitoring and evaluation."
   },
   "Navigation": {
@@ -35,7 +35,9 @@
     "seeNews": "See my news",
     "expertise": {
       "eyebrow": "Areas of expertise",
-      "title": "What I bring to your projects"
+      "title": "What I bring to your projects",
+      "previous": "Previous area",
+      "next": "Next area"
     },
     "stats": {
       "label": "Key figures"
