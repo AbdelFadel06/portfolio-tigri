@@ -129,8 +129,8 @@ const homePage = {
       "Welcome to my professional space",
     ),
     typedTitles: text(
-      "Gestionnaire de projets\nSuivi-évaluatrice",
-      "Project Manager\nM&E Specialist",
+      "Gestionnaire de projets\nChargée de suivi-évaluation",
+      "Project Manager\nM&E Officer",
     ),
     intro: text(
       `J'accompagne des ONG, des institutions publiques et des organisations communautaires d'Afrique de l'Ouest dans la conduite de leurs projets et la mesure de leurs résultats.`,

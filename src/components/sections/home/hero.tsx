@@ -17,11 +17,13 @@ type Props = {
 
 
 /** Sceau rond : le titre professionnel écrit en cercle autour d'une étoile. */
-function Seal({ text }: { text: string }) {
-  const radius = 56;
-  const label = text.replace(/\s*\|\s*/g, " · ");
+function Seal({ titles }: { titles: string[] }) {
+  const radius = 60;
+  const label = titles.join(" · ");
   // Un titre court est écrit deux fois, pour faire le tour sans trop d'espace
-  const ring = label.length < 30 ? `${label} · ${label} · ` : `${label} · `;
+  const ring = label.length < 24 ? `${label} · ${label} · ` : `${label} · `;
+  // Taille de lettre qui fait tenir tout le texte sur le cercle, 13 px au plus
+  const fontSize = Math.min(13, (2 * Math.PI * radius) / (ring.length * 0.72));
   return (
     <svg
       viewBox="0 0 160 160"
@@ -39,7 +41,10 @@ function Seal({ text }: { text: string }) {
         fill="none"
         d={`M80,80 m-${radius},0 a${radius},${radius} 0 1,1 ${radius * 2},0 a${radius},${radius} 0 1,1 -${radius * 2},0`}
       />
-      <text className="fill-white text-[11px] font-semibold tracking-[.08em] uppercase">
+      <text
+        style={{ fontSize }}
+        className="fill-white font-semibold tracking-[.04em] uppercase"
+      >
         <textPath
           href="#seal-path"
           textLength={2 * Math.PI * radius}
@@ -75,7 +80,7 @@ function Medallion({
       <div className="flex min-h-16 flex-1 items-center justify-center py-2 md:min-h-24 md:py-4">
         <TypingText
           texts={titles}
-          className="block min-h-[2lh] text-center text-[10.5px] leading-snug font-bold tracking-[.08em] text-white uppercase md:min-h-[1lh] md:text-[13px] lg:text-[15px]"
+          className="block min-h-[2lh] text-center text-[10.5px] leading-snug font-bold tracking-[.06em] text-white uppercase md:min-h-[1lh] md:text-xs lg:text-sm"
         />
       </div>
       <div className="medallion-photo relative">
@@ -110,10 +115,11 @@ export function Hero({
   const t = useTranslations("Home");
   const tNav = useTranslations("Navigation");
   const words = name.trim().split(/\s+/);
-  const titles = typedTitles
+  const typed = typedTitles
     ?.split("\n")
     .map((line) => line.trim())
     .filter(Boolean);
+  const titles = typed?.length ? typed : [jobTitle];
 
   return (
     <div className="relative">
@@ -143,7 +149,7 @@ export function Hero({
               <Medallion
                 photo={photo}
                 alt={photo.alt ?? name}
-                titles={titles?.length ? titles : [jobTitle]}
+                titles={titles}
               />
             </div>
           )}
@@ -171,7 +177,7 @@ export function Hero({
         </div>
       </section>
       <div className="absolute right-(--frame-pad) bottom-0 z-1 hidden translate-y-1/4 md:block">
-        <Seal text={jobTitle} />
+        <Seal titles={titles} />
       </div>
     </div>
   );
