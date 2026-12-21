@@ -97,24 +97,6 @@
   width: 100%;
   max-width: var(--container-frame);
   margin-inline: auto;
-
-  &::before {
-    content: "";
-    position: absolute;
-    inset: 0 var(--frame-pad);
-    z-index: -1;
-    display: none;
-    pointer-events: none;
-    background:
-      linear-gradient(to left, var(--color-line) 1px, transparent 1px),
-      linear-gradient(to right, var(--color-line) 1px, transparent 1px) 0 0 /
-        calc(100% / 6) 100%;
-    mask-image: repeating-linear-gradient(to bottom, #000 0 6px, transparent 6px 12px);
-
-    @variant md {
-      display: block;
-    }
-  }
 }
 
 /*
