@@ -560,6 +560,7 @@ const testimonials = [
     "Réseau d'ONG, Burkina Faso",
     "fr",
     "Une formation concrète, construite à partir de nos propres projets. Les outils sont toujours utilisés un an après.",
+    "Practical training, built around our own projects. We are still using the tools a year later.",
   ],
 ].map(([id, name, role, organization, originalLanguage, quote, translatedQuote]) => ({
   _id: `exemple-temoignage-${id}`,
