@@ -227,7 +227,7 @@ const aboutPage = {
   _type: "aboutPage",
   presentation: rich(
     blocks(
-      `Spécialiste en gestion de projets et en suivi-évaluation, j'interviens depuis cinq ans auprès d'organisations qui agissent pour l'éducation, la santé, l'agriculture et l'accès à l'eau en Afrique de l'Ouest.`,
+      `Je suis Stéphania Tigri, spécialiste en gestion de projets et en suivi-évaluation. Depuis cinq ans, j'interviens auprès d'organisations qui agissent pour l'éducation, la santé, l'agriculture et l'accès à l'eau en Afrique de l'Ouest.`,
       "Mon rôle : aider les équipes à clarifier ce qu'elles veulent changer, à suivre leurs progrès avec des données fiables et à en tirer des décisions utiles.",
       "## Ma façon de travailler",
       "- Partir du terrain, avec les communautés et les équipes locales.",
@@ -235,7 +235,7 @@ const aboutPage = {
       "- Transmettre les outils pour que le suivi continue après la mission.",
     ),
     blocks(
-      `A specialist in project management and in monitoring and evaluation, I have worked for five years with organisations active in education, health, agriculture and water access in West Africa.`,
+      `I am Stéphania Tigri, a specialist in project management and in monitoring and evaluation. For five years, I have worked with organisations active in education, health, agriculture and water access in West Africa.`,
       "My role: helping teams clarify what they want to change, track their progress with reliable data and turn it into useful decisions.",
       "## How I work",
       "- Start from the field, with communities and local teams.",
