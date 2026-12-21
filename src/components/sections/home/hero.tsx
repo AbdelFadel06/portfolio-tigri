@@ -3,6 +3,7 @@ import type { CSSProperties } from "react";
 import { ButtonLink } from "@/components/ui/button-link";
 import { SanityImage } from "@/components/ui/sanity-image";
 import { TitleText } from "@/components/ui/title-text";
+import { TypingText } from "@/components/ui/typing-text";
 import type { SanityImage as Photo } from "@/lib/sanity/types";
 
 type Props = {
@@ -11,6 +12,7 @@ type Props = {
   jobTitle: string;
   intro?: string | null;
   photo?: Photo | null;
+  typedTitles?: string | null;
 };
 
 
@@ -58,9 +60,21 @@ function Seal({ text }: { text: string }) {
  * Médaillon : la photo dans un rond cerclé de blanc, au bout d'une bande verte
  * qui descend du haut du bandeau. Petit à droite du nom sur mobile.
  */
-function Medallion({ photo, alt }: { photo: Photo; alt: string }) {
+function Medallion({
+  photo,
+  alt,
+  titles,
+}: {
+  photo: Photo;
+  alt: string;
+  titles: string[];
+}) {
   return (
     <div className="medallion-strip group -mt-10 flex w-28 flex-col justify-end self-stretch rounded-b-full bg-accent p-1.5 pt-6 md:-mt-24 md:w-64 md:p-3 md:pt-16 lg:-mt-28 lg:w-80 lg:p-4">
+      <TypingText
+        texts={titles}
+        className="mb-2 block min-h-[2lh] text-center text-[9px] leading-snug font-semibold tracking-[.12em] text-on-accent uppercase md:mb-4 md:min-h-[1lh] md:text-xs lg:text-sm"
+      />
       <div className="medallion-photo relative">
         <span
           aria-hidden="true"
@@ -82,10 +96,21 @@ function Medallion({ photo, alt }: { photo: Photo; alt: string }) {
   );
 }
 
-export function Hero({ welcome, name, jobTitle, intro, photo }: Props) {
+export function Hero({
+  welcome,
+  name,
+  jobTitle,
+  intro,
+  photo,
+  typedTitles,
+}: Props) {
   const t = useTranslations("Home");
   const tNav = useTranslations("Navigation");
   const words = name.trim().split(/\s+/);
+  const titles = typedTitles
+    ?.split("\n")
+    .map((line) => line.trim())
+    .filter(Boolean);
 
   return (
     <div className="relative">
@@ -112,7 +137,11 @@ export function Hero({ welcome, name, jobTitle, intro, photo }: Props) {
           </div>
           {photo && (
             <div className="flex justify-end md:justify-center">
-              <Medallion photo={photo} alt={photo.alt ?? name} />
+              <Medallion
+                photo={photo}
+                alt={photo.alt ?? name}
+                titles={titles?.length ? titles : [jobTitle]}
+              />
             </div>
           )}
           <div className="hero-rise col-span-2 md:col-span-1">

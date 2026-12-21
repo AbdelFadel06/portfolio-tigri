@@ -109,6 +109,7 @@ export type HomeData = {
       enabled?: boolean;
       welcome: string | null;
       intro: string | null;
+      typedTitles: string | null;
     } | null;
     expertise: Section<{ items: ExpertiseItem[] | null }>;
     stats: { enabled?: boolean; items: StatItem[] | null } | null;

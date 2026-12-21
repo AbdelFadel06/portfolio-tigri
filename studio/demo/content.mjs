@@ -128,6 +128,10 @@ const homePage = {
       "Bienvenue sur mon espace professionnel",
       "Welcome to my professional space",
     ),
+    typedTitles: text(
+      "Gestionnaire de projets\nSuivi-évaluatrice",
+      "Project Manager\nM&E Specialist",
+    ),
     intro: text(
       `J'accompagne des ONG, des institutions publiques et des organisations communautaires d'Afrique de l'Ouest dans la conduite de leurs projets et la mesure de leurs résultats.`,
       `I support NGOs, public institutions and community organisations in West Africa in running their projects and measuring their results.`,

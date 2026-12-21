@@ -198,6 +198,22 @@
   }
 }
 
+/* Curseur clignotant du texte tapé dans la bande du médaillon */
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+.typing-caret {
+  display: inline-block;
+  width: 1.5px;
+  height: 1em;
+  margin-left: 2px;
+  vertical-align: -0.15em;
+  background: currentColor;
+  animation: caret-blink 1s steps(1) infinite;
+}
+
 /* Médaillon du hero : la bande se déroule, le rond apparaît, une onde part une fois */
 @keyframes medallion-drop {
   from {

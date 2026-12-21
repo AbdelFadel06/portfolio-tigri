@@ -45,6 +45,12 @@ export const homePage = defineType({
           description:
             "Deux ou trois phrases sur votre parcours et vos compétences.",
         }),
+        localizedText({
+          name: "typedTitles",
+          title: "Titres qui s'écrivent au-dessus de la photo",
+          description:
+            "Un titre court par ligne (25 caractères au plus). Ils s'écrivent puis s'effacent l'un après l'autre. Vide : votre titre professionnel des réglages du site.",
+        }),
       ],
       {
         description:
