@@ -45,19 +45,6 @@ export const homePage = defineType({
           description:
             "Deux ou trois phrases sur votre parcours et vos compétences.",
         }),
-        defineField({
-          name: "photoStyle",
-          title: "Présentation de la photo",
-          type: "string",
-          initialValue: "circle",
-          options: {
-            layout: "radio",
-            list: [
-              { title: "Cercle (la tête dépasse du rond)", value: "circle" },
-              { title: "Médaillon (rond suspendu à une bande)", value: "arch" },
-            ],
-          },
-        }),
       ],
       {
         description:

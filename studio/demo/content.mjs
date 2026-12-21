@@ -124,7 +124,6 @@ const homePage = {
   _type: "homePage",
   hero: {
     enabled: true,
-    photoStyle: "circle",
     welcome: str(
       "Bienvenue sur mon espace professionnel",
       "Welcome to my professional space",

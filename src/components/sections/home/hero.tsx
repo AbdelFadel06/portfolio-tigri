@@ -3,10 +3,7 @@ import type { CSSProperties } from "react";
 import { ButtonLink } from "@/components/ui/button-link";
 import { SanityImage } from "@/components/ui/sanity-image";
 import { TitleText } from "@/components/ui/title-text";
-import type {
-  SanityImage as Photo,
-  PhotoStyle,
-} from "@/lib/sanity/types";
+import type { SanityImage as Photo } from "@/lib/sanity/types";
 
 type Props = {
   welcome: string;
@@ -14,7 +11,6 @@ type Props = {
   jobTitle: string;
   intro?: string | null;
   photo?: Photo | null;
-  photoStyle?: PhotoStyle | null;
 };
 
 
@@ -58,81 +54,44 @@ function Seal({ text }: { text: string }) {
   );
 }
 
-type PortraitProps = { photo: Photo; alt: string };
-
-const portraitSizes = "(min-width: 1024px) 480px, (min-width: 768px) 42vw, 80vw";
-const circleSizes = "(min-width: 768px) 240px, 40vw";
-
-/** Cercle clair d'où la tête dépasse : le bas de la photo suit l'arrondi. */
-function CirclePortrait({ photo, alt }: PortraitProps) {
+/**
+ * Médaillon : la photo dans un rond cerclé de blanc, au bout d'une bande verte
+ * qui descend du haut du bandeau. Petit à droite du nom sur mobile.
+ */
+function Medallion({ photo, alt }: { photo: Photo; alt: string }) {
   return (
-    <div className="w-[39%] max-w-[15rem] pt-16 pb-4 md:w-1/2 md:pt-[7%] md:pb-0">
-      <div className="relative aspect-square">
-        <div className="absolute inset-0 rounded-full bg-tint" />
-        <div className="absolute inset-x-0 bottom-0 h-[116%] overflow-hidden rounded-b-full">
-          <SanityImage
-            image={photo}
-            alt={alt}
-            width={960}
-            height={1053}
-            sizes={circleSizes}
-            preload
-            className="size-full object-cover object-bottom"
-          />
-        </div>
+    <div
+      className="-mt-10 flex w-28 flex-col justify-end self-stretch rounded-b-full bg-accent p-1.5 pt-6 md:-mt-24 md:w-64 md:p-3 md:pt-16 lg:-mt-28 lg:w-80 lg:p-4"
+    >
+      <div className="relative aspect-square overflow-hidden rounded-full border-[3px] border-white bg-tint md:border-4">
+        <SanityImage
+          image={photo}
+          alt={alt}
+          width={640}
+          height={640}
+          sizes="(min-width: 1024px) 288px, (min-width: 768px) 232px, 100px"
+          preload
+          className="absolute inset-0 size-full origin-top scale-[1.12] object-cover object-top"
+        />
       </div>
     </div>
   );
 }
 
-/** Médaillon : la photo dans un rond cerclé de blanc, au bout d'une bande verte. */
-function ArchPortrait({ photo, alt }: PortraitProps) {
-  return (
-    <div className="flex w-[72%] max-w-[26rem] flex-col self-stretch pb-2 md:w-[80%] md:pb-16">
-      <div className="flex flex-1 flex-col justify-end rounded-b-full bg-accent p-3 pt-10 md:p-4 md:pt-24">
-        <div className="relative aspect-square overflow-hidden rounded-full border-[6px] border-white bg-tint md:border-8">
-          <SanityImage
-            image={photo}
-            alt={alt}
-            width={960}
-            height={960}
-            sizes={portraitSizes}
-            preload
-            className="absolute inset-0 size-full origin-top scale-[1.12] object-cover object-top"
-          />
-        </div>
-      </div>
-    </div>
-  );
-}
-
-export function Hero({
-  welcome,
-  name,
-  jobTitle,
-  intro,
-  photo,
-  photoStyle,
-}: Props) {
+export function Hero({ welcome, name, jobTitle, intro, photo }: Props) {
   const t = useTranslations("Home");
   const tNav = useTranslations("Navigation");
   const words = name.trim().split(/\s+/);
-  const Portrait = photoStyle === "arch" ? ArchPortrait : CirclePortrait;
 
   return (
     <div className="relative">
       <section className="relative isolate overflow-hidden bg-accent-dark text-white">
-        <div className="site-container grid md:min-h-[38rem] md:grid-cols-2 md:gap-10 lg:min-h-[44rem] lg:gap-16">
-          {photo && (
-            <div className="flex justify-center md:order-2 md:items-center">
-              <Portrait photo={photo} alt={photo.alt ?? name} />
-            </div>
-          )}
-          <div className="hero-rise flex flex-col gap-6 pt-8 pb-12 md:justify-center md:gap-8 md:py-20">
+        <div className="site-container grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 gap-y-8 pt-10 pb-12 md:grid-cols-2 md:gap-x-10 md:pt-24 md:pb-28 lg:gap-x-16 lg:pt-28 lg:pb-32">
+          <div className="hero-rise flex flex-col gap-5 self-center md:gap-8">
             <p className="eyebrow text-accent-bright">{welcome}</p>
             <h1
               style={{ "--i": 1 } as CSSProperties}
-              className="display pt-[0.12em] text-[clamp(4rem,18vw,11.5rem)] leading-[0.86] md:text-[min(9vw,8.5rem)]"
+              className="display pt-[0.12em] text-[clamp(3rem,13vw,11.5rem)] leading-[0.86] md:text-[min(9vw,8.5rem)]"
             >
               {words.map((word, index) => (
                 <span key={index} className="block">
@@ -146,6 +105,13 @@ export function Hero({
                 </span>
               ))}
             </h1>
+          </div>
+          {photo && (
+            <div className="flex justify-end md:justify-center">
+              <Medallion photo={photo} alt={photo.alt ?? name} />
+            </div>
+          )}
+          <div className="hero-rise col-span-2 md:col-span-1">
             <div
               style={{ "--i": 2 } as CSSProperties}
               className="flex flex-col gap-5 md:gap-6"

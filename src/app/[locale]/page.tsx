@@ -43,7 +43,6 @@ export default async function HomePage() {
           jobTitle={site.jobTitle}
           intro={page?.hero?.intro}
           photo={site.photo}
-          photoStyle={page?.hero?.photoStyle}
         />
       ) : (
         <h1 className="sr-only">{site.name}</h1>
