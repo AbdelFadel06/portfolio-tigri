@@ -3,12 +3,12 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { AlternateLinks } from "@/components/layout/alternate-links";
 import { BreadcrumbJsonLd } from "@/components/seo/json-ld";
 import { FilterNav } from "@/components/ui/filter-nav";
+import { Pagination } from "@/components/ui/pagination";
 import { PageHeader } from "@/components/ui/page-header";
 import { PostCard } from "@/components/ui/post-card";
 import type { Href } from "@/i18n/navigation";
 import { buildMetadata } from "@/lib/metadata";
-import { getCategories, getPosts, POSTS_PER_PAGE } from "@/lib/sanity/queries";
-import { Pagination } from "./pagination";
+import { getCategories, getPosts, parsePage, POSTS_PER_PAGE } from "@/lib/sanity/queries";
 
 type Params = {
   /** Adresse de la catégorie ; absente sur la liste complète */
@@ -34,9 +34,8 @@ const getListHref = (page: number, slug?: string): Href => {
 /** Données communes aux quatre routes de liste ; 404 si l'adresse est invalide. */
 async function loadList({ categorySlug, page: pageParam }: Params) {
   const locale = await getLocale();
-  // La page 1 n'a qu'une adresse : celle de la liste
-  if (pageParam !== undefined && !/^([2-9]|[1-9]\d{1,3})$/.test(pageParam)) notFound();
-  const page = pageParam ? Number(pageParam) : 1;
+  const page = parsePage(pageParam);
+  if (page === null) notFound();
 
   const categories = await getCategories(locale);
   const category = categorySlug
@@ -69,16 +68,17 @@ const getAlternates = (slugs: { fr: string | null; en: string | null }) => ({
 });
 
 export async function getNewsListMetadata(params: Params) {
-  const [{ page, category, translated }, t, tNav] = await Promise.all([
+  const [{ page, category, translated }, t, tNav, tPages] = await Promise.all([
     loadList(params),
     getTranslations("News"),
     getTranslations("Navigation"),
+    getTranslations("Pagination"),
   ]);
   const title = category ? `${category.name} | ${tNav("news")}` : tNav("news");
 
   return buildMetadata({
     href: getListHref(page, category?.slug),
-    title: page > 1 ? t("pageTitle", { title, page }) : title,
+    title: page > 1 ? tPages("pageTitle", { title, page }) : title,
     description: t("intro"),
     // Le nombre de pages diffère selon la langue : pas d'équivalent à déclarer
     alternates:
@@ -119,6 +119,7 @@ export async function NewsList(params: Params) {
         {categories.length > 1 && (
           <FilterNav
             label={t("filters")}
+            prefix={t("filterBy")}
             items={[
               { name: t("all"), href: getListHref(1), active: !category },
               ...categories.map(({ _id, name, slug }) => ({

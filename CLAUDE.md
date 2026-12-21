@@ -111,7 +111,7 @@ Discrètes et légères : le public a souvent une connexion lente.
 
 ## Composants serveur / client
 
-- Par défaut, tout est Server Component. `'use client'` seulement pour : sélecteur de langue, menu mobile, carrousel, formulaires, animations au défilement.
+- Par défaut, tout est Server Component. `'use client'` seulement pour : sélecteur de langue, menu mobile, menu déroulant des filtres, carrousel, formulaires, animations au défilement.
 - Les requêtes Sanity se font côté serveur, avec des tags de cache (`post`, `resource`, `testimonial`, `homePage`…).
 - Le webhook Sanity appelle `POST /api/revalidate` (secret vérifié) qui lance `revalidateTag`.
 
