@@ -27,14 +27,14 @@
   /* Largeur maximale du cadre de la page */
   --container-frame: 90rem;
   /* Largeur à partir de laquelle le menu complet tient sur une ligne */
-  --breakpoint-nav: 70rem;
+  --breakpoint-nav: 76rem;
 
-  --tracking-display: 0.01em;
+  --tracking-display: -0.02em;
 }
 
 @theme inline {
   --font-sans: var(--font-inter), system-ui, sans-serif;
-  --font-display: var(--font-anton), Impact, "Arial Narrow", sans-serif;
+  --font-display: var(--font-gelasio), Georgia, "Times New Roman", serif;
 }
 
 @layer base {
@@ -70,27 +70,25 @@
   @apply w-full px-(--frame-pad);
 }
 
-/* Titres : capitales étroites (Anton n'existe qu'en un seul poids) */
+/* Titres : serif sobre, en minuscules, interlettrage resserré */
 @utility display {
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: 500;
   line-height: 1.12;
   letter-spacing: var(--tracking-display);
-  text-transform: uppercase;
 }
 
 /* Petit sur-titre au-dessus des titres de section */
 @utility eyebrow {
-  @apply display text-[15px] tracking-[.04em] text-accent md:text-[17px];
+  @apply text-[13px] font-bold tracking-[.06em] text-accent md:text-sm;
 }
 
-/* Chiffres au trait, comme les étapes du modèle */
+/* Numéros des domaines d'intervention */
 @utility outline-number {
-  @apply display text-transparent;
-  -webkit-text-stroke: 1.5px var(--color-accent);
+  @apply display text-accent;
 }
 
-/* Cadre de la page : centré, avec des lignes verticales en pointillé derrière le contenu. */
+/* Cadre de la page : centré, 1440 px au plus. */
 @utility frame {
   position: relative;
   isolation: isolate;
@@ -189,22 +187,6 @@
 }
 details[open] > .filter-menu {
   animation: menu-in 200ms cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
-/* Curseur clignotant du texte tapé dans la bande du médaillon */
-@keyframes caret-blink {
-  50% {
-    opacity: 0;
-  }
-}
-.typing-caret {
-  display: inline-block;
-  width: 1.5px;
-  height: 1em;
-  margin-left: 2px;
-  vertical-align: -0.15em;
-  background: currentColor;
-  animation: caret-blink 1s steps(1) infinite;
 }
 
 /* Médaillon du hero : la bande se déroule, le rond apparaît, une onde part une fois */

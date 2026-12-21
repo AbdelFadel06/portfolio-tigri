@@ -9,7 +9,7 @@ export function MainNav({ label, links }: { label: string; links: NavLink[] }) {
   return (
     <nav
       aria-label={label}
-      className="hidden gap-6 text-[13px] font-semibold tracking-[.06em] whitespace-nowrap uppercase nav:flex"
+      className="hidden gap-6 text-[13px] font-semibold whitespace-nowrap nav:flex"
     >
       {/* Le bouton « Me contacter », juste à côté, mène déjà à la page Contact */}
       {links.filter(({ href }) => href !== "/contact").map(({ href, label }) => {

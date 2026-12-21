@@ -1,6 +1,6 @@
 import { ArrowRight } from "lucide-react";
 
-/** Pilule : texte en capitales, flèche dans un rond à droite. */
+/** Pilule : texte, flèche dans un rond à droite. */
 const variants = {
   accent: {
     button: "bg-accent text-white hover:bg-accent-dark",
@@ -19,7 +19,7 @@ const variants = {
 export type ButtonVariant = keyof typeof variants;
 
 export const buttonClass = (variant: ButtonVariant = "accent") =>
-  `group inline-flex min-h-12 items-center justify-between gap-4 rounded-full py-1.5 pr-1.5 pl-6 text-sm font-semibold tracking-[.06em] uppercase transition-colors duration-200 ${variants[variant].button}`;
+  `group inline-flex min-h-12 items-center justify-between gap-4 rounded-full py-1.5 pr-1.5 pl-6 text-sm font-semibold transition-colors duration-200 ${variants[variant].button}`;
 
 export function ButtonArrow({ variant = "accent" }: { variant?: ButtonVariant }) {
   return (

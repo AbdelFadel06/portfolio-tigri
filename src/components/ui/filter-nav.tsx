@@ -52,7 +52,7 @@ export function FilterNav({ label, prefix, items }: Props) {
   return (
     <nav aria-label={label}>
       <details ref={ref} className="group relative inline-block">
-        <summary className="flex min-h-12 cursor-pointer list-none items-center gap-3 rounded-full border border-line-strong bg-white py-2 pr-2 pl-5 text-[13px] font-semibold tracking-[.06em] uppercase transition-colors duration-200 hover:border-accent group-open:border-accent [&::-webkit-details-marker]:hidden">
+        <summary className="flex min-h-12 cursor-pointer list-none items-center gap-3 rounded-full border border-line-strong bg-white py-2 pr-2 pl-5 text-[13px] font-semibold transition-colors duration-200 hover:border-accent group-open:border-accent [&::-webkit-details-marker]:hidden">
           <span className="text-subtle">{prefix} :</span>
           <span className="text-ink">{current.name}</span>
           <span className="flex size-8 items-center justify-center rounded-full bg-badge text-accent">

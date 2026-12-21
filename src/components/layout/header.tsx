@@ -31,7 +31,7 @@ export async function Header() {
       <div className="site-container flex h-full items-center justify-between gap-6">
         <Link
           href="/"
-          className="display flex min-h-11 items-center text-2xl whitespace-nowrap text-ink nav:text-[26px]"
+          className="display flex min-h-11 items-center text-[22px] whitespace-nowrap text-ink nav:text-2xl"
         >
           <TitleText>{site.name}</TitleText>
         </Link>

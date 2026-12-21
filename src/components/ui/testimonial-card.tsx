@@ -45,8 +45,8 @@ export function TestimonialCard({ testimonial }: { testimonial: Testimonial }) {
           </span>
         )}
         <div className="flex flex-col gap-1">
-          <p className="display text-[22px]">{name}</p>
-          <p className="text-xs font-semibold tracking-[.08em] text-subtle uppercase">
+          <p className="display text-xl">{name}</p>
+          <p className="text-xs font-semibold text-subtle">
             {[role, organization].filter(Boolean).join(" · ")}
           </p>
         </div>

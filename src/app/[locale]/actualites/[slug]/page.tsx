@@ -4,7 +4,7 @@ import type { Locale } from "next-intl";
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import { AlternateLinks } from "@/components/layout/alternate-links";
 import { BreadcrumbJsonLd, JsonLd } from "@/components/seo/json-ld";
-import { ShareLinks } from "@/components/sections/news/share-links";
+import { ShareLinks } from "@/components/ui/share-links";
 import { FileRow } from "@/components/ui/file-row";
 import { PostCard } from "@/components/ui/post-card";
 import { RichText } from "@/components/ui/rich-text";
@@ -61,7 +61,7 @@ export async function generateMetadata({ params }: Props) {
   });
 }
 
-const sectionTitle = "display text-[30px] md:text-[38px]";
+const sectionTitle = "display text-[26px] leading-[1.25] md:text-[32px]";
 
 export default async function PostPage({ params }: Props) {
   const [{ slug }, locale, t, tNav, format] = await Promise.all([
@@ -118,7 +118,7 @@ export default async function PostPage({ params }: Props) {
                     pathname: "/actualites/categorie/[slug]",
                     params: { slug: category.slug },
                   }}
-                  className="relative bg-badge px-3 py-1.5 text-xs font-semibold tracking-[.08em] text-accent uppercase after:absolute after:inset-x-0 after:-inset-y-2 hover:text-accent-dark"
+                  className="relative bg-badge px-3 py-1.5 text-xs font-semibold text-accent after:absolute after:inset-x-0 after:-inset-y-2 hover:text-accent-dark"
                 >
                   {category.name}
                 </Link>
@@ -129,7 +129,7 @@ export default async function PostPage({ params }: Props) {
                 })}
               </time>
             </div>
-            <h1 className="display text-[40px] leading-[1.05] text-balance md:text-[64px]">
+            <h1 className="display text-[36px] leading-[1.12] text-balance md:text-[56px]">
               <TitleText>{title}</TitleText>
             </h1>
             {post.excerpt && (

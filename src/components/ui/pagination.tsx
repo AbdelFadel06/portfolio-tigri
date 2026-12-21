@@ -11,7 +11,7 @@ type Props = {
 
 // Rond avec la flèche seule sur mobile, pilule avec le texte à partir de 640 px
 const stepClass =
-  "inline-flex size-11 shrink-0 items-center justify-center gap-2 rounded-full border text-[13px] font-semibold tracking-[.06em] uppercase transition-colors duration-200 sm:w-auto sm:px-5";
+  "inline-flex size-11 shrink-0 items-center justify-center gap-2 rounded-full border text-[13px] font-semibold transition-colors duration-200 sm:w-auto sm:px-5";
 const numberClass =
   "flex size-11 items-center justify-center rounded-full text-sm font-semibold transition-colors duration-200";
 

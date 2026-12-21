@@ -34,7 +34,7 @@ export function PostCard({ post, heading: Heading = "h3" }: Props) {
         aria-hidden="true"
         className="absolute inset-0 -z-10 bg-linear-to-t from-ink/95 via-ink/75 via-45% to-transparent to-80%"
       />
-      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-xs font-semibold tracking-[.1em] uppercase">
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-xs font-semibold">
         {post.category && <span>{post.category}</span>}
         <time dateTime={post.publishedAt} className="text-on-dark-strong">
           {format.dateTime(new Date(`${post.publishedAt}T12:00:00Z`), {
@@ -42,7 +42,7 @@ export function PostCard({ post, heading: Heading = "h3" }: Props) {
           })}
         </time>
       </div>
-      <Heading className="display text-[26px] leading-[1.02] md:text-[28px]">
+      <Heading className="display text-[22px] leading-[1.25] md:text-[24px]">
         {/* Le lien couvre toute la carte, mais seul le titre est lu */}
         <Link
           href={{ pathname: "/actualites/[slug]", params: { slug: post.slug } }}
