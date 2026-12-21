@@ -122,7 +122,7 @@ export async function ResourceList(params: Params) {
       </PageHeader>
       <section className="site-container pb-12 md:pb-24">
         {resources.length > 0 ? (
-          <div className="grid gap-4 md:gap-6 lg:grid-cols-2">
+          <div data-reveal="stagger" className="grid gap-4 md:gap-6 lg:grid-cols-2">
             {resources.map((resource) => (
               <FileRow
                 key={resource._id}

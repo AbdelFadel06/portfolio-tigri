@@ -37,7 +37,7 @@ export default async function TestimonialsPage() {
       <PageHeader title={tNav("testimonials")} intro={t("intro")} />
       <section className="site-container pb-12 md:pb-24">
         {testimonials.length > 0 ? (
-          <ul className="grid gap-5 md:grid-cols-2 md:gap-7">
+          <ul data-reveal="stagger" className="grid gap-5 md:grid-cols-2 md:gap-7">
             {testimonials.map((testimonial) => (
               <li key={testimonial._id}>
                 <TestimonialCard testimonial={testimonial} />

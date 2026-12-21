@@ -60,7 +60,7 @@ export default async function AboutPage() {
           <h2 className={sectionTitleClass}>
             <TitleText>{t("timeline")}</TitleText>
           </h2>
-          <ol className="flex flex-col border-l border-line-strong">
+          <ol data-reveal="stagger" className="flex flex-col border-l border-line-strong">
             {timeline.map((item) => (
               <li
                 key={item._key}
@@ -96,7 +96,7 @@ export default async function AboutPage() {
             <h2 className={sectionTitleClass}>
               <TitleText>{t("skills")}</TitleText>
             </h2>
-            <ul className="flex flex-wrap gap-3">
+            <ul data-reveal="stagger" className="flex flex-wrap gap-3">
               {skills.map(({ _key, name }) => (
                 <li
                   key={_key}
@@ -115,7 +115,7 @@ export default async function AboutPage() {
           <h2 className={sectionTitleClass}>
             <TitleText>{t("education")}</TitleText>
           </h2>
-          <ul className="flex flex-col">
+          <ul data-reveal="stagger" className="flex flex-col">
             {education.map(({ _key, year, title, school }) => (
               <li
                 key={_key}

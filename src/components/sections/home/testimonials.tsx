@@ -16,7 +16,8 @@ export function Testimonials({
   return (
     <section className="site-container flex flex-col gap-6 py-10 md:gap-10 md:py-24">
       <SectionHeading centered eyebrow={t("testimonials.eyebrow")} title={title} />
-      <Carousel
+      <div data-reveal>
+        <Carousel
         label={title}
         previousLabel={t("testimonials.previous")}
         nextLabel={t("testimonials.next")}
@@ -24,7 +25,8 @@ export function Testimonials({
         {testimonials.map((testimonial) => (
           <TestimonialCard key={testimonial._id} testimonial={testimonial} />
         ))}
-      </Carousel>
+        </Carousel>
+      </div>
     </section>
   );
 }

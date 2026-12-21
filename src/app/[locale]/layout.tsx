@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Anton, Inter } from "next/font/google";
-import type { ReactNode } from "react";
+import { ViewTransition, type ReactNode } from "react";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
+import { RevealObserver } from "@/components/layout/reveal-observer";
 import { routing } from "@/i18n/routing";
 import { siteUrl } from "@/lib/metadata";
 import { getSiteIdentity } from "@/lib/site-identity";
@@ -47,10 +48,11 @@ export default async function LocaleLayout({
           <div className="frame flex min-h-dvh flex-col">
             <Header />
             <main id="content" tabIndex={-1} className="flex-1 outline-none">
-              {children}
+              <ViewTransition>{children}</ViewTransition>
             </main>
             <Footer />
           </div>
+          <RevealObserver />
         </NextIntlClientProvider>
       </body>
     </html>

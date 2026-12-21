@@ -1,13 +1,13 @@
-import { useFormatter, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
+import { CountUp } from "@/components/ui/count-up";
 import type { StatItem } from "@/lib/sanity/types";
 
 export function Stats({ items }: { items: StatItem[] }) {
   const t = useTranslations("Home");
-  const format = useFormatter();
 
   return (
     <section aria-label={t("stats.label")} className="site-container py-4 md:py-8">
-      <dl className="grid grid-cols-2 border-y border-line md:auto-cols-fr md:grid-flow-col md:grid-cols-none">
+      <dl data-reveal="stagger" className="grid grid-cols-2 border-y border-line md:auto-cols-fr md:grid-flow-col md:grid-cols-none">
         {items.map(({ _key, value, suffix, label }) => (
           <div
             key={_key}
@@ -17,7 +17,7 @@ export function Stats({ items }: { items: StatItem[] }) {
               {label}
             </dt>
             <dd className="display text-[56px] text-accent md:text-[80px]">
-              {format.number(value)}
+              <CountUp value={value} />
               {suffix}
             </dd>
           </div>
