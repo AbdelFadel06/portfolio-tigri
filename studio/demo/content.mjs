@@ -1,14 +1,15 @@
 /**
- * Contenus de démonstration. Tout est FICTIF et marqué [EXEMPLE] : personnes,
- * organisations, missions et chiffres. À remplacer ou à retirer avant la mise en ligne.
+ * Contenus de démonstration. Tout est FICTIF (personnes, organisations, missions
+ * et chiffres), pour un parcours de quatre à cinq ans. Ils ne portent plus de
+ * mention [EXEMPLE] : leurs identifiants commencent par « exemple- », et ils
+ * doivent être remplacés ou retirés avant la mise en ligne.
  *
- *   pnpm demo:import   ajoute les contenus sans écraser l'existant
+ *   pnpm demo:import   ajoute les contenus, en remplaçant ceux qui existent déjà
  *   pnpm demo:remove   retire tout, sauf Réglages, Accueil et À propos (à modifier à la main)
  */
 import { writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
-const EX = "[EXEMPLE]";
 const asset = (kind, name) =>
   `${kind}@${new URL(`./assets/${name}`, import.meta.url).href}`;
 
@@ -83,8 +84,8 @@ const siteSettings = {
     _type: "localizedImage",
     _sanityAsset: asset("image", "portrait.png"),
     alt: str(
-      `${EX} Illustration à remplacer par la photo professionnelle`,
-      `${EX} Illustration to be replaced with the professional photo`,
+      `Illustration à remplacer par la photo professionnelle`,
+      `Illustration to be replaced with the professional photo`,
     ),
   },
   menu: { about: true, news: true, resources: true, testimonials: true },
@@ -131,8 +132,8 @@ const homePage = {
       "Welcome to my professional space",
     ),
     intro: text(
-      `${EX} J'accompagne des ONG, des institutions publiques et des organisations communautaires d'Afrique de l'Ouest dans la conduite de leurs projets et la mesure de leurs résultats.`,
-      `${EX} I support NGOs, public institutions and community organisations in West Africa in running their projects and measuring their results.`,
+      `J'accompagne des ONG, des institutions publiques et des organisations communautaires d'Afrique de l'Ouest dans la conduite de leurs projets et la mesure de leurs résultats.`,
+      `I support NGOs, public institutions and community organisations in West Africa in running their projects and measuring their results.`,
     ),
   },
   expertise: {
@@ -143,22 +144,22 @@ const homePage = {
       _type: "expertiseItem",
       icon,
       title: str(fr, en),
-      description: text(`${EX} ${descriptionFr}`, `${EX} ${descriptionEn}`),
+      description: text(`${descriptionFr}`, `${descriptionEn}`),
     })),
   },
   stats: {
     enabled: true,
     items: [
-      [12, "+", "années d'expérience", "years of experience"],
-      [35, "", "projets accompagnés", "projects supported"],
-      [8, "", "pays d'intervention", "countries of work"],
-      [60, "+", "ateliers et formations", "workshops and trainings"],
+      [5, "", "années d'expérience", "years of experience"],
+      [14, "", "projets accompagnés", "projects supported"],
+      [4, "", "pays d'intervention", "countries of work"],
+      [25, "+", "ateliers et formations", "workshops and trainings"],
     ].map(([value, suffix, fr, en]) => ({
       _key: key(),
       _type: "statItem",
       value,
       ...(suffix && { suffix }),
-      label: str(`${EX} ${fr}`, `${EX} ${en}`),
+      label: str(`${fr}`, `${en}`),
     })),
   },
   news: { enabled: true, title: str("Mes dernières publications", "My latest posts") },
@@ -169,11 +170,11 @@ const homePage = {
   },
   partners: {
     enabled: true,
-    title: str(`${EX} Organisations partenaires`, `${EX} Partner organisations`),
+    title: str(`Organisations partenaires`, `Partner organisations`),
     items: partners.map(([logo, name]) => ({
       _key: key(),
       _type: "partner",
-      name: `${EX} ${name}`,
+      name: `${name}`,
       logo: { _type: "image", _sanityAsset: asset("image", logo) },
     })),
   },
@@ -192,8 +193,8 @@ const homePage = {
 
 const timeline = [
   [
-    "Depuis 2022",
-    "Since 2022",
+    "Depuis 2024",
+    "Since 2024",
     "Consultante indépendante en suivi-évaluation",
     "Independent monitoring and evaluation consultant",
     "Missions au Bénin, au Togo et au Sénégal",
@@ -201,22 +202,22 @@ const timeline = [
     "Mid-term and final evaluations, design of monitoring systems and training of project teams.",
   ],
   [
-    "2018 - 2022",
-    "2018 - 2022",
-    "Responsable suivi, évaluation et apprentissage",
-    "Monitoring, evaluation and learning manager",
+    "2022 - 2024",
+    "2022 - 2024",
+    "Chargée de suivi-évaluation",
+    "Monitoring and evaluation officer",
     "Réseau Sahel Résilience (organisation fictive), Ouagadougou",
-    "Pilotage du suivi d'un programme de sécurité alimentaire dans trois pays, avec une équipe de six enquêteurs.",
-    "Led the monitoring of a food security programme in three countries, with a team of six enumerators.",
+    "Suivi d'un programme de sécurité alimentaire dans deux pays, avec une équipe de quatre enquêteurs.",
+    "Monitored a food security programme in two countries, with a team of four enumerators.",
   ],
   [
-    "2014 - 2018",
-    "2014 - 2018",
-    "Chargée de projets",
-    "Project officer",
+    "2021 - 2022",
+    "2021 - 2022",
+    "Assistante de projets",
+    "Project assistant",
     "Fondation Baobab Avenir (organisation fictive), Cotonou",
-    "Coordination de projets d'éducation des filles et d'accès à l'eau en milieu rural.",
-    "Coordination of girls' education and rural water access projects.",
+    "Appui à la coordination de projets d'éducation des filles et d'accès à l'eau en milieu rural.",
+    "Supported the coordination of girls' education and rural water access projects.",
   ],
 ];
 
@@ -225,7 +226,7 @@ const aboutPage = {
   _type: "aboutPage",
   presentation: rich(
     blocks(
-      `${EX} Spécialiste en gestion de projets et en suivi-évaluation, j'interviens depuis plus de dix ans auprès d'organisations qui agissent pour l'éducation, la santé, l'agriculture et l'accès à l'eau en Afrique de l'Ouest.`,
+      `Spécialiste en gestion de projets et en suivi-évaluation, j'interviens depuis cinq ans auprès d'organisations qui agissent pour l'éducation, la santé, l'agriculture et l'accès à l'eau en Afrique de l'Ouest.`,
       "Mon rôle : aider les équipes à clarifier ce qu'elles veulent changer, à suivre leurs progrès avec des données fiables et à en tirer des décisions utiles.",
       "## Ma façon de travailler",
       "- Partir du terrain, avec les communautés et les équipes locales.",
@@ -233,7 +234,7 @@ const aboutPage = {
       "- Transmettre les outils pour que le suivi continue après la mission.",
     ),
     blocks(
-      `${EX} A specialist in project management and in monitoring and evaluation, I have worked for over ten years with organisations active in education, health, agriculture and water access in West Africa.`,
+      `A specialist in project management and in monitoring and evaluation, I have worked for five years with organisations active in education, health, agriculture and water access in West Africa.`,
       "My role: helping teams clarify what they want to change, track their progress with reliable data and turn it into useful decisions.",
       "## How I work",
       "- Start from the field, with communities and local teams.",
@@ -246,18 +247,18 @@ const aboutPage = {
     _key: key(),
     _type: "timelineItem",
     period: str(periodFr, periodEn),
-    title: str(`${EX} ${fr}`, `${EX} ${en}`),
+    title: str(`${fr}`, `${en}`),
     organization,
     description: text(textFr, textEn),
   })),
   education: [
-    ["2014", "Master en gestion de projets de développement", "Master's in development project management", "Université fictive de Cotonou"],
-    ["2019", "Certificat en suivi-évaluation axé sur les résultats", "Certificate in results-based monitoring and evaluation", "Institut fictif de Dakar"],
+    ["2020", "Master en gestion de projets de développement", "Master's in development project management", "Université fictive de Cotonou"],
+    ["2023", "Certificat en suivi-évaluation axé sur les résultats", "Certificate in results-based monitoring and evaluation", "Institut fictif de Dakar"],
   ].map(([year, fr, en, school]) => ({
     _key: key(),
     _type: "educationItem",
     year,
-    title: str(`${EX} ${fr}`, `${EX} ${en}`),
+    title: str(`${fr}`, `${en}`),
     school,
   })),
   skills: [
@@ -294,13 +295,13 @@ const post = (id, language, { title, slug, date, category, excerpt, body, cover,
   _id: `exemple-${id}-${language}`,
   _type: "post",
   language,
-  title: `${EX} ${title}`,
+  title: `${title}`,
   slug: { _type: "slug", current: slug },
   publishedAt: date,
   category: ref(`exemple-categorie-${category}`),
   excerpt,
   body: blocks(...body),
-  coverImage: image(`${cover[0]}.png`, `${EX} ${cover[1]}`),
+  coverImage: image(`${cover[0]}.png`, `${cover[1]}`),
   ...rest,
 });
 
@@ -325,11 +326,11 @@ const posts = [
       "Les recommandations ont été discutées sur place avant la rédaction du rapport, pour que chacun puisse les corriger.",
     ],
     gallery: [
-      image("terrain-1.png", `${EX} Illustration d'une enquête auprès des ménages`, { _key: key(), caption: "Enquête auprès des ménages" }),
-      image("terrain-2.png", `${EX} Illustration d'un groupe de discussion`, { _key: key(), caption: "Groupe de discussion" }),
+      image("terrain-1.png", `Illustration d'une enquête auprès des ménages`, { _key: key(), caption: "Enquête auprès des ménages" }),
+      image("terrain-2.png", `Illustration d'un groupe de discussion`, { _key: key(), caption: "Groupe de discussion" }),
     ],
     attachments: [
-      { _key: key(), _type: "attachment", title: `${EX} Termes de référence`, file: file("termes-de-reference.pdf") },
+      { _key: key(), _type: "attachment", title: `Termes de référence`, file: file("termes-de-reference.pdf") },
     ],
   }),
   post("eau-borgou", "en", {
@@ -474,7 +475,7 @@ const resource = (id, language, { title, slug, date, type, summary, pdf, ...rest
   _id: `exemple-${id}-${language}`,
   _type: "resource",
   language,
-  title: `${EX} ${title}`,
+  title: `${title}`,
   slug: { _type: "slug", current: slug },
   resourceType: type,
   summary,
@@ -562,7 +563,7 @@ const testimonials = [
 ].map(([id, name, role, organization, originalLanguage, quote, translatedQuote]) => ({
   _id: `exemple-temoignage-${id}`,
   _type: "testimonial",
-  name: `${EX} ${name}`,
+  name: `${name}`,
   role,
   organization,
   originalLanguage,

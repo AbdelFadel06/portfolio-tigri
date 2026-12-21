@@ -163,7 +163,7 @@ Ne jamais committer `.env*` (sauf `.env.example` sans valeurs). Ne jamais affich
 
 1. Avance **étape par étape** selon l'ordre de développement du cahier technique (section 8). Une étape = une branche et une série de commits cohérents.
 2. Avant une étape, annonce en quelques lignes ce que tu vas faire et les fichiers concernés.
-3. Ne crée jamais de faux contenu (faux témoignages, faux chiffres, fausses actualités). Les contenus de démonstration dans Sanity sont marqués `[EXEMPLE]`.
+3. Ne crée jamais de faux contenu (faux témoignages, faux chiffres, fausses actualités) en dehors des contenus de démonstration. Ceux-ci (`studio/demo`, identifiants `exemple-…`) ne portent plus de mention `[EXEMPLE]` à la demande du porteur du projet, décrivent un parcours de 4 à 5 ans, et doivent être retirés (`pnpm demo:remove`) ou remplacés avant la mise en ligne.
 4. Commits courts en anglais au format Conventional Commits (`feat:`, `fix:`, `chore:`…). Ne pousse pas et n'ouvre pas de PR sans qu'on te le demande.
 5. Pas de nouvelle dépendance sans expliquer pourquoi.
 6. Teste à 375 px, 768 px et 1280 px de large, dans les deux langues.
