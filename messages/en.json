@@ -1,8 +1,8 @@
 {
   "Site": {
-    "name": "Stéphania TIGRI",
-    "jobTitle": "Project Manager",
-    "description": "Professional website of Stéphania TIGRI, specialist in project management and monitoring and evaluation."
+    "name": "Stéphania Tigri",
+    "jobTitle": "Project management | Monitoring & evaluation",
+    "description": "Professional website of Stéphania Tigri, specialist in project management and monitoring and evaluation."
   },
   "Navigation": {
     "main": "Main menu",
@@ -12,9 +12,9 @@
     "closeMenu": "Close menu",
     "menu": "Menu",
     "home": "Home",
-    "about": "About",
+    "about": "About me",
     "news": "News",
-    "resources": "Resources",
+    "resources": "Publications and resources",
     "testimonials": "Testimonials",
     "contact": "Contact",
     "privacy": "Privacy policy",
@@ -48,9 +48,9 @@
       "all": "All news"
     },
     "resources": {
-      "eyebrow": "Resources",
+      "eyebrow": "Publications and resources",
       "title": "Documents to explore",
-      "all": "All resources"
+      "all": "All publications"
     },
     "testimonials": {
       "eyebrow": "Testimonials",
@@ -68,7 +68,7 @@
     }
   },
   "Resources": {
-    "intro": "Reports, articles, guides and presentations to read or download.",
+    "intro": "Reports, articles, guides and presentations.",
     "empty": "No resources yet.",
     "filters": "Filter by document type",
     "filterBy": "Type",
@@ -83,13 +83,16 @@
     "download": "Download",
     "view": "View",
     "downloadLabel": "Download: {title}",
-    "viewLabel": "View: {title} (new tab)"
+    "viewLabel": "View: {title} (new tab)",
+    "consult": "View this resource",
+    "consultLabel": "View this resource: {title}",
+    "open": "Open the document",
+    "openLabel": "Open the document (new tab)",
+    "backToList": "All publications"
   },
   "About": {
-    "timeline": "My career",
-    "skills": "Skills",
-    "education": "Education",
-    "downloadCv": "Download my CV (PDF)"
+    "expertise": "My areas of intervention",
+    "skills": "My skills"
   },
   "News": {
     "intro": "Assignments, workshops, reflections and lessons learned.",
@@ -100,32 +103,22 @@
     "backToList": "All news",
     "gallery": "Photos",
     "attachments": "Attachments",
-    "related": "Related posts",
-    "share": {
-      "title": "Share",
-      "whatsapp": "WhatsApp",
-      "linkedin": "LinkedIn",
-      "facebook": "Facebook",
-      "email": "Email",
-      "newTab": "Share on {network} (new tab)",
-      "copy": "Copy link",
-      "copied": "Link copied"
-    }
+    "related": "Related posts"
   },
   "Testimonials": {
-    "intro": "Words from people and teams who have worked with me.",
+    "intro": "They share their experience of working with me.",
     "empty": "No testimonials published yet.",
     "form": {
       "title": "Leave a testimonial",
       "intro": "Have we worked together? I would love your feedback. It will be reviewed before being published.",
       "name": "Full name",
-      "role": "Job title (optional)",
-      "organization": "Organisation (optional)",
+      "role": "Job title",
+      "organization": "Organisation",
       "quote": "Your testimonial",
       "quoteHint": "Between 20 and 1,500 characters.",
-      "consent": "I agree that my name, job title, organisation and testimonial may be published on this website. <link>Privacy policy</link>",
       "submit": "Send my testimonial",
-      "successTitle": "Thank you for your testimonial!"
+      "successTitle": "Thank you for your testimonial!",
+      "notice": "By sending this form, you agree that your name, job title, organisation and testimonial may be published on this website after review. <link>Privacy policy</link>"
     },
     "success": "It has been received and will be published after review.",
     "errors": {
@@ -133,7 +126,8 @@
       "tooLong": "This text is too long: 120 characters at most.",
       "quoteShort": "Your testimonial is too short: at least 20 characters.",
       "quoteLong": "Your testimonial is too long: 1,500 characters at most.",
-      "consent": "Your consent is required to publish the testimonial."
+      "role": "Please enter your job title.",
+      "organization": "Please enter your organisation."
     }
   },
   "Contact": {
@@ -185,5 +179,15 @@
     "page": "Page {page}",
     "status": "Page {page} of {count}",
     "pageTitle": "{title} (page {page})"
+  },
+  "Share": {
+    "title": "Share",
+    "whatsapp": "WhatsApp",
+    "linkedin": "LinkedIn",
+    "facebook": "Facebook",
+    "email": "Email",
+    "newTab": "Share on {network} (new tab)",
+    "copy": "Copy link",
+    "copied": "Link copied"
   }
 }
