@@ -69,20 +69,21 @@ function Seal({ text }: { text: string }) {
 type PortraitProps = { photo: Photo; alt: string };
 
 const portraitSizes = "(min-width: 1024px) 480px, (min-width: 768px) 42vw, 80vw";
+const circleSizes = "(min-width: 768px) 240px, 40vw";
 
 /** Cercle clair d'où la tête dépasse : le bas de la photo suit l'arrondi. */
 function CirclePortrait({ photo, alt }: PortraitProps) {
   return (
-    <div className="w-[78%] max-w-[30rem] pt-[14%] pb-4 md:w-full md:pb-0">
+    <div className="w-[39%] max-w-[15rem] pt-[7%] pb-4 md:w-1/2 md:pb-0">
       <div className="relative aspect-square">
-        <div className="absolute inset-0 rounded-full bg-tint ring-[10px] ring-white/10 md:ring-[14px]" />
+        <div className="absolute inset-0 rounded-full bg-tint" />
         <div className="absolute inset-x-0 bottom-0 h-[116%] overflow-hidden rounded-b-full">
           <SanityImage
             image={photo}
             alt={alt}
             width={960}
             height={1053}
-            sizes={portraitSizes}
+            sizes={circleSizes}
             preload
             className="size-full object-cover object-bottom"
           />
