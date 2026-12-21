@@ -45,6 +45,34 @@ export const homePage = defineType({
           description:
             "Deux ou trois phrases sur votre parcours et vos compétences.",
         }),
+        defineField({
+          name: "photoStyle",
+          title: "Présentation de la photo",
+          type: "string",
+          initialValue: "circle",
+          options: {
+            layout: "radio",
+            list: [
+              { title: "Cercle (la tête dépasse du rond)", value: "circle" },
+              { title: "Médaillon (rond suspendu à une bande)", value: "arch" },
+            ],
+          },
+        }),
+        defineField({
+          name: "bottomCorners",
+          title: "Coins arrondis en bas du bandeau vert",
+          type: "string",
+          initialValue: "both",
+          options: {
+            layout: "radio",
+            list: [
+              { title: "Les deux", value: "both" },
+              { title: "À gauche", value: "left" },
+              { title: "À droite", value: "right" },
+              { title: "Aucun", value: "none" },
+            ],
+          },
+        }),
       ],
       {
         description:

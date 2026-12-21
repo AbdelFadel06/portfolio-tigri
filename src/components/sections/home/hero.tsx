@@ -3,7 +3,11 @@ import type { CSSProperties } from "react";
 import { ButtonLink } from "@/components/ui/button-link";
 import { SanityImage } from "@/components/ui/sanity-image";
 import { TitleText } from "@/components/ui/title-text";
-import type { SanityImage as Photo } from "@/lib/sanity/types";
+import type {
+  BottomCorners,
+  SanityImage as Photo,
+  PhotoStyle,
+} from "@/lib/sanity/types";
 
 type Props = {
   welcome: string;
@@ -11,6 +15,15 @@ type Props = {
   jobTitle: string;
   intro?: string | null;
   photo?: Photo | null;
+  photoStyle?: PhotoStyle | null;
+  bottomCorners?: BottomCorners | null;
+};
+
+const cornerClass: Record<BottomCorners, string> = {
+  both: "rounded-b-[2.5rem] md:rounded-b-[5rem]",
+  left: "rounded-bl-[2.5rem] md:rounded-bl-[5rem]",
+  right: "rounded-br-[2.5rem] md:rounded-br-[5rem]",
+  none: "",
 };
 
 /** Sceau rond : le titre professionnel écrit en cercle autour d'une étoile. */
@@ -53,69 +66,114 @@ function Seal({ text }: { text: string }) {
   );
 }
 
-export function Hero({ welcome, name, jobTitle, intro, photo }: Props) {
+type PortraitProps = { photo: Photo; alt: string };
+
+const portraitSizes = "(min-width: 1024px) 480px, (min-width: 768px) 42vw, 80vw";
+
+/** Cercle clair d'où la tête dépasse : le bas de la photo suit l'arrondi. */
+function CirclePortrait({ photo, alt }: PortraitProps) {
+  return (
+    <div className="w-[78%] max-w-[30rem] pt-[14%] pb-4 md:w-full md:pb-0">
+      <div className="relative aspect-square">
+        <div className="absolute inset-0 rounded-full bg-tint ring-[10px] ring-white/10 md:ring-[14px]" />
+        <div className="absolute inset-x-0 bottom-0 h-[116%] overflow-hidden rounded-b-full">
+          <SanityImage
+            image={photo}
+            alt={alt}
+            width={960}
+            height={1053}
+            sizes={portraitSizes}
+            preload
+            className="size-full object-cover object-bottom"
+          />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** Médaillon : la photo dans un rond cerclé de blanc, au bout d'une bande verte. */
+function ArchPortrait({ photo, alt }: PortraitProps) {
+  return (
+    <div className="flex w-[72%] max-w-[26rem] flex-col self-stretch pb-2 md:w-[80%] md:pb-16">
+      <div className="flex flex-1 flex-col justify-end rounded-b-full bg-accent p-3 pt-10 md:p-4 md:pt-24">
+        <div className="relative aspect-square overflow-hidden rounded-full border-[6px] border-white bg-tint md:border-8">
+          <SanityImage
+            image={photo}
+            alt={alt}
+            width={960}
+            height={960}
+            sizes={portraitSizes}
+            preload
+            className="absolute inset-0 size-full origin-top scale-[1.12] object-cover object-top"
+          />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function Hero({
+  welcome,
+  name,
+  jobTitle,
+  intro,
+  photo,
+  photoStyle,
+  bottomCorners,
+}: Props) {
   const t = useTranslations("Home");
   const tNav = useTranslations("Navigation");
   const words = name.trim().split(/\s+/);
+  const Portrait = photoStyle === "arch" ? ArchPortrait : CirclePortrait;
 
   return (
     <div className="relative">
-      <section className="relative isolate overflow-hidden bg-accent-dark text-white">
-        {photo && (
-          <div className="relative md:absolute md:inset-y-0 md:right-0 md:w-1/2">
-            {/* Halo clair derrière le visage, pour détacher la photo du fond */}
+      <section
+        className={`relative isolate overflow-hidden bg-accent-dark text-white ${cornerClass[bottomCorners ?? "both"]}`}
+      >
+        <div className="site-container grid md:min-h-[38rem] md:grid-cols-2 md:gap-10 lg:min-h-[44rem] lg:gap-16">
+          {photo && (
+            <div className="flex justify-center md:order-2 md:items-center">
+              <Portrait photo={photo} alt={photo.alt ?? name} />
+            </div>
+          )}
+          <div className="hero-rise flex flex-col gap-6 pt-8 pb-12 md:justify-center md:gap-8 md:py-20">
+            <p className="eyebrow text-accent-bright">{welcome}</p>
+            <h1
+              style={{ "--i": 1 } as CSSProperties}
+              className="display pt-[0.12em] text-[clamp(4rem,18vw,11.5rem)] leading-[0.86] md:text-[min(9vw,8.5rem)]"
+            >
+              {words.map((word, index) => (
+                <span key={index} className="block">
+                  {index === words.length - 1 ? (
+                    <TitleText dotClassName="text-accent-bright">
+                      {word}
+                    </TitleText>
+                  ) : (
+                    word
+                  )}
+                </span>
+              ))}
+            </h1>
             <div
-              aria-hidden="true"
-              className="absolute inset-x-0 top-0 h-3/4 bg-[radial-gradient(closest-side,--theme(--color-accent/70%),transparent)]"
-            />
-            <SanityImage
-              image={photo}
-              alt={photo.alt ?? name}
-              width={960}
-              height={1053}
-              sizes="(min-width: 768px) 50vw, 100vw"
-              preload
-              className="relative h-auto w-full md:h-full md:object-contain md:object-bottom md:mask-l-from-85% md:mask-l-to-100%"
-            />
-            {/* Fondu vers le vert en bas de la photo, sur mobile, où le texte suit */}
-            <div className="absolute inset-0 bg-linear-to-t from-accent-dark via-transparent via-30% to-transparent md:hidden" />
-          </div>
-        )}
-        <div className="hero-rise site-container relative flex flex-col gap-6 pt-2 pb-10 md:min-h-[38rem] md:justify-end md:gap-8 md:py-16 lg:min-h-[44rem]">
-          <p className="eyebrow text-accent-bright">{welcome}</p>
-          <h1
-            style={{ "--i": 1 } as CSSProperties}
-            className="display pt-[0.12em] text-[clamp(4rem,18vw,11.5rem)] leading-[0.86] md:text-[min(10vw,9rem)]"
-          >
-            {words.map((word, index) => (
-              <span key={index} className="block">
-                {index === words.length - 1 ? (
-                  <TitleText dotClassName="text-accent-bright">
-                    {word}
-                  </TitleText>
-                ) : (
-                  word
-                )}
-              </span>
-            ))}
-          </h1>
-          <div
-            style={{ "--i": 2 } as CSSProperties}
-            className="flex flex-col gap-5 md:max-w-[46%] md:gap-6"
-          >
-            <p className="text-sm font-semibold tracking-[.1em] uppercase">
-              {jobTitle}
-            </p>
-            {intro && (
-              <p className="text-[15px] leading-[1.7] whitespace-pre-line text-on-accent md:text-[17px]">
-                {intro}
+              style={{ "--i": 2 } as CSSProperties}
+              className="flex flex-col gap-5 md:gap-6"
+            >
+              <p className="text-sm font-semibold tracking-[.1em] uppercase">
+                {jobTitle}
               </p>
-            )}
-            <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:flex-wrap">
-              <ButtonLink href="/contact" variant="light">
-                {tNav("contactMe")}
-              </ButtonLink>
-              <ButtonLink href="/actualites">{t("seeNews")}</ButtonLink>
+              {intro && (
+                <p className="text-[15px] leading-[1.7] whitespace-pre-line text-on-accent md:text-[17px]">
+                  {intro}
+                </p>
+              )}
+              <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:flex-wrap">
+                <ButtonLink href="/contact" variant="light">
+                  {tNav("contactMe")}
+                </ButtonLink>
+                <ButtonLink href="/actualites">{t("seeNews")}</ButtonLink>
+              </div>
             </div>
           </div>
         </div>

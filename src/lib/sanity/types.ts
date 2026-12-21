@@ -103,12 +103,17 @@ export type Partner = {
 
 type Section<T = object> = ({ enabled?: boolean; title: string | null } & T) | null;
 
+export type PhotoStyle = "circle" | "arch";
+export type BottomCorners = "both" | "left" | "right" | "none";
+
 export type HomeData = {
   page: {
     hero: {
       enabled?: boolean;
       welcome: string | null;
       intro: string | null;
+      photoStyle?: PhotoStyle | null;
+      bottomCorners?: BottomCorners | null;
     } | null;
     expertise: Section<{ items: ExpertiseItem[] | null }>;
     stats: { enabled?: boolean; items: StatItem[] | null } | null;

@@ -79,7 +79,7 @@ const testimonialCard = `{
 
 const homeQuery = `{
   "page": *[_id == "homePage"][0]{
-    hero{ enabled, ${t("welcome")}, ${t("intro")} },
+    hero{ enabled, ${t("welcome")}, ${t("intro")}, photoStyle, bottomCorners },
     expertise{
       enabled,
       ${t("title")},
