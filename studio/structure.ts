@@ -70,11 +70,11 @@ export const structure: StructureResolver = (S) =>
     .items([
       singleton(S, "siteSettings", "Réglages du site", CogIcon),
       singleton(S, "homePage", "Accueil", HomeIcon),
-      singleton(S, "aboutPage", "À propos", UserIcon),
+      singleton(S, "aboutPage", "À propos de moi", UserIcon),
       S.divider(),
       byLanguage(S, "post", "Actualités", DocumentTextIcon, "publishedAt"),
       S.documentTypeListItem("category").title("Catégories").icon(TagIcon),
-      byLanguage(S, "resource", "Ressources", DocumentPdfIcon, "publishedAt"),
+      byLanguage(S, "resource", "Publications et ressources", DocumentPdfIcon, "publishedAt"),
       S.documentTypeListItem("testimonial").title("Témoignages").icon(CommentIcon),
       S.divider(),
       byLanguage(S, "legalPage", "Pages légales", BookIcon),
