@@ -84,6 +84,11 @@ export type ResourceCard = {
   file: SanityFile;
 };
 
+export type Resource = ResourceCard & {
+  _updatedAt: string;
+  translationSlug: string | null;
+};
+
 export type Testimonial = {
   _id: string;
   name: string;
@@ -127,24 +132,7 @@ export type HomeData = {
 
 export type AboutPage = {
   presentation: PortableTextBlock[] | null;
-  cvUrl: string | null;
-  timeline:
-    | {
-        _key: string;
-        period: string | null;
-        title: string | null;
-        organization: string | null;
-        description: string | null;
-      }[]
-    | null;
-  education:
-    | {
-        _key: string;
-        year: string | null;
-        title: string | null;
-        school: string | null;
-      }[]
-    | null;
+  expertise: ExpertiseItem[] | null;
   skills: { _key: string; name: string | null }[] | null;
   seo: Seo;
 } | null;

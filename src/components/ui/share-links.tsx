@@ -6,13 +6,9 @@ const itemClass =
 
 /** De simples liens : aucun script de réseau social, donc aucun traceur. */
 export function ShareLinks({ url, title }: { url: string; title: string }) {
-  const t = useTranslations("News.share");
+  const t = useTranslations("Share");
   const encodedUrl = encodeURIComponent(url);
   const networks = [
-    {
-      name: t("whatsapp"),
-      href: `https://wa.me/?text=${encodeURIComponent(`${title} ${url}`)}`,
-    },
     {
       name: t("linkedin"),
       href: `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`,
@@ -20,6 +16,10 @@ export function ShareLinks({ url, title }: { url: string; title: string }) {
     {
       name: t("facebook"),
       href: `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`,
+    },
+    {
+      name: t("whatsapp"),
+      href: `https://wa.me/?text=${encodeURIComponent(`${title} ${url}`)}`,
     },
   ];
 

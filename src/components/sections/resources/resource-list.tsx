@@ -163,8 +163,8 @@ export async function ResourceList(params: Params) {
             {resources.map((resource) => (
               <FileRow
                 key={resource._id}
-                id={resource.slug}
                 heading="h2"
+                href={{ pathname: "/ressources/[slug]", params: { slug: resource.slug } }}
                 title={resource.title}
                 type={t(`types.${resource.resourceType}`)}
                 date={resource.publishedAt}

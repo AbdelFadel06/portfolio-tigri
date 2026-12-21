@@ -12,7 +12,7 @@ export const resourceTypes = [
 
 export const resource = defineType({
   name: "resource",
-  title: "Ressource",
+  title: "Publication ou ressource",
   type: "document",
   icon: DocumentPdfIcon,
   fields: [
@@ -57,9 +57,9 @@ export const resource = defineType({
     }),
     defineField({
       name: "downloadable",
-      title: "Afficher le bouton « Télécharger »",
+      title: "Autoriser le téléchargement",
       description:
-        "Si cette option est désactivée, le document peut seulement être consulté. Elle ne protège pas un document confidentiel.",
+        "Activé : les visiteurs peuvent consulter et télécharger le document. Désactivé : consultation seulement (pas de bouton « Télécharger »). Cela ne protège pas un document confidentiel.",
       type: "boolean",
       initialValue: true,
     }),

@@ -22,6 +22,7 @@ export const routing = defineRouting({
     "/ressources/type/[type]/page/[page]": {
       en: "/resources/type/[type]/page/[page]",
     },
+    "/ressources/[slug]": { en: "/resources/[slug]" },
     "/temoignages": { en: "/testimonials" },
     "/temoignages/page/[page]": { en: "/testimonials/page/[page]" },
     "/contact": "/contact",
