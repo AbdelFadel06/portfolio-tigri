@@ -3,6 +3,7 @@ import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Anton, Inter } from "next/font/google";
 import { ViewTransition, type ReactNode } from "react";
+import { preconnect } from "react-dom";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { RevealObserver } from "@/components/layout/reveal-observer";
@@ -33,6 +34,8 @@ export default async function LocaleLayout({
 }) {
   const locale = await getLocale();
   const t = await getTranslations("Navigation");
+  // Les images viennent du CDN de Sanity : la connexion s'ouvre dès le début
+  preconnect("https://cdn.sanity.io");
 
   return (
     <html lang={locale} className={`${inter.variable} ${anton.variable}`}>
