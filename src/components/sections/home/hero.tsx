@@ -170,7 +170,7 @@ export function Hero({
           </div>
         </div>
       </section>
-      <div className="absolute bottom-0 left-1/2 z-1 hidden -translate-x-1/2 translate-y-1/2 md:block">
+      <div className="absolute right-(--frame-pad) bottom-0 z-1 hidden translate-y-1/4 md:block">
         <Seal text={jobTitle} />
       </div>
     </div>
