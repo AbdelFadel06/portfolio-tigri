@@ -124,20 +124,47 @@
       "quoteHint": "Entre 20 et 1 500 caractères.",
       "consent": "J'accepte que mon nom, ma fonction, ma structure et mon témoignage soient publiés sur ce site. <link>Politique de confidentialité</link>",
       "submit": "Envoyer mon témoignage",
-      "pending": "Envoi en cours…",
       "successTitle": "Merci pour votre témoignage !"
     },
     "success": "Il a bien été reçu et sera publié après relecture.",
     "errors": {
-      "form": "Certains champs sont à corriger.",
       "name": "Indiquez votre nom et votre prénom (100 caractères au maximum).",
       "tooLong": "Ce texte est trop long : 120 caractères au maximum.",
       "quoteShort": "Votre témoignage est trop court : 20 caractères au minimum.",
       "quoteLong": "Votre témoignage est trop long : 1 500 caractères au maximum.",
-      "consent": "Votre accord est nécessaire pour publier le témoignage.",
-      "antiSpam": "La vérification anti-robot n'a pas abouti. Patientez quelques secondes, puis réessayez.",
-      "server": "L'envoi n'a pas fonctionné. Votre texte est conservé : réessayez dans quelques minutes."
+      "consent": "Votre accord est nécessaire pour publier le témoignage."
     }
+  },
+  "Contact": {
+    "intro": "Un projet, une mission ou une question ? Écrivez-moi.",
+    "linkedin": "Me retrouver sur LinkedIn (nouvel onglet)",
+    "form": {
+      "title": "Envoyer un message",
+      "intro": "Décrivez votre besoin en quelques lignes. Je vous répondrai par e-mail.",
+      "lastName": "Nom",
+      "firstName": "Prénom",
+      "email": "Adresse e-mail",
+      "subject": "Objet (facultatif)",
+      "message": "Votre message",
+      "privacy": "Vos informations servent uniquement à répondre à votre message. <link>Politique de confidentialité</link>",
+      "submit": "Envoyer le message",
+      "successTitle": "Message envoyé"
+    },
+    "success": "Merci ! Votre message a bien été transmis. Vous recevrez une réponse par e-mail.",
+    "errors": {
+      "lastName": "Indiquez votre nom (80 caractères au maximum).",
+      "firstName": "Indiquez votre prénom (80 caractères au maximum).",
+      "email": "Indiquez une adresse e-mail valide, par exemple nom@domaine.com.",
+      "subject": "L'objet est trop long : 150 caractères au maximum.",
+      "messageShort": "Votre message est trop court : 10 caractères au minimum.",
+      "messageLong": "Votre message est trop long : 5 000 caractères au maximum."
+    }
+  },
+  "Forms": {
+    "pending": "Envoi en cours…",
+    "invalid": "Certains champs sont à corriger.",
+    "antiSpam": "La vérification anti-robot n'a pas abouti. Patientez quelques secondes, puis réessayez.",
+    "server": "L'envoi n'a pas fonctionné. Votre texte est conservé : réessayez dans quelques minutes."
   },
   "Placeholder": {
     "message": "Cette page est en préparation."

@@ -124,20 +124,47 @@
       "quoteHint": "Between 20 and 1,500 characters.",
       "consent": "I agree that my name, job title, organisation and testimonial may be published on this website. <link>Privacy policy</link>",
       "submit": "Send my testimonial",
-      "pending": "Sending…",
       "successTitle": "Thank you for your testimonial!"
     },
     "success": "It has been received and will be published after review.",
     "errors": {
-      "form": "Some fields need to be corrected.",
       "name": "Please enter your full name (100 characters at most).",
       "tooLong": "This text is too long: 120 characters at most.",
       "quoteShort": "Your testimonial is too short: at least 20 characters.",
       "quoteLong": "Your testimonial is too long: 1,500 characters at most.",
-      "consent": "Your consent is required to publish the testimonial.",
-      "antiSpam": "The anti-robot check did not complete. Wait a few seconds, then try again.",
-      "server": "Sending failed. Your text has been kept: please try again in a few minutes."
+      "consent": "Your consent is required to publish the testimonial."
     }
+  },
+  "Contact": {
+    "intro": "Have a project, an assignment or a question? Write to me.",
+    "linkedin": "Find me on LinkedIn (new tab)",
+    "form": {
+      "title": "Send a message",
+      "intro": "Describe what you need in a few lines. I will reply by email.",
+      "lastName": "Last name",
+      "firstName": "First name",
+      "email": "Email address",
+      "subject": "Subject (optional)",
+      "message": "Your message",
+      "privacy": "Your details are only used to reply to your message. <link>Privacy policy</link>",
+      "submit": "Send message",
+      "successTitle": "Message sent"
+    },
+    "success": "Thank you! Your message has been delivered. You will receive a reply by email.",
+    "errors": {
+      "lastName": "Please enter your last name (80 characters at most).",
+      "firstName": "Please enter your first name (80 characters at most).",
+      "email": "Please enter a valid email address, such as name@domain.com.",
+      "subject": "The subject is too long: 150 characters at most.",
+      "messageShort": "Your message is too short: at least 10 characters.",
+      "messageLong": "Your message is too long: 5,000 characters at most."
+    }
+  },
+  "Forms": {
+    "pending": "Sending…",
+    "invalid": "Some fields need to be corrected.",
+    "antiSpam": "The anti-robot check did not complete. Wait a few seconds, then try again.",
+    "server": "Sending failed. Your text has been kept: please try again in a few minutes."
   },
   "Placeholder": {
     "message": "This page is being prepared."
