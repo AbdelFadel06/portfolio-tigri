@@ -103,7 +103,7 @@ export default async function AboutPage() {
                   {item.period}
                 </p>
                 <div className="flex max-w-160 flex-col gap-1.5">
-                  <h3 className="display text-[26px] md:text-[30px]">
+                  <h3 className="display text-[26px] leading-[1.2] md:text-[30px]">
                     {item.title}
                   </h3>
                   {item.organization && (
@@ -158,7 +158,7 @@ export default async function AboutPage() {
                   {year}
                 </p>
                 <div>
-                  <h3 className="display text-[24px] md:text-[26px]">
+                  <h3 className="display text-[24px] leading-[1.2] md:text-[26px]">
                     {title}
                   </h3>
                   {school && (
