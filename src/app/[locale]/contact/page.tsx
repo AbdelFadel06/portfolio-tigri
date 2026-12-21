@@ -3,6 +3,8 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { ContactForm } from "@/components/sections/contact/contact-form";
 import { BreadcrumbJsonLd } from "@/components/seo/json-ld";
 import { PageHeader } from "@/components/ui/page-header";
+import { sectionTitleClass } from "@/components/ui/section-heading";
+import { TitleText } from "@/components/ui/title-text";
 import { Link } from "@/i18n/navigation";
 import { buildMetadata } from "@/lib/metadata";
 import { getSiteIdentity } from "@/lib/site-identity";
@@ -33,11 +35,11 @@ export default async function ContactPage() {
     <>
       <BreadcrumbJsonLd items={[{ name: tNav("contact"), href: "/contact" }]} />
       <PageHeader title={tNav("contact")} intro={t("intro")} />
-      <section className="bg-tint-soft">
-        <div className="site-container grid gap-8 py-10 md:py-22 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
+      <section className="site-container pb-12 md:pb-24">
+        <div className="grid gap-8 border-t border-line bg-white pt-10 md:pt-16 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
           <div className="flex flex-col items-start gap-4">
-            <h2 className="font-serif text-3xl leading-[1.15] font-medium md:text-[42px]">
-              {t("form.title")}
+            <h2 className={sectionTitleClass}>
+              <TitleText>{t("form.title")}</TitleText>
             </h2>
             <p className="text-[17px] leading-relaxed text-muted">{t("form.intro")}</p>
             {site.linkedinUrl && (

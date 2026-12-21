@@ -38,13 +38,10 @@ export function FileRow({
   return (
     <article
       id={id}
-      className="card flex scroll-mt-24 flex-wrap items-center gap-x-6 gap-y-4 rounded-2xl border border-line bg-white p-5 target:border-accent md:px-7"
+      className="card flex scroll-mt-28 flex-col gap-5 border border-line bg-white p-6 target:border-accent md:p-8"
     >
-      <span className="flex size-12 items-center justify-center rounded-xl bg-badge text-accent">
-        <FileText size={22} strokeWidth={1.7} aria-hidden="true" />
-      </span>
-      <div className="min-w-0 flex-1 basis-50">
-        <p className="mb-1 text-[13px] text-subtle">
+      <div className="flex items-start justify-between gap-6">
+        <p className="pt-1 text-xs font-semibold tracking-[.08em] text-subtle uppercase">
           {[
             type,
             date &&
@@ -55,9 +52,17 @@ export function FileRow({
             .filter(Boolean)
             .join(" · ")}
         </p>
-        <Heading className="text-[17px] font-semibold">{title}</Heading>
+        <FileText
+          size={30}
+          strokeWidth={1.5}
+          aria-hidden="true"
+          className="shrink-0 text-accent"
+        />
+      </div>
+      <div className="flex flex-col gap-3">
+        <Heading className="display text-[26px] leading-[1.02] md:text-[30px]">{title}</Heading>
         {summary && (
-          <p className="mt-1.5 max-w-160 text-[15px] leading-[1.6] whitespace-pre-line text-muted">
+          <p className="max-w-160 text-[15px] leading-[1.6] whitespace-pre-line text-muted">
             {summary}
           </p>
         )}
@@ -67,7 +72,7 @@ export function FileRow({
         href={downloadable ? `${file.url}?dl=` : file.url}
         {...(!downloadable && { target: "_blank", rel: "noopener noreferrer" })}
         aria-label={t(downloadable ? "downloadLabel" : "viewLabel", { title })}
-        className="inline-flex min-h-11 items-center justify-center rounded-full border border-line-strong px-5 text-sm font-semibold transition-colors duration-200 hover:border-accent max-sm:w-full"
+        className="mt-auto inline-flex min-h-11 items-center justify-center gap-2 self-start rounded-full border border-line-strong px-5 text-[13px] font-semibold tracking-[.06em] uppercase transition-colors duration-200 hover:border-accent hover:text-accent max-sm:w-full"
       >
         {t(downloadable ? "download" : "view")}
       </a>

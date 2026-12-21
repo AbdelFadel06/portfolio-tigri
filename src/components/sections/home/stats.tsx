@@ -6,12 +6,17 @@ export function Stats({ items }: { items: StatItem[] }) {
   const format = useFormatter();
 
   return (
-    <section aria-label={t("stats.label")} className="bg-ink text-white">
-      <dl className="site-container grid grid-cols-2 gap-6 py-8 md:auto-cols-fr md:grid-flow-col md:grid-cols-none md:py-14">
+    <section aria-label={t("stats.label")} className="site-container py-4 md:py-8">
+      <dl className="grid grid-cols-2 border-y border-line md:auto-cols-fr md:grid-flow-col md:grid-cols-none">
         {items.map(({ _key, value, suffix, label }) => (
-          <div key={_key} className="flex flex-col-reverse justify-end gap-1.5">
-            <dt className="text-sm text-on-dark md:text-[15px]">{label}</dt>
-            <dd className="font-serif text-4xl font-medium md:text-5xl">
+          <div
+            key={_key}
+            className="flex flex-col-reverse justify-end gap-2 bg-white px-1 py-7 md:px-6 md:py-10 md:not-first:border-l md:not-first:border-line"
+          >
+            <dt className="text-xs font-semibold tracking-[.1em] text-muted uppercase md:text-[13px]">
+              {label}
+            </dt>
+            <dd className="display text-[56px] text-accent md:text-[80px]">
               {format.number(value)}
               {suffix}
             </dd>

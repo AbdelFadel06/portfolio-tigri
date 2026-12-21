@@ -1,5 +1,6 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { ButtonLink } from "@/components/ui/button-link";
+import { TitleText } from "@/components/ui/title-text";
 import { Link } from "@/i18n/navigation";
 import { getNavItems } from "@/lib/nav-items";
 import { getSiteIdentity } from "@/lib/site-identity";
@@ -30,14 +31,14 @@ export async function Header() {
       <div className="site-container flex h-full items-center justify-between gap-6">
         <Link
           href="/"
-          className="flex min-h-11 items-center font-serif text-xl font-semibold whitespace-nowrap text-ink nav:text-[22px]"
+          className="display flex min-h-11 items-center text-2xl whitespace-nowrap text-ink nav:text-[26px]"
         >
-          {site.name}
+          <TitleText>{site.name}</TitleText>
         </Link>
         <MainNav label={t("main")} links={links} />
         <div className="hidden items-center gap-4 nav:flex">
           {switcher}
-          <ButtonLink href="/contact" variant="accent">
+          <ButtonLink href="/contact" className="whitespace-nowrap">
             {t("contactMe")}
           </ButtonLink>
         </div>

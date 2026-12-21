@@ -45,7 +45,7 @@ export function LanguageSwitcher({ label, localeLabels, tone = "light" }: Props)
         const colors = active
           ? dark
             ? "bg-white text-ink"
-            : "bg-ink text-white"
+            : "bg-accent text-white"
           : dark
             ? "text-on-dark-strong"
             : "text-ink";

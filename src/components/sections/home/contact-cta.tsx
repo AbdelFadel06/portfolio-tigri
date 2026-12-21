@@ -1,24 +1,22 @@
 import { useTranslations } from "next-intl";
-import { Link } from "@/i18n/navigation";
+import { ButtonLink } from "@/components/ui/button-link";
+import { TitleText } from "@/components/ui/title-text";
 
 export function ContactCta({ title, text }: { title: string; text: string }) {
   const t = useTranslations("Navigation");
+  const tHome = useTranslations("Home");
 
   return (
-    <section className="site-container py-10 md:pb-24">
-      <div className="flex flex-col justify-between gap-5 rounded-3xl bg-accent px-6 py-8 text-white md:flex-row md:items-center md:gap-8 md:rounded-4xl md:px-14 md:py-18">
-        <div className="flex max-w-160 flex-col gap-3">
-          <h2 className="font-serif text-[26px] leading-tight font-medium md:text-[40px]">
-            {title}
-          </h2>
-          <p className="leading-[1.6] text-on-accent md:text-[17px]">{text}</p>
-        </div>
-        <Link
-          href="/contact"
-          className="inline-flex min-h-12 shrink-0 items-center justify-center rounded-full bg-white px-7 py-3 text-[15px] font-semibold text-ink outline-white transition-colors duration-200 hover:bg-badge"
-        >
-          {t("contactMe")} →
-        </Link>
+    <section className="site-container py-10 md:py-24">
+      <div className="flex flex-col items-center gap-6 bg-accent-dark px-6 py-12 text-center text-white md:gap-8 md:px-14 md:py-24">
+        <p className="eyebrow text-accent-bright">{tHome("contact.eyebrow")}</p>
+        <h2 className="display max-w-240 text-[44px] text-balance md:text-[72px] lg:text-[88px]">
+          <TitleText dotClassName="text-accent-bright">{title}</TitleText>
+        </h2>
+        <p className="max-w-160 leading-[1.6] text-on-accent md:text-lg">{text}</p>
+        <ButtonLink href="/contact" variant="light">
+          {t("contactMe")}
+        </ButtonLink>
       </div>
     </section>
   );

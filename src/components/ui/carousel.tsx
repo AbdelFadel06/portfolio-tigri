@@ -12,7 +12,7 @@ type Props = {
 };
 
 const buttonClass =
-  "flex size-11 items-center justify-center rounded-full border border-line-strong transition-colors duration-200 enabled:hover:border-accent disabled:opacity-40";
+  "flex size-12 items-center justify-center rounded-full bg-accent text-white transition-colors duration-200 enabled:hover:bg-accent-dark disabled:opacity-30";
 
 /** Une carte par vue sur mobile, deux à partir de 768 px. */
 export function Carousel({ label, previousLabel, nextLabel, children }: Props) {

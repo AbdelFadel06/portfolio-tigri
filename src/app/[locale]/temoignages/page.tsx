@@ -2,6 +2,8 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { TestimonialForm } from "@/components/sections/testimonials/testimonial-form";
 import { BreadcrumbJsonLd } from "@/components/seo/json-ld";
 import { PageHeader } from "@/components/ui/page-header";
+import { sectionTitleClass } from "@/components/ui/section-heading";
+import { TitleText } from "@/components/ui/title-text";
 import { TestimonialCard } from "@/components/ui/testimonial-card";
 import { Link } from "@/i18n/navigation";
 import { buildMetadata } from "@/lib/metadata";
@@ -46,11 +48,11 @@ export default async function TestimonialsPage() {
           <p className="text-[17px] text-muted">{t("empty")}</p>
         )}
       </section>
-      <section id="formulaire" className="scroll-mt-20 bg-tint-soft">
-        <div className="site-container grid gap-8 py-10 md:py-22 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
+      <section id="formulaire" className="site-container scroll-mt-24 pb-12 md:pb-24">
+        <div className="grid gap-8 border-t border-line bg-white pt-10 md:pt-16 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
           <div className="flex flex-col gap-4">
-            <h2 className="font-serif text-3xl leading-[1.15] font-medium md:text-[42px]">
-              {t("form.title")}
+            <h2 className={sectionTitleClass}>
+              <TitleText>{t("form.title")}</TitleText>
             </h2>
             <p className="text-[17px] leading-relaxed text-muted">{t("form.intro")}</p>
           </div>

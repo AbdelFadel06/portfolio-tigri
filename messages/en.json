@@ -21,7 +21,8 @@
     "legalNotice": "Legal notice",
     "contactMe": "Contact me",
     "linkedin": "LinkedIn",
-    "facebook": "Facebook"
+    "facebook": "Facebook",
+    "social": "Social media"
   },
   "LanguageSwitcher": {
     "label": "Language",
@@ -59,6 +60,7 @@
       "title": "Partner organisations"
     },
     "contact": {
+      "eyebrow": "Let's work together",
       "title": "A project, an assignment, a collaboration?",
       "text": "Write to me: I will reply as soon as possible."
     }

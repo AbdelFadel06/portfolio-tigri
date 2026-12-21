@@ -47,7 +47,7 @@ export function Pagination({ page, pageCount, getHref }: Props) {
                 aria-label={t("page", { page: n })}
                 aria-current={n === page ? "page" : undefined}
                 className={
-                  n === page ? `${itemClass} border-ink bg-ink text-white` : linkClass
+                  n === page ? `${itemClass} border-accent bg-accent text-white` : linkClass
                 }
               >
                 {n}

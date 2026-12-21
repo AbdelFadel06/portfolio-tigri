@@ -19,10 +19,12 @@ export function HeaderShell({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <header className="pointer-events-none sticky top-0 z-10 h-18 nav:h-20">
+    <header className="pointer-events-none sticky top-0 z-10 h-18 nav:h-24">
       <div
-        className={`pointer-events-auto border-b border-line transition-[height,background-color] duration-300 ${
-          compact ? "h-15 bg-white/85 backdrop-blur-md nav:h-16" : "h-full bg-white"
+        className={`pointer-events-auto border-b transition-[height,background-color,border-color] duration-300 ${
+          compact
+            ? "h-15 border-line bg-white/85 backdrop-blur-md nav:h-16"
+            : "h-full border-transparent bg-white"
         }`}
       >
         {children}

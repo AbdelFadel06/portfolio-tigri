@@ -1,7 +1,7 @@
 import { useTranslations } from "next-intl";
+import { ButtonLink } from "@/components/ui/button-link";
 import { FileRow } from "@/components/ui/file-row";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { TextLink } from "@/components/ui/text-link";
 import type { ResourceCard } from "@/lib/sanity/types";
 
 export function FeaturedResources({
@@ -15,24 +15,26 @@ export function FeaturedResources({
   const tResources = useTranslations("Resources");
 
   return (
-    <section className="bg-tint-soft">
-      <div className="site-container flex flex-col gap-6 py-10 md:gap-8 md:py-22">
-        <SectionHeading
-          eyebrow={t("resources.eyebrow")}
-          title={title}
-          action={<TextLink href="/ressources">{t("resources.all")} →</TextLink>}
-        />
-        <div className="flex flex-col gap-3.5">
-          {resources.map((resource) => (
-            <FileRow
-              key={resource._id}
-              title={resource.title}
-              type={tResources(`types.${resource.resourceType}`)}
-              file={resource.file}
-              downloadable={resource.downloadable}
-            />
-          ))}
-        </div>
+    <section className="site-container flex flex-col gap-8 py-10 md:gap-12 md:py-24">
+      <SectionHeading
+        eyebrow={t("resources.eyebrow")}
+        title={title}
+        action={
+          <ButtonLink href="/ressources" variant="outline">
+            {t("resources.all")}
+          </ButtonLink>
+        }
+      />
+      <div className="grid gap-4 md:gap-6 lg:grid-cols-2">
+        {resources.map((resource) => (
+          <FileRow
+            key={resource._id}
+            title={resource.title}
+            type={tResources(`types.${resource.resourceType}`)}
+            file={resource.file}
+            downloadable={resource.downloadable}
+          />
+        ))}
       </div>
     </section>
   );

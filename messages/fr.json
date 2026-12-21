@@ -21,7 +21,8 @@
     "legalNotice": "Mentions légales",
     "contactMe": "Me contacter",
     "linkedin": "LinkedIn",
-    "facebook": "Facebook"
+    "facebook": "Facebook",
+    "social": "Réseaux"
   },
   "LanguageSwitcher": {
     "label": "Langue",
@@ -59,6 +60,7 @@
       "title": "Organisations partenaires"
     },
     "contact": {
+      "eyebrow": "Travaillons ensemble",
       "title": "Un projet, une mission, une collaboration ?",
       "text": "Écrivez-moi : je vous réponds dans les meilleurs délais."
     }
