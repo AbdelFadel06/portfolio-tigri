@@ -60,19 +60,23 @@ function Seal({ text }: { text: string }) {
  */
 function Medallion({ photo, alt }: { photo: Photo; alt: string }) {
   return (
-    <div
-      className="-mt-10 flex w-28 flex-col justify-end self-stretch rounded-b-full bg-accent p-1.5 pt-6 md:-mt-24 md:w-64 md:p-3 md:pt-16 lg:-mt-28 lg:w-80 lg:p-4"
-    >
-      <div className="relative aspect-square overflow-hidden rounded-full border-[3px] border-white bg-tint md:border-4">
-        <SanityImage
-          image={photo}
-          alt={alt}
-          width={640}
-          height={640}
-          sizes="(min-width: 1024px) 288px, (min-width: 768px) 232px, 100px"
-          preload
-          className="absolute inset-0 size-full origin-top scale-[1.12] object-cover object-top"
+    <div className="medallion-strip group -mt-10 flex w-28 flex-col justify-end self-stretch rounded-b-full bg-accent p-1.5 pt-6 md:-mt-24 md:w-64 md:p-3 md:pt-16 lg:-mt-28 lg:w-80 lg:p-4">
+      <div className="medallion-photo relative">
+        <span
+          aria-hidden="true"
+          className="medallion-ripple absolute inset-0 rounded-full border-2 border-accent-bright"
         />
+        <div className="relative aspect-square overflow-hidden rounded-full border-[3px] border-white bg-tint md:border-4">
+          <SanityImage
+            image={photo}
+            alt={alt}
+            width={640}
+            height={640}
+            sizes="(min-width: 1024px) 288px, (min-width: 768px) 232px, 100px"
+            preload
+            className="absolute inset-0 size-full origin-top scale-[1.12] object-cover object-top transition-[scale] duration-500 ease-out group-hover:scale-[1.17]"
+          />
+        </div>
       </div>
     </div>
   );
