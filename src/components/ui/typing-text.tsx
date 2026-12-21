@@ -7,10 +7,10 @@ type Props = {
   className?: string;
 };
 
-const TYPE_MS = 75;
-const DELETE_MS = 35;
-const HOLD_MS = 1800;
-const GAP_MS = 400;
+const TYPE_MS = 130;
+const DELETE_MS = 60;
+const HOLD_MS = 2600;
+const GAP_MS = 600;
 /** Laisse la bande du médaillon se dérouler avant la première lettre */
 const START_MS = 700;
 
