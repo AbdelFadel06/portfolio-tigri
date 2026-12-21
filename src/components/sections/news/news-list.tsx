@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { AlternateLinks } from "@/components/layout/alternate-links";
+import { BreadcrumbJsonLd } from "@/components/seo/json-ld";
 import { FilterNav } from "@/components/ui/filter-nav";
 import { PageHeader } from "@/components/ui/page-header";
 import { PostCard } from "@/components/ui/post-card";
@@ -43,13 +44,20 @@ async function loadList({ categorySlug, page: pageParam }: Params) {
     : undefined;
   if (categorySlug && !category) notFound();
 
-  const { posts, total } = await getPosts(locale, page, category?._id ?? null);
+  const [{ posts, total }, otherCategories] = await Promise.all([
+    getPosts(locale, page, category?._id ?? null),
+    category ? getCategories(locale === "fr" ? "en" : "fr") : [],
+  ]);
   if (page > 1 && posts.length === 0) notFound();
+
+  // Sans actualité dans l'autre langue, la catégorie n'y a pas de page
+  const translated = otherCategories.some(({ _id }) => _id === category?._id);
 
   return {
     page,
     categories,
     category,
+    translated,
     posts,
     pageCount: Math.ceil(total / POSTS_PER_PAGE),
   };
@@ -61,7 +69,7 @@ const getAlternates = (slugs: { fr: string | null; en: string | null }) => ({
 });
 
 export async function getNewsListMetadata(params: Params) {
-  const [{ page, category }, t, tNav] = await Promise.all([
+  const [{ page, category, translated }, t, tNav] = await Promise.all([
     loadList(params),
     getTranslations("News"),
     getTranslations("Navigation"),
@@ -77,13 +85,15 @@ export async function getNewsListMetadata(params: Params) {
       page > 1
         ? null
         : category
-          ? getAlternates(category.slugs)
+          ? translated
+            ? getAlternates(category.slugs)
+            : null
           : { fr: "/actualites", en: "/actualites" },
   });
 }
 
 export async function NewsList(params: Params) {
-  const [{ page, pageCount, posts, categories, category }, t, tNav] =
+  const [{ page, pageCount, posts, categories, category, translated }, t, tNav] =
     await Promise.all([
       loadList(params),
       getTranslations("News"),
@@ -92,7 +102,15 @@ export async function NewsList(params: Params) {
 
   return (
     <>
-      {category && <AlternateLinks alternates={getAlternates(category.slugs)} />}
+      {category && translated && (
+        <AlternateLinks alternates={getAlternates(category.slugs)} />
+      )}
+      <BreadcrumbJsonLd
+        items={[
+          { name: tNav("news"), href: "/actualites" },
+          ...(category ? [{ name: category.name, href: getListHref(1, category.slug) }] : []),
+        ]}
+      />
       <PageHeader
         title={category?.name ?? tNav("news")}
         eyebrow={category && tNav("news")}

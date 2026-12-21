@@ -7,9 +7,11 @@ import { LatestNews } from "@/components/sections/home/latest-news";
 import { Partners } from "@/components/sections/home/partners";
 import { Stats } from "@/components/sections/home/stats";
 import { Testimonials } from "@/components/sections/home/testimonials";
+import { JsonLd } from "@/components/seo/json-ld";
 import { buildMetadata } from "@/lib/metadata";
 import { getHomeData } from "@/lib/sanity/queries";
 import { getSiteIdentity } from "@/lib/site-identity";
+import { personData } from "@/lib/structured-data";
 
 export async function generateMetadata() {
   const { page } = await getHomeData(await getLocale());
@@ -33,6 +35,7 @@ export default async function HomePage() {
 
   return (
     <>
+      <JsonLd data={personData(site, locale)} />
       {isOn(page?.hero) ? (
         <Hero
           welcome={page?.hero?.welcome || t("welcome")}

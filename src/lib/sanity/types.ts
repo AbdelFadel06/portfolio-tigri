@@ -61,6 +61,7 @@ export type Post = Omit<PostCard, "category"> & {
   gallery: (SanityImage & { _key: string; caption: string | null })[] | null;
   attachments: { _key: string; title: string; file: SanityFile | null }[] | null;
   seo: Seo;
+  _updatedAt: string;
   translationSlug: string | null;
   related: PostCard[];
 };

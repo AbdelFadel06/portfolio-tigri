@@ -1,6 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { ContactForm } from "@/components/sections/contact/contact-form";
+import { BreadcrumbJsonLd } from "@/components/seo/json-ld";
 import { PageHeader } from "@/components/ui/page-header";
 import { Link } from "@/i18n/navigation";
 import { buildMetadata } from "@/lib/metadata";
@@ -30,6 +31,7 @@ export default async function ContactPage() {
 
   return (
     <>
+      <BreadcrumbJsonLd items={[{ name: tNav("contact"), href: "/contact" }]} />
       <PageHeader title={tNav("contact")} intro={t("intro")} />
       <section className="bg-tint-soft">
         <div className="site-container grid gap-8 py-10 md:py-22 lg:grid-cols-[1fr_1.4fr] lg:gap-16">

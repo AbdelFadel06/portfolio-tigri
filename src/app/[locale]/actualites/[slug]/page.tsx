@@ -3,17 +3,20 @@ import { notFound } from "next/navigation";
 import type { Locale } from "next-intl";
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import { AlternateLinks } from "@/components/layout/alternate-links";
+import { BreadcrumbJsonLd, JsonLd } from "@/components/seo/json-ld";
 import { ShareLinks } from "@/components/sections/news/share-links";
 import { FileRow } from "@/components/ui/file-row";
 import { PostCard } from "@/components/ui/post-card";
 import { RichText } from "@/components/ui/rich-text";
 import { SanityImage } from "@/components/ui/sanity-image";
 import { TextLink } from "@/components/ui/text-link";
-import { getPathname, Link, type Href } from "@/i18n/navigation";
-import { buildMetadata, siteUrl } from "@/lib/metadata";
+import { Link, type Href } from "@/i18n/navigation";
+import { absoluteUrl, buildMetadata } from "@/lib/metadata";
 import { getImageSize } from "@/lib/sanity/image";
 import { getPost, getPostSlugs } from "@/lib/sanity/queries";
 import type { Post } from "@/lib/sanity/types";
+import { getSiteIdentity } from "@/lib/site-identity";
+import { articleData } from "@/lib/structured-data";
 
 type Props = PageProps<"/[locale]/actualites/[slug]">;
 
@@ -59,27 +62,46 @@ export async function generateMetadata({ params }: Props) {
 const sectionTitle = "font-serif text-2xl font-medium md:text-3xl";
 
 export default async function PostPage({ params }: Props) {
-  const [{ slug }, locale, t, format] = await Promise.all([
+  const [{ slug }, locale, t, tNav, format] = await Promise.all([
     params,
     getLocale(),
     getTranslations("News"),
+    getTranslations("Navigation"),
     getFormatter(),
   ]);
-  const post = await getPost(locale, slug);
+  const [post, site] = await Promise.all([
+    getPost(locale, slug),
+    getSiteIdentity(locale),
+  ]);
   if (!post) notFound();
 
   const { title, category, coverImage, gallery, related } = post;
   const attachments = post.attachments?.flatMap(({ file, ...rest }) =>
     file ? [{ ...rest, file }] : [],
   );
-  const url = new URL(
-    getPathname({ locale, href: getPostHref(slug) }),
-    siteUrl,
-  ).href;
+  const url = absoluteUrl(locale, getPostHref(slug));
 
   return (
     <>
       <AlternateLinks alternates={getAlternates(post, locale)} />
+      <JsonLd data={articleData(post, url, site, locale)} />
+      <BreadcrumbJsonLd
+        items={[
+          { name: tNav("news"), href: "/actualites" },
+          ...(category
+            ? [
+                {
+                  name: category.name,
+                  href: {
+                    pathname: "/actualites/categorie/[slug]",
+                    params: { slug: category.slug },
+                  } as Href,
+                },
+              ]
+            : []),
+          { name: title, href: getPostHref(slug) },
+        ]}
+      />
       <article>
         <header className="bg-linear-to-b from-tint to-white">
           <div className="mx-auto flex max-w-196 flex-col gap-5 px-5 pt-6 pb-8 md:px-8 md:pt-14 md:pb-10">
