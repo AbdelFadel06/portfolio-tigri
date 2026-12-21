@@ -70,11 +70,14 @@ function Medallion({
   titles: string[];
 }) {
   return (
-    <div className="medallion-strip group -mt-10 flex w-28 flex-col justify-end self-stretch rounded-b-full bg-accent p-1.5 pt-6 md:-mt-24 md:w-64 md:p-3 md:pt-16 lg:-mt-28 lg:w-80 lg:p-4">
-      <TypingText
-        texts={titles}
-        className="mb-2 block min-h-[2lh] text-center text-[9px] leading-snug font-semibold tracking-[.12em] text-on-accent uppercase md:mb-4 md:min-h-[1lh] md:text-xs lg:text-sm"
-      />
+    <div className="medallion-strip group -mt-10 flex w-28 flex-col justify-end self-stretch rounded-b-full bg-accent p-1.5 pt-0 md:-mt-24 md:w-64 md:p-3 md:pt-0 lg:-mt-28 lg:w-80 lg:p-4 lg:pt-0">
+      {/* Le titre tapé est centré entre le haut de la bande et la photo */}
+      <div className="flex min-h-16 flex-1 items-center justify-center py-2 md:min-h-24 md:py-4">
+        <TypingText
+          texts={titles}
+          className="block min-h-[2lh] text-center text-[10.5px] leading-snug font-bold tracking-[.08em] text-white uppercase md:min-h-[1lh] md:text-[13px] lg:text-[15px]"
+        />
+      </div>
       <div className="medallion-photo relative">
         <span
           aria-hidden="true"
