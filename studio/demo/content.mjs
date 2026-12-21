@@ -75,15 +75,15 @@ const translation = (id, type) => ({
 const siteSettings = {
   _id: "siteSettings",
   _type: "siteSettings",
-  name: "Stéphania TIGRI",
+  name: "Stéphania Tigri",
   jobTitle: str(
-    "Gestionnaire de projets",
-    "Project Manager",
+    "Gestion de projets | Suivi & évaluation",
+    "Project management | Monitoring & evaluation",
   ),
   photo: {
     _type: "localizedImage",
     _sanityAsset: asset("image", "photo-stephania.webp"),
-    alt: str("Portrait de Stéphania TIGRI", "Portrait of Stéphania TIGRI"),
+    alt: str("Portrait de Stéphania Tigri", "Portrait of Stéphania Tigri"),
   },
   menu: { about: true, news: true, resources: true, testimonials: true },
 };
@@ -129,8 +129,8 @@ const homePage = {
       "Welcome to my professional space",
     ),
     typedTitles: text(
-      "Gestionnaire de projets\nChargée de suivi-évaluation",
-      "Project Manager\nM&E Officer",
+      "Gestionnaire de projets\nSpécialiste en Suivi & Évaluation",
+      "Project Manager\nMonitoring & Evaluation Specialist",
     ),
     intro: text(
       `J'accompagne des ONG, des institutions publiques et des organisations communautaires d'Afrique de l'Ouest dans la conduite de leurs projets et la mesure de leurs résultats.`,
@@ -192,42 +192,12 @@ const homePage = {
   },
 };
 
-const timeline = [
-  [
-    "Depuis 2024",
-    "Since 2024",
-    "Consultante indépendante en suivi-évaluation",
-    "Independent monitoring and evaluation consultant",
-    "Missions au Bénin, au Togo et au Sénégal",
-    "Évaluations à mi-parcours et finales, conception de systèmes de suivi et formation d'équipes de projet.",
-    "Mid-term and final evaluations, design of monitoring systems and training of project teams.",
-  ],
-  [
-    "2022 - 2024",
-    "2022 - 2024",
-    "Chargée de suivi-évaluation",
-    "Monitoring and evaluation officer",
-    "ONG de sécurité alimentaire, Ouagadougou",
-    "Suivi d'un programme de sécurité alimentaire dans deux pays, avec une équipe de quatre enquêteurs.",
-    "Monitored a food security programme in two countries, with a team of four enumerators.",
-  ],
-  [
-    "2021 - 2022",
-    "2021 - 2022",
-    "Assistante de projets",
-    "Project assistant",
-    "Fondation pour l'éducation et l'eau, Cotonou",
-    "Appui à la coordination de projets d'éducation des filles et d'accès à l'eau en milieu rural.",
-    "Supported the coordination of girls' education and rural water access projects.",
-  ],
-];
-
 const aboutPage = {
   _id: "aboutPage",
   _type: "aboutPage",
   presentation: rich(
     blocks(
-      `Je suis Stéphania TIGRI, spécialiste en gestion de projets et en suivi-évaluation. Depuis cinq ans, j'interviens auprès d'organisations qui agissent pour l'éducation, la santé, l'agriculture et l'accès à l'eau en Afrique de l'Ouest.`,
+      `Je suis Stéphania Tigri, spécialiste en gestion de projets et en suivi-évaluation. Depuis cinq ans, j'interviens auprès d'organisations qui agissent pour l'éducation, la santé, l'agriculture et l'accès à l'eau en Afrique de l'Ouest.`,
       "Mon rôle : aider les équipes à clarifier ce qu'elles veulent changer, à suivre leurs progrès avec des données fiables et à en tirer des décisions utiles.",
       "## Ma façon de travailler",
       "- Partir du terrain, avec les communautés et les équipes locales.",
@@ -235,7 +205,7 @@ const aboutPage = {
       "- Transmettre les outils pour que le suivi continue après la mission.",
     ),
     blocks(
-      `I am Stéphania TIGRI, a specialist in project management and in monitoring and evaluation. For five years, I have worked with organisations active in education, health, agriculture and water access in West Africa.`,
+      `I am Stéphania Tigri, a specialist in project management and in monitoring and evaluation. For five years, I have worked with organisations active in education, health, agriculture and water access in West Africa.`,
       "My role: helping teams clarify what they want to change, track their progress with reliable data and turn it into useful decisions.",
       "## How I work",
       "- Start from the field, with communities and local teams.",
@@ -243,25 +213,6 @@ const aboutPage = {
       "- Hand over the tools so that monitoring continues after the assignment.",
     ),
   ),
-  cv: { fr: file("cv-stephania-tigri.pdf") },
-  timeline: timeline.map(([periodFr, periodEn, fr, en, organization, textFr, textEn]) => ({
-    _key: key(),
-    _type: "timelineItem",
-    period: str(periodFr, periodEn),
-    title: str(`${fr}`, `${en}`),
-    organization,
-    description: text(textFr, textEn),
-  })),
-  education: [
-    ["2020", "Master en gestion de projets de développement", "Master's in development project management", "Cotonou"],
-    ["2023", "Certificat en suivi-évaluation axé sur les résultats", "Certificate in results-based monitoring and evaluation", "Dakar"],
-  ].map(([year, fr, en, school]) => ({
-    _key: key(),
-    _type: "educationItem",
-    year,
-    title: str(`${fr}`, `${en}`),
-    school,
-  })),
   skills: [
     ["Cadre logique", "Logical framework"],
     ["Théorie du changement", "Theory of change"],
