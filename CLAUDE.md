@@ -87,11 +87,10 @@ Couleurs :
 | Texte clair sur fond sombre | `#B8C7C2` |
 | Vert foncé des grands blocs (hero, appel au contact) | `#14423A` |
 | Accent sur fond sombre (point des titres) | `#6CC7A3` |
-| Fond autour du cadre de page | `#EAF1EE` |
 
 - Typographie avec `next/font/google` : **Anton** (titres en capitales, utilitaire `display`) et **Inter** (texte, 400–600).
 - Titres terminés par un **point vert** (composant `TitleText`).
-- **Cadre de page** (utilitaire `frame`) : blanc, 1440 px max, marge autour à partir de 768 px (environ 4 % de la largeur sur grand écran), lignes verticales en pointillé derrière le contenu. Marge intérieure : 20 px sur mobile, 40 px sur tablette, 48 px sur ordinateur (`site-container`). Sections espacées d'environ 96 px (40 px sur mobile).
+- **Cadre de page** (utilitaire `frame`) : blanc, 1440 px max, sans marge extérieure, lignes verticales en pointillé derrière le contenu. Marge intérieure : 20 px sur mobile, 40 px sur tablette, 48 px sur ordinateur (`site-container`). Sections espacées d'environ 96 px (40 px sur mobile).
 - Angles nets pour les cartes et les blocs ; boutons en pilule avec une flèche dans un rond (`ButtonLink`, `buttonClass`).
 - Sur-titres en Anton, capitales, couleur accent (utilitaire `eyebrow`), au-dessus de chaque titre de section.
 - Pas de barres de compétences en pourcentage ni de « récompenses » sans données réelles fournies par la cliente.

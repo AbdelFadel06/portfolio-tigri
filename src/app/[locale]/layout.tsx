@@ -44,7 +44,7 @@ export default async function LocaleLayout({
           >
             {t("skipToContent")}
           </a>
-          <div className="frame flex min-h-dvh flex-col lg:min-h-[calc(100dvh-2*var(--frame-gutter))]">
+          <div className="frame flex min-h-dvh flex-col">
             <Header />
             <main id="content" tabIndex={-1} className="flex-1 outline-none">
               {children}

@@ -23,8 +23,6 @@
   --color-danger: #a3312a;
   /* Bord des champs : contraste d'au moins 3:1 avec le fond */
   --color-control: #7d8f89;
-  /* Fond autour du cadre de la page */
-  --color-frame: #eaf1ee;
 
   /* Largeur maximale du cadre de la page */
   --container-frame: 90rem;
@@ -41,23 +39,20 @@
 
 @layer base {
   :root {
-    /* Marge autour du cadre, et marge intérieure du contenu */
-    --frame-gutter: 0px;
+    /* Marge intérieure du contenu */
     --frame-pad: 1.25rem;
 
     @variant md {
-      --frame-gutter: 1.5rem;
       --frame-pad: 2.5rem;
     }
 
     @variant lg {
-      --frame-gutter: clamp(1.5rem, 4vw, 5rem);
       --frame-pad: 3rem;
     }
   }
 
   body {
-    @apply bg-frame font-sans text-ink antialiased;
+    @apply bg-white font-sans text-ink antialiased;
   }
 
   :focus-visible {
@@ -95,20 +90,13 @@
   -webkit-text-stroke: 1.5px var(--color-accent);
 }
 
-/*
- * Cadre de la page : centré, avec une marge tout autour à partir de la
- * tablette, et des lignes verticales en pointillé derrière le contenu.
- */
+/* Cadre de la page : centré, avec des lignes verticales en pointillé derrière le contenu. */
 @utility frame {
   position: relative;
   isolation: isolate;
-  width: min(100% - 2 * var(--frame-gutter), var(--container-frame));
+  width: 100%;
+  max-width: var(--container-frame);
   margin-inline: auto;
-  background-color: white;
-
-  @variant lg {
-    margin-block: var(--frame-gutter);
-  }
 
   &::before {
     content: "";
