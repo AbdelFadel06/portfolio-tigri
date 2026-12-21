@@ -7,7 +7,7 @@ Langue de travail : réponds et commente en français. Code, noms de variables e
 ## Documents de référence (à lire avant de coder une rubrique)
 
 - `docs/cahier-technique.md` : arborescence, sections, i18n, modèle de contenu, formulaires. **Source de vérité.**
-- `docs/maquette/accueil-ordinateur.html` et `docs/maquette/accueil-mobile.html` : maquette validée de la page d'accueil. Reproduis sa mise en page, ses couleurs, sa typographie et ses espacements. Les textes entre crochets `[...]` sont des emplacements : ils viennent de Sanity, jamais en dur.
+- `docs/maquette/accueil-ordinateur.html` et `docs/maquette/accueil-mobile.html` : première maquette de la page d'accueil (contenus et ordre des sections). **Son style visuel est remplacé** par la direction décrite dans « Design » ci-dessous (décembre 2026, choix du porteur du projet). Les textes entre crochets `[...]` sont des emplacements : ils viennent de Sanity, jamais en dur.
 - `docs/cahier-des-charges-client.docx` : la demande d'origine de la cliente (écrite pour WordPress, la stack a changé depuis avec son accord).
 
 Si une demande contredit ces documents, signale-le avant de coder.
@@ -71,7 +71,9 @@ Après chaque tâche : `pnpm lint && pnpm typecheck && pnpm build` doivent passe
 - **Sélecteur de langue** : drapeaux en SVG (jamais en emoji) + texte « FR » / « EN ». Sur un article, il cherche la traduction via `translation.metadata` ; s'il n'y en a pas, il renvoie vers la liste des actualités de l'autre langue.
 - SEO : `generateMetadata` sur chaque page avec `alternates.languages` (`fr`, `en`, `x-default` → `/fr`). Un article sans traduction ne déclare pas d'alternative.
 
-## Design (d'après la maquette)
+## Design
+
+Direction depuis décembre 2026 : portfolio éditorial inspiré d'un modèle sombre (« PROFTO »), adapté en **fond blanc et accent vert**.
 
 Couleurs :
 
@@ -83,11 +85,15 @@ Couleurs :
 | Fond teinté | `#F2F6F4` / `#F5F8F7`, pastille `#E6F0EC` |
 | Bordures | `#E3EAE7`, boutons secondaires `#C9D5D1` |
 | Texte clair sur fond sombre | `#B8C7C2` |
+| Vert foncé des grands blocs (hero, appel au contact) | `#14423A` |
+| Accent sur fond sombre (point des titres) | `#6CC7A3` |
 
-- Typographie avec `next/font/google` : **Fraunces** (titres, poids 400–600) et **Inter** (texte, 400–600).
-- Conteneur max 1200 px, marges latérales 32 px (20 px sur mobile), sections espacées d'environ 96 px (40 px sur mobile).
-- Rayons : cartes 16–20 px, grands blocs 24–32 px, boutons en pilule.
-- Petits sur-titres en majuscules espacées (13 px, `letter-spacing: .12em`, couleur accent) au-dessus de chaque titre de section.
+- Typographie avec `next/font/google` : **Anton** (titres en capitales, utilitaire `display`) et **Inter** (texte, 400–600).
+- Titres terminés par un **point vert** (composant `TitleText`).
+- **Cadre de page** (utilitaire `frame`) : blanc, 1440 px max, sans marge extérieure, lignes verticales en pointillé derrière le contenu. Marge intérieure : 20 px sur mobile, 40 px sur tablette, 48 px sur ordinateur (`site-container`). Sections espacées d'environ 96 px (40 px sur mobile).
+- Angles nets pour les cartes et les blocs ; boutons en pilule avec une flèche dans un rond (`ButtonLink`, `buttonClass`).
+- Sur-titres en Anton, capitales, couleur accent (utilitaire `eyebrow`), au-dessus de chaque titre de section.
+- Pas de barres de compétences en pourcentage ni de « récompenses » sans données réelles fournies par la cliente.
 - Icônes : SVG au trait (lucide-react accepté), jamais d'emoji.
 - Mobile d'abord. Cibles tactiles d'au moins 44 px. Contraste d'au moins 4.5:1.
 - Mets ces valeurs dans le thème Tailwind (`@theme`), pas en dur dans les classes.

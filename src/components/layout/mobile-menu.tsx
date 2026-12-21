@@ -2,6 +2,7 @@
 
 import { Menu, X } from "lucide-react";
 import { useEffect, useRef, type ReactNode } from "react";
+import { TitleText } from "@/components/ui/title-text";
 import { Link, usePathname } from "@/i18n/navigation";
 import type { NavLink } from "@/lib/nav-items";
 
@@ -37,7 +38,7 @@ export function MobileMenu({ links, labels, siteName, footer }: Props) {
         aria-label={labels.open}
         aria-haspopup="dialog"
         onClick={() => dialogRef.current?.showModal()}
-        className="flex size-11 items-center justify-center rounded-full bg-ink text-white"
+        className="flex size-11 items-center justify-center rounded-full bg-accent text-white"
       >
         <Menu size={20} aria-hidden="true" />
       </button>
@@ -49,12 +50,14 @@ export function MobileMenu({ links, labels, siteName, footer }: Props) {
       >
         <div className="flex min-h-full flex-col px-5 pb-8">
           <div className="flex h-18 shrink-0 items-center justify-between">
-            <span className="font-serif text-xl font-semibold">{siteName}</span>
+            <span className="display text-2xl">
+              <TitleText>{siteName}</TitleText>
+            </span>
             <button
               type="button"
               aria-label={labels.close}
               onClick={close}
-              className="flex size-11 items-center justify-center rounded-full bg-ink text-white"
+              className="flex size-11 items-center justify-center rounded-full bg-accent text-white"
             >
               <X size={20} aria-hidden="true" />
             </button>
@@ -62,15 +65,15 @@ export function MobileMenu({ links, labels, siteName, footer }: Props) {
           <nav aria-label={labels.nav} className="flex flex-col py-6">
             {links.map(({ href, label }) => {
               // « Actualités » reste active sur un article
-        const active =
-          pathname === href || (href !== "/" && pathname.startsWith(`${href}/`));
+              const active =
+                pathname === href || (href !== "/" && pathname.startsWith(`${href}/`));
               return (
                 <Link
                   key={href}
                   href={href}
                   onClick={close}
                   aria-current={active ? "page" : undefined}
-                  className={`border-b border-line py-4 font-serif text-3xl font-medium ${active ? "text-accent" : "text-ink"}`}
+                  className={`display border-b border-line py-4 text-[40px] ${active ? "text-accent" : "text-ink"}`}
                 >
                   {label}
                 </Link>

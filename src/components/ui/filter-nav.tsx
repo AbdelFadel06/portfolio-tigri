@@ -12,10 +12,10 @@ export function FilterNav({ label, items }: { label: string; items: FilterItem[]
             <Link
               href={href}
               aria-current={active ? "true" : undefined}
-              className={`inline-flex min-h-11 items-center rounded-full border px-5 text-sm font-semibold transition-colors duration-200 ${
+              className={`inline-flex min-h-11 items-center rounded-full border px-5 text-[13px] font-semibold tracking-[.06em] uppercase transition-colors duration-200 ${
                 active
-                  ? "border-ink bg-ink text-white"
-                  : "border-line-strong bg-white hover:border-accent"
+                  ? "border-accent bg-accent text-white"
+                  : "border-line-strong bg-white hover:border-accent hover:text-accent"
               }`}
             >
               {name}

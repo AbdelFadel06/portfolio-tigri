@@ -9,7 +9,9 @@ import { FileRow } from "@/components/ui/file-row";
 import { PostCard } from "@/components/ui/post-card";
 import { RichText } from "@/components/ui/rich-text";
 import { SanityImage } from "@/components/ui/sanity-image";
+import { sectionTitleClass } from "@/components/ui/section-heading";
 import { TextLink } from "@/components/ui/text-link";
+import { TitleText } from "@/components/ui/title-text";
 import { Link, type Href } from "@/i18n/navigation";
 import { absoluteUrl, buildMetadata } from "@/lib/metadata";
 import { getImageSize } from "@/lib/sanity/image";
@@ -59,7 +61,7 @@ export async function generateMetadata({ params }: Props) {
   });
 }
 
-const sectionTitle = "font-serif text-2xl font-medium md:text-3xl";
+const sectionTitle = "display text-[30px] md:text-[38px]";
 
 export default async function PostPage({ params }: Props) {
   const [{ slug }, locale, t, tNav, format] = await Promise.all([
@@ -103,7 +105,7 @@ export default async function PostPage({ params }: Props) {
         ]}
       />
       <article>
-        <header className="bg-linear-to-b from-tint to-white">
+        <header>
           <div className="mx-auto flex max-w-196 flex-col gap-5 px-5 pt-6 pb-8 md:px-8 md:pt-14 md:pb-10">
             <TextLink href="/actualites">
               <ArrowLeft size={16} aria-hidden="true" className="mr-2" />
@@ -116,7 +118,7 @@ export default async function PostPage({ params }: Props) {
                     pathname: "/actualites/categorie/[slug]",
                     params: { slug: category.slug },
                   }}
-                  className="relative rounded-full bg-badge px-3 py-1.5 font-semibold text-accent after:absolute after:inset-x-0 after:-inset-y-2 hover:text-accent-dark"
+                  className="relative bg-badge px-3 py-1.5 text-xs font-semibold tracking-[.08em] text-accent uppercase after:absolute after:inset-x-0 after:-inset-y-2 hover:text-accent-dark"
                 >
                   {category.name}
                 </Link>
@@ -127,8 +129,8 @@ export default async function PostPage({ params }: Props) {
                 })}
               </time>
             </div>
-            <h1 className="font-serif text-[34px] leading-[1.15] font-medium text-balance md:text-5xl">
-              {title}
+            <h1 className="display text-[40px] leading-[0.98] text-balance md:text-[64px]">
+              <TitleText>{title}</TitleText>
             </h1>
             {post.excerpt && (
               <p className="text-lg leading-relaxed text-muted md:text-xl">
@@ -146,7 +148,7 @@ export default async function PostPage({ params }: Props) {
               height={1000}
               sizes="(min-width: 784px) 720px, 100vw"
               preload
-              className="h-auto w-full rounded-3xl"
+              className="h-auto w-full"
             />
           )}
           {post.body && <RichText value={post.body} />}
@@ -162,7 +164,7 @@ export default async function PostPage({ params }: Props) {
                         alt={image.alt ?? ""}
                         {...getImageSize(image)}
                         sizes="(min-width: 784px) 352px, (min-width: 640px) 50vw, 100vw"
-                        className="h-auto w-full rounded-2xl"
+                        className="h-auto w-full"
                       />
                       {image.caption && (
                         <figcaption className="text-sm text-subtle">
@@ -189,12 +191,12 @@ export default async function PostPage({ params }: Props) {
         </div>
       </article>
       {related.length > 0 && (
-        <section className="bg-tint-soft">
-          <div className="site-container flex flex-col gap-6 py-10 md:gap-10 md:py-22">
-            <h2 className="font-serif text-3xl font-medium md:text-[42px]">
-              {t("related")}
+        <section className="site-container pb-10 md:pb-24">
+          <div className="flex flex-col gap-8 border-t border-line pt-10 md:gap-12 md:pt-16">
+            <h2 className={sectionTitleClass}>
+              <TitleText>{t("related")}</TitleText>
             </h2>
-            <div className="grid gap-5 md:grid-cols-3 md:gap-7">
+            <div className="grid gap-4 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
               {related.map((item) => (
                 <PostCard key={item._id} post={item} />
               ))}

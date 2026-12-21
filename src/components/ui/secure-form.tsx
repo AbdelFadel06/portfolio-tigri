@@ -9,6 +9,7 @@ import {
   type ReactNode,
 } from "react";
 import { HONEYPOT_FIELD, initialFormState, type FormState } from "@/lib/forms/state";
+import { ButtonArrow, buttonClass } from "./button-styles";
 import { Turnstile } from "./turnstile";
 
 type Props = {
@@ -51,10 +52,10 @@ export function SecureForm({
         ref={successRef}
         tabIndex={-1}
         role="status"
-        className="flex flex-col items-start gap-3 rounded-3xl bg-badge p-6.5 outline-none md:p-9"
+        className="flex flex-col items-start gap-4 border border-line bg-badge p-6.5 outline-none md:p-10"
       >
         <CircleCheck size={32} aria-hidden="true" className="text-accent" />
-        <p className="font-serif text-2xl font-medium">{successTitle}</p>
+        <p className="display text-[32px] md:text-[40px]">{successTitle}</p>
         <p className="leading-[1.65] text-muted">{state.message}</p>
       </div>
     );
@@ -73,7 +74,7 @@ export function SecureForm({
         <p
           role="alert"
           tabIndex={-1}
-          className="flex items-start gap-2.5 rounded-xl border border-danger bg-white p-4 text-[15px] text-danger outline-none"
+          className="flex items-start gap-2.5 border border-danger bg-white p-4 text-[15px] text-danger outline-none"
         >
           <CircleAlert size={20} aria-hidden="true" className="mt-0.5 shrink-0" />
           {state.message}
@@ -97,9 +98,10 @@ export function SecureForm({
       <button
         type="submit"
         disabled={pending}
-        className="inline-flex min-h-12 items-center justify-center rounded-full bg-ink px-7 py-3 text-[15px] font-semibold text-white transition-colors duration-200 enabled:hover:bg-accent-dark disabled:opacity-60 sm:self-start"
+        className={`${buttonClass()} disabled:opacity-60 sm:self-start`}
       >
         {pending ? pendingLabel : submitLabel}
+        <ButtonArrow />
       </button>
     </form>
   );

@@ -132,7 +132,7 @@ export async function NewsList(params: Params) {
       </PageHeader>
       <section className="site-container flex flex-col gap-10 pb-12 md:gap-14 md:pb-24">
         {posts.length > 0 ? (
-          <div className="grid gap-5 md:grid-cols-2 md:gap-7 lg:grid-cols-3">
+          <div className="grid gap-4 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
             {posts.map((post) => (
               <PostCard key={post._id} post={post} heading="h2" />
             ))}

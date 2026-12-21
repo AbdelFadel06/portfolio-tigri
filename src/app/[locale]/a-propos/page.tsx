@@ -2,7 +2,10 @@ import { Download } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { PlaceholderPage } from "@/components/sections/placeholder-page";
 import { BreadcrumbJsonLd } from "@/components/seo/json-ld";
+import { pageTitleClass } from "@/components/ui/page-header";
 import { RichText } from "@/components/ui/rich-text";
+import { sectionTitleClass } from "@/components/ui/section-heading";
+import { TitleText } from "@/components/ui/title-text";
 import { buildMetadata } from "@/lib/metadata";
 import { getAboutPage } from "@/lib/sanity/queries";
 
@@ -20,7 +23,6 @@ export async function generateMetadata() {
   });
 }
 
-const sectionTitle = "font-serif text-3xl leading-tight font-medium md:text-[42px]";
 
 export default async function AboutPage() {
   const [page, t, tNav] = await Promise.all([
@@ -35,16 +37,16 @@ export default async function AboutPage() {
   return (
     <>
       <BreadcrumbJsonLd items={[{ name: tNav("about"), href: "/a-propos" }]} />
-      <section className="bg-linear-to-b from-tint to-white">
-        <div className="site-container flex flex-col gap-8 py-10 md:py-24">
-          <h1 className="font-serif text-[42px] leading-tight font-medium md:text-6xl">
-            {tNav("about")}
+      <section>
+        <div className="site-container flex flex-col gap-8 pt-10 pb-10 md:pt-20 md:pb-24">
+          <h1 className={pageTitleClass}>
+            <TitleText>{tNav("about")}</TitleText>
           </h1>
           {presentation && <RichText value={presentation} />}
           {cvUrl && (
             <a
               href={`${cvUrl}?dl=`}
-              className="inline-flex min-h-11 items-center justify-center gap-2 self-start rounded-full bg-ink px-6 py-3 text-[15px] font-semibold text-white transition-colors duration-200 hover:bg-accent-dark"
+              className="inline-flex min-h-12 items-center justify-center gap-2 self-start rounded-full bg-accent px-6 py-3 text-sm font-semibold tracking-[.06em] text-white uppercase transition-colors duration-200 hover:bg-accent-dark"
             >
               <Download size={18} aria-hidden="true" />
               {t("downloadCv")}
@@ -55,7 +57,9 @@ export default async function AboutPage() {
 
       {!!timeline?.length && (
         <section className="site-container flex flex-col gap-8 py-10 md:gap-12 md:py-24">
-          <h2 className={sectionTitle}>{t("timeline")}</h2>
+          <h2 className={sectionTitleClass}>
+            <TitleText>{t("timeline")}</TitleText>
+          </h2>
           <ol className="flex flex-col border-l border-line-strong">
             {timeline.map((item) => (
               <li
@@ -64,13 +68,13 @@ export default async function AboutPage() {
               >
                 <span
                   aria-hidden="true"
-                  className="absolute top-1.5 -left-[6.5px] size-3 rounded-full bg-accent ring-4 ring-white"
+                  className="absolute top-1.5 -left-[6.5px] size-3 bg-accent ring-4 ring-white"
                 />
                 <p className="text-sm font-semibold text-accent md:pt-0.5">
                   {item.period}
                 </p>
                 <div className="flex max-w-160 flex-col gap-1.5">
-                  <h3 className="text-lg font-semibold">{item.title}</h3>
+                  <h3 className="display text-[26px] md:text-[30px]">{item.title}</h3>
                   {item.organization && (
                     <p className="text-[15px] text-subtle">{item.organization}</p>
                   )}
@@ -87,14 +91,16 @@ export default async function AboutPage() {
       )}
 
       {!!skills?.length && (
-        <section className="bg-tint-soft">
-          <div className="site-container flex flex-col gap-8 py-10 md:py-22">
-            <h2 className={sectionTitle}>{t("skills")}</h2>
+        <section>
+          <div className="site-container flex flex-col gap-8 py-10 md:py-24">
+            <h2 className={sectionTitleClass}>
+              <TitleText>{t("skills")}</TitleText>
+            </h2>
             <ul className="flex flex-wrap gap-3">
               {skills.map(({ _key, name }) => (
                 <li
                   key={_key}
-                  className="rounded-full border border-line bg-white px-5 py-2.5 text-[15px] font-medium"
+                  className="border border-line bg-white px-5 py-3 text-sm font-semibold tracking-[.06em] uppercase"
                 >
                   {name}
                 </li>
@@ -106,7 +112,9 @@ export default async function AboutPage() {
 
       {!!education?.length && (
         <section className="site-container flex flex-col gap-8 py-10 md:py-24">
-          <h2 className={sectionTitle}>{t("education")}</h2>
+          <h2 className={sectionTitleClass}>
+            <TitleText>{t("education")}</TitleText>
+          </h2>
           <ul className="flex flex-col">
             {education.map(({ _key, year, title, school }) => (
               <li
@@ -115,7 +123,7 @@ export default async function AboutPage() {
               >
                 <p className="text-sm font-semibold text-accent md:pt-0.5">{year}</p>
                 <div>
-                  <h3 className="text-[17px] font-semibold">{title}</h3>
+                  <h3 className="display text-[24px] md:text-[26px]">{title}</h3>
                   {school && <p className="text-[15px] text-subtle">{school}</p>}
                 </div>
               </li>

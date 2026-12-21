@@ -11,7 +11,7 @@ const components: PortableTextComponents = {
   block: {
     normal: ({ children }) => <p>{children}</p>,
     h2: ({ children }) => (
-      <h2 className="pt-4 font-serif text-2xl font-medium text-ink md:text-3xl">
+      <h2 className="display pt-4 text-[30px] text-ink md:text-[38px]">
         {children}
       </h2>
     ),
@@ -19,7 +19,7 @@ const components: PortableTextComponents = {
       <h3 className="pt-2 text-xl font-semibold text-ink">{children}</h3>
     ),
     blockquote: ({ children }) => (
-      <blockquote className="border-l-2 border-accent pl-5 font-serif text-xl text-ink">
+      <blockquote className="border-l-4 border-accent pl-5 text-xl leading-relaxed font-medium text-ink">
         {children}
       </blockquote>
     ),
@@ -60,7 +60,7 @@ const components: PortableTextComponents = {
             {...getImageSize(value)}
             sizes="(min-width: 768px) 720px, 100vw"
             // Une photo verticale ne dépasse pas la hauteur de l'écran
-            className="h-auto max-h-[80vh] w-auto max-w-full rounded-2xl"
+            className="h-auto max-h-[80vh] w-auto max-w-full"
           />
           {value.caption && (
             <figcaption className="text-sm text-subtle">{value.caption}</figcaption>

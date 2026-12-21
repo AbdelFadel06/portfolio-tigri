@@ -7,7 +7,7 @@ import {
   Users,
   type LucideIcon,
 } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useFormatter, useTranslations } from "next-intl";
 import { SectionHeading } from "@/components/ui/section-heading";
 import type { ExpertiseItem } from "@/lib/sanity/types";
 
@@ -23,31 +23,31 @@ const icons: Record<string, LucideIcon> = {
 
 export function Expertise({ title, items }: { title: string; items: ExpertiseItem[] }) {
   const t = useTranslations("Home");
+  const format = useFormatter();
 
   return (
-    <section className="site-container flex flex-col gap-6 py-10 md:gap-10 md:py-24">
+    <section className="site-container flex flex-col gap-8 py-14 md:gap-12 md:pt-32 md:pb-24">
       <SectionHeading eyebrow={t("expertise.eyebrow")} title={title} />
       <ul
-        className={`grid gap-4 md:gap-6 ${items.length === 4 ? "md:grid-cols-2 lg:grid-cols-4" : "md:grid-cols-3"}`}
+        className={`grid gap-4 md:grid-cols-2 md:gap-6 ${items.length === 4 ? "xl:grid-cols-4" : "lg:grid-cols-3"}`}
       >
-        {items.map((item) => {
+        {items.map((item, index) => {
           const Icon = icons[item.icon ?? ""] ?? ClipboardList;
           return (
             <li
               key={item._key}
-              className="card flex items-start gap-4 rounded-[18px] border border-line p-5.5 md:flex-col md:rounded-[20px] md:p-8"
+              className="card flex flex-col gap-8 border border-line bg-white p-6 md:gap-12 md:p-8"
             >
-              <Icon
-                strokeWidth={1.6}
-                aria-hidden="true"
-                className="size-8 shrink-0 text-accent md:size-10"
-              />
-              <div className="flex flex-col gap-1.5 md:gap-4">
-                <h3 className="text-[17px] font-semibold md:text-xl">{item.title}</h3>
+              <div className="flex items-start justify-between gap-4">
+                <Icon strokeWidth={1.6} aria-hidden="true" className="size-9 text-accent" />
+                <span aria-hidden="true" className="outline-number text-[64px] md:text-[80px]">
+                  {format.number(index + 1, { minimumIntegerDigits: 2 })}
+                </span>
+              </div>
+              <div className="flex flex-col gap-3">
+                <h3 className="display text-[26px] md:text-[30px]">{item.title}</h3>
                 {item.description && (
-                  <p className="text-sm leading-[1.65] text-muted md:text-[15px]">
-                    {item.description}
-                  </p>
+                  <p className="text-[15px] leading-[1.65] text-muted">{item.description}</p>
                 )}
               </div>
             </li>

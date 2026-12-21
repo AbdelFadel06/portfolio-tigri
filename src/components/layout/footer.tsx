@@ -1,11 +1,14 @@
 import { getLocale, getTranslations } from "next-intl/server";
+import { ButtonLink } from "@/components/ui/button-link";
+import { TitleText } from "@/components/ui/title-text";
 import { Link } from "@/i18n/navigation";
 import { getNavItems } from "@/lib/nav-items";
 import { getSiteIdentity } from "@/lib/site-identity";
 import { LanguageSwitcher } from "./language-switcher";
 
 const linkClass =
-  "flex min-h-11 items-center hover:text-white transition-colors duration-200";
+  "display flex min-h-11 items-center text-xl text-white transition-colors duration-200 hover:text-on-accent md:text-2xl";
+const columnTitle = "mb-2 text-xs font-semibold tracking-[.12em] text-on-dark uppercase";
 
 export async function Footer() {
   const locale = await getLocale();
@@ -19,53 +22,78 @@ export async function Footer() {
     { key: "linkedin", url: site.linkedinUrl },
     { key: "facebook", url: site.facebookUrl },
   ] as const;
+  const hasSocial = socialLinks.some(({ url }) => url);
 
   return (
-    <footer className="bg-ink text-on-dark">
-      <div className="site-container flex flex-col gap-8 pt-10 pb-8 md:gap-10 md:pt-16">
-        <div className="flex flex-wrap justify-between gap-x-10 gap-y-6">
-          <div className="flex flex-col gap-2.5">
-            <p className="font-serif text-xl text-white md:text-2xl">
-              {site.name}
-            </p>
-            <p className="text-[15px]">{site.jobTitle}</p>
+    <footer className="site-container pb-5 md:pb-(--frame-pad)">
+      <div className="flex flex-col gap-10 bg-ink px-5 pt-10 pb-6 text-on-dark md:gap-14 md:px-12 md:pt-16">
+        <div className="flex flex-wrap items-start justify-between gap-x-16 gap-y-10">
+          <div className="flex max-w-90 flex-col items-start gap-5">
+            <p className="text-[15px] leading-relaxed">{site.jobTitle}</p>
+            <ButtonLink href="/contact" variant="light">
+              {t("contactMe")}
+            </ButtonLink>
           </div>
-          <nav
-            aria-label={t("footer")}
-            className="grid grid-cols-2 gap-x-12 text-[15px] text-on-dark-strong"
-          >
-            {navItems
-              .filter(({ key }) => key !== "home")
-              .map(({ href, key }) => (
-                <Link key={key} href={href} className={linkClass}>
-                  {t(key)}
-                </Link>
-              ))}
-            {socialLinks.map(
-              ({ key, url }) =>
-                url && (
-                  <a
-                    key={key}
-                    href={url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={linkClass}
-                  >
-                    {t(key)}
-                  </a>
-                ),
+          <div className="flex flex-wrap gap-x-20 gap-y-8">
+            <nav aria-label={t("footer")}>
+              <p className={columnTitle} aria-hidden="true">
+                {t("menu")}
+              </p>
+              <ul>
+                {navItems.map(({ href, key }) => (
+                  <li key={key}>
+                    <Link href={href} className={linkClass}>
+                      {t(key)}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            {hasSocial && (
+              <div>
+                <p className={columnTitle}>{t("social")}</p>
+                <ul>
+                  {socialLinks.map(
+                    ({ key, url }) =>
+                      url && (
+                        <li key={key}>
+                          <a
+                            href={url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className={linkClass}
+                          >
+                            {t(key)}
+                          </a>
+                        </li>
+                      ),
+                  )}
+                </ul>
+              </div>
             )}
-          </nav>
+          </div>
+        </div>
+        {/* Grand nom en bas du site, comme une signature */}
+        <div className="@container" aria-hidden="true">
+          <p className="display text-[13cqi] leading-[0.8] whitespace-nowrap text-white">
+            <TitleText dotClassName="text-accent-bright">{site.name}</TitleText>
+          </p>
         </div>
         <div className="flex flex-col gap-x-6 gap-y-2 border-t border-line-dark pt-6 text-sm md:flex-row md:flex-wrap md:items-center md:justify-between">
           <span>
             © {new Date().getFullYear()} {site.name}
           </span>
           <div className="flex flex-wrap items-center gap-x-6">
-            <Link href="/confidentialite" className={`${linkClass} underline`}>
+            <Link
+              href="/confidentialite"
+              className="flex min-h-11 items-center underline transition-colors duration-200 hover:text-white"
+            >
               {t("privacy")}
             </Link>
-            <Link href="/mentions-legales" className={`${linkClass} underline`}>
+            <Link
+              href="/mentions-legales"
+              className="flex min-h-11 items-center underline transition-colors duration-200 hover:text-white"
+            >
               {t("legalNotice")}
             </Link>
             <div className="py-2">

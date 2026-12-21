@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
-import { Fraunces, Inter } from "next/font/google";
+import { Anton, Inter } from "next/font/google";
 import type { ReactNode } from "react";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
@@ -11,11 +11,7 @@ import { getSiteIdentity } from "@/lib/site-identity";
 import "../globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
-const fraunces = Fraunces({
-  subsets: ["latin"],
-  axes: ["opsz"],
-  variable: "--font-fraunces",
-});
+const anton = Anton({ subsets: ["latin"], weight: "400", variable: "--font-anton" });
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -38,8 +34,8 @@ export default async function LocaleLayout({
   const t = await getTranslations("Navigation");
 
   return (
-    <html lang={locale} className={`${inter.variable} ${fraunces.variable}`}>
-      <body className="flex min-h-dvh flex-col">
+    <html lang={locale} className={`${inter.variable} ${anton.variable}`}>
+      <body>
         {/* Les composants client reçoivent leurs textes en props : rien à envoyer ici */}
         <NextIntlClientProvider messages={null}>
           <a
@@ -48,11 +44,13 @@ export default async function LocaleLayout({
           >
             {t("skipToContent")}
           </a>
-          <Header />
-          <main id="content" tabIndex={-1} className="flex-1 outline-none">
-            {children}
-          </main>
-          <Footer />
+          <div className="frame flex min-h-dvh flex-col">
+            <Header />
+            <main id="content" tabIndex={-1} className="flex-1 outline-none">
+              {children}
+            </main>
+            <Footer />
+          </div>
         </NextIntlClientProvider>
       </body>
     </html>

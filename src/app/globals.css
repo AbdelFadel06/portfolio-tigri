@@ -5,6 +5,8 @@
   --color-ink-soft: #33454f;
   --color-accent: #1f5e4f;
   --color-accent-dark: #14423a;
+  /* Accent lisible sur les fonds sombres (point des titres, sur-titres) */
+  --color-accent-bright: #6cc7a3;
   --color-muted: #4a5a63;
   --color-subtle: #66767e;
   --color-tint: #f2f6f4;
@@ -22,20 +24,33 @@
   /* Bord des champs : contraste d'au moins 3:1 avec le fond */
   --color-control: #7d8f89;
 
-  --container-site: 75rem;
+  /* Largeur maximale du cadre de la page */
+  --container-frame: 90rem;
   /* Largeur à partir de laquelle le menu complet tient sur une ligne */
   --breakpoint-nav: 70rem;
 
-  --text-eyebrow: 0.8125rem;
-  --tracking-eyebrow: 0.12em;
+  --tracking-display: 0.01em;
 }
 
 @theme inline {
   --font-sans: var(--font-inter), system-ui, sans-serif;
-  --font-serif: var(--font-fraunces), Georgia, serif;
+  --font-display: var(--font-anton), Impact, "Arial Narrow", sans-serif;
 }
 
 @layer base {
+  :root {
+    /* Marge intérieure du contenu */
+    --frame-pad: 1.25rem;
+
+    @variant md {
+      --frame-pad: 2.5rem;
+    }
+
+    @variant lg {
+      --frame-pad: 3rem;
+    }
+  }
+
   body {
     @apply bg-white font-sans text-ink antialiased;
   }
@@ -52,11 +67,54 @@
 }
 
 @utility site-container {
-  @apply mx-auto w-full max-w-site px-5 md:px-8;
+  @apply w-full px-(--frame-pad);
 }
 
+/* Titres : capitales étroites (Anton n'existe qu'en un seul poids) */
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: var(--tracking-display);
+  text-transform: uppercase;
+}
+
+/* Petit sur-titre au-dessus des titres de section */
 @utility eyebrow {
-  @apply text-eyebrow font-semibold tracking-eyebrow text-accent uppercase;
+  @apply display text-[15px] tracking-[.04em] text-accent md:text-[17px];
+}
+
+/* Chiffres au trait, comme les étapes du modèle */
+@utility outline-number {
+  @apply display text-transparent;
+  -webkit-text-stroke: 1.5px var(--color-accent);
+}
+
+/* Cadre de la page : centré, avec des lignes verticales en pointillé derrière le contenu. */
+@utility frame {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: var(--container-frame);
+  margin-inline: auto;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0 var(--frame-pad);
+    z-index: -1;
+    display: none;
+    pointer-events: none;
+    background:
+      linear-gradient(to left, var(--color-line) 1px, transparent 1px),
+      linear-gradient(to right, var(--color-line) 1px, transparent 1px) 0 0 /
+        calc(100% / 6) 100%;
+    mask-image: repeating-linear-gradient(to bottom, #000 0 6px, transparent 6px 12px);
+
+    @variant md {
+      display: block;
+    }
+  }
 }
 
 /* Cartes : légère élévation, et zoom de l'image à 1,03 */

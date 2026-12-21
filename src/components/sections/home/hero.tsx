@@ -1,6 +1,7 @@
 import { useTranslations } from "next-intl";
 import { ButtonLink } from "@/components/ui/button-link";
 import { SanityImage } from "@/components/ui/sanity-image";
+import { TitleText } from "@/components/ui/title-text";
 import type { SanityImage as Photo } from "@/lib/sanity/types";
 
 type Props = {
@@ -11,48 +12,85 @@ type Props = {
   photo?: Photo | null;
 };
 
+/** Sceau rond : le titre professionnel écrit en cercle autour d'une étoile. */
+function Seal({ text }: { text: string }) {
+  const radius = 56;
+  return (
+    <svg viewBox="0 0 160 160" aria-hidden="true" className="size-36 lg:size-40">
+      <circle cx="80" cy="80" r="78" className="fill-accent stroke-white stroke-4" />
+      <path
+        id="seal-path"
+        fill="none"
+        d={`M80,80 m-${radius},0 a${radius},${radius} 0 1,1 ${radius * 2},0 a${radius},${radius} 0 1,1 -${radius * 2},0`}
+      />
+      <text className="fill-white text-[11px] font-semibold tracking-[.08em] uppercase">
+        <textPath href="#seal-path" textLength={2 * Math.PI * radius} lengthAdjust="spacing">
+          {`${text.replace(/\s*\|\s*/g, " · ")} · `}
+        </textPath>
+      </text>
+      <path
+        d="M80 58c1.6 13 7 20.4 22 22-15 1.6-20.4 9-22 22-1.6-13-7-20.4-22-22 15-1.6 20.4-9 22-22z"
+        className="fill-white"
+      />
+    </svg>
+  );
+}
+
 export function Hero({ welcome, name, jobTitle, intro, photo }: Props) {
   const t = useTranslations("Home");
   const tNav = useTranslations("Navigation");
+  const words = name.trim().split(/\s+/);
 
   return (
-    <section className="bg-linear-to-b from-tint to-white">
-      <div className="site-container flex flex-col gap-7 pt-7 pb-10 md:flex-row-reverse md:items-center md:justify-between md:gap-16 md:py-24">
+    <div className="relative">
+      <section className="relative isolate overflow-hidden bg-accent-dark text-white">
         {photo && (
-          <div className="relative md:w-105 md:shrink md:basis-2/5">
-            <div className="absolute inset-[24px_-24px_-24px_24px] hidden rounded-[28px] bg-portrait md:block" />
+          <div className="relative md:absolute md:inset-y-0 md:right-0 md:w-1/2">
             <SanityImage
               image={photo}
               alt={photo.alt ?? name}
-              width={840}
-              height={1050}
-              sizes="(min-width: 1200px) 420px, (min-width: 768px) 40vw, 100vw"
+              width={960}
+              height={1200}
+              sizes="(min-width: 768px) 50vw, 100vw"
               preload
-              className="relative aspect-square w-full rounded-3xl object-cover md:aspect-4/5 md:rounded-[28px]"
+              className="aspect-square w-full object-cover md:aspect-auto md:h-full"
             />
+            {/* Fondu vers le vert : le nom reste lisible là où il chevauche la photo */}
+            <div className="absolute inset-0 bg-linear-to-t from-accent-dark via-transparent to-transparent md:bg-linear-to-r md:via-accent-dark/30" />
           </div>
         )}
-        <div className="flex min-w-0 flex-1 flex-col gap-4.5 md:gap-5.5">
-          <p className="eyebrow">{welcome}</p>
-          <h1 className="font-serif text-[42px] leading-[1.04] font-medium tracking-[-.02em] lg:text-[68px]">
-            {name}
+        <div className="site-container relative flex flex-col gap-6 pt-2 pb-10 md:min-h-[38rem] md:justify-end md:gap-8 md:py-16 lg:min-h-[44rem]">
+          <p className="eyebrow text-accent-bright">{welcome}</p>
+          <h1 className="display pt-[0.12em] text-[clamp(4rem,18vw,11.5rem)] leading-[0.86]">
+            {words.map((word, index) => (
+              <span key={index} className="block">
+                {index === words.length - 1 ? (
+                  <TitleText dotClassName="text-accent-bright">{word}</TitleText>
+                ) : (
+                  word
+                )}
+              </span>
+            ))}
           </h1>
-          <p className="text-[17px] font-medium text-ink-soft lg:text-[22px]">
-            {jobTitle}
-          </p>
-          {intro && (
-            <p className="max-w-140 text-[15px] leading-[1.7] whitespace-pre-line text-muted md:text-[17px]">
-              {intro}
-            </p>
-          )}
-          <div className="flex flex-col gap-2.5 pt-2 sm:flex-row sm:flex-wrap sm:gap-3.5">
-            <ButtonLink href="/contact">{tNav("contactMe")}</ButtonLink>
-            <ButtonLink href="/actualites" variant="outline">
-              {t("seeNews")} →
-            </ButtonLink>
+          <div className="flex flex-col gap-5 md:max-w-[46%] md:gap-6">
+            <p className="text-sm font-semibold tracking-[.1em] uppercase">{jobTitle}</p>
+            {intro && (
+              <p className="text-[15px] leading-[1.7] whitespace-pre-line text-on-accent md:text-[17px]">
+                {intro}
+              </p>
+            )}
+            <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:flex-wrap">
+              <ButtonLink href="/contact" variant="light">
+                {tNav("contactMe")}
+              </ButtonLink>
+              <ButtonLink href="/actualites">{t("seeNews")}</ButtonLink>
+            </div>
           </div>
         </div>
+      </section>
+      <div className="absolute right-[8%] bottom-0 z-1 hidden translate-y-1/2 md:block">
+        <Seal text={jobTitle} />
       </div>
-    </section>
+    </div>
   );
 }
