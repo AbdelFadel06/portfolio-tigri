@@ -66,7 +66,7 @@ const circleSizes = "(min-width: 768px) 240px, 40vw";
 /** Cercle clair d'où la tête dépasse : le bas de la photo suit l'arrondi. */
 function CirclePortrait({ photo, alt }: PortraitProps) {
   return (
-    <div className="w-[39%] max-w-[15rem] pt-[7%] pb-4 md:w-1/2 md:pb-0">
+    <div className="w-[39%] max-w-[15rem] pt-16 pb-4 md:w-1/2 md:pt-[7%] md:pb-0">
       <div className="relative aspect-square">
         <div className="absolute inset-0 rounded-full bg-tint" />
         <div className="absolute inset-x-0 bottom-0 h-[116%] overflow-hidden rounded-b-full">
