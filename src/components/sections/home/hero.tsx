@@ -4,7 +4,6 @@ import { ButtonLink } from "@/components/ui/button-link";
 import { SanityImage } from "@/components/ui/sanity-image";
 import { TitleText } from "@/components/ui/title-text";
 import type {
-  BottomCorners,
   SanityImage as Photo,
   PhotoStyle,
 } from "@/lib/sanity/types";
@@ -16,15 +15,8 @@ type Props = {
   intro?: string | null;
   photo?: Photo | null;
   photoStyle?: PhotoStyle | null;
-  bottomCorners?: BottomCorners | null;
 };
 
-const cornerClass: Record<BottomCorners, string> = {
-  both: "rounded-b-[2.5rem] md:rounded-b-[5rem]",
-  left: "rounded-bl-[2.5rem] md:rounded-bl-[5rem]",
-  right: "rounded-br-[2.5rem] md:rounded-br-[5rem]",
-  none: "",
-};
 
 /** Sceau rond : le titre professionnel écrit en cercle autour d'une étoile. */
 function Seal({ text }: { text: string }) {
@@ -121,7 +113,6 @@ export function Hero({
   intro,
   photo,
   photoStyle,
-  bottomCorners,
 }: Props) {
   const t = useTranslations("Home");
   const tNav = useTranslations("Navigation");
@@ -130,9 +121,7 @@ export function Hero({
 
   return (
     <div className="relative">
-      <section
-        className={`relative isolate overflow-hidden bg-accent-dark text-white ${cornerClass[bottomCorners ?? "both"]}`}
-      >
+      <section className="relative isolate overflow-hidden bg-accent-dark text-white">
         <div className="site-container grid md:min-h-[38rem] md:grid-cols-2 md:gap-10 lg:min-h-[44rem] lg:gap-16">
           {photo && (
             <div className="flex justify-center md:order-2 md:items-center">

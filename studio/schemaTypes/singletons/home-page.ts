@@ -58,21 +58,6 @@ export const homePage = defineType({
             ],
           },
         }),
-        defineField({
-          name: "bottomCorners",
-          title: "Coins arrondis en bas du bandeau vert",
-          type: "string",
-          initialValue: "both",
-          options: {
-            layout: "radio",
-            list: [
-              { title: "Les deux", value: "both" },
-              { title: "À gauche", value: "left" },
-              { title: "À droite", value: "right" },
-              { title: "Aucun", value: "none" },
-            ],
-          },
-        }),
       ],
       {
         description:
