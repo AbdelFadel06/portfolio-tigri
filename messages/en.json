@@ -75,7 +75,15 @@
     "consult": "View",
     "consultLabel": "View: {title} (new tab)",
     "backToList": "All publications",
-    "shareLabel": "Share: {title}"
+    "shareLabel": "Share: {title}",
+    "consultPageLabel": "View: {title}",
+    "viewer": {
+      "label": "Document: {title}",
+      "loading": "Loading the document…",
+      "error": "The document could not be displayed here.",
+      "open": "Open in a new tab",
+      "pages": "Number of pages: {count}"
+    }
   },
   "About": {
     "expertise": "My areas of intervention",

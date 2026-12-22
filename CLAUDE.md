@@ -20,6 +20,7 @@ Si une demande contredit ces documents, signale-le avant de coder.
 - **Tailwind CSS 4**
 - **Resend** (e-mails), **Cloudflare Turnstile** (anti-spam)
 - **Embla Carousel** (témoignages). Pas d'autre bibliothèque d'animation sans accord.
+- **PDF.js** (`pdfjs-dist`) : affiche les PDF des ressources dans la page, sur tous les appareils (Android ne sait pas afficher un PDF intégré). Chargé seulement sur la page d'une ressource. Le CDN Sanity doit autoriser l'adresse du site (`sanity cors add <url> --no-credentials`), à refaire pour le nom de domaine définitif.
 - Hébergement : **Cloudflare Workers** (plan gratuit). Vérifier l'adaptateur recommandé au moment du déploiement (OpenNext ou vinext). Le Studio Sanity est déployé à part (`sanity deploy`), pas dans l'app Next.
 - Gestionnaire de paquets : pnpm.
 
@@ -112,7 +113,7 @@ Discrètes et légères : le public a souvent une connexion lente.
 
 ## Composants serveur / client
 
-- Par défaut, tout est Server Component. `'use client'` seulement pour : sélecteur de langue, menu mobile, menu déroulant des filtres, carrousel, formulaires, animations au défilement.
+- Par défaut, tout est Server Component. `'use client'` seulement pour : sélecteur de langue, menu mobile, menus déroulants (filtres, partage), carrousel, formulaires, animations au défilement, visionneuse PDF.
 - Les requêtes Sanity se font côté serveur, avec des tags de cache (`post`, `resource`, `testimonial`, `homePage`…).
 - Le webhook Sanity appelle `POST /api/revalidate` (secret vérifié) qui lance `revalidateTag`.
 

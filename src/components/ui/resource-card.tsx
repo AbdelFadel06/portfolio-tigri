@@ -1,8 +1,9 @@
-import { FileText, Link2 } from "lucide-react";
+import { ArrowRight, FileText, Link2 } from "lucide-react";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
+import { Link, type Href } from "@/i18n/navigation";
 import { absoluteUrl } from "@/lib/metadata";
 import type { ResourceCard as Resource } from "@/lib/sanity/types";
-import { ConsultLink, formatFileMeta } from "./file-row";
+import { ConsultLink, consultClass, formatFileMeta } from "./file-row";
 import { useShareItems } from "./share-links";
 import { ShareMenu } from "./share-menu";
 
@@ -10,8 +11,9 @@ const shareClass =
   "inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-line-strong bg-white px-5 text-sm font-semibold transition-colors duration-200 hover:border-accent hover:text-accent max-sm:w-full";
 
 /**
- * Une publication : « Consulter » ouvre le document (ou la publication en
- * ligne) directement ; « Partager » diffuse l'adresse de sa page sur le site.
+ * Une publication. « Consulter » ouvre sa page sur le site, où le document
+ * s'affiche aussitôt ; une publication parue ailleurs s'ouvre sur son site
+ * d'origine. « Partager » diffuse l'adresse de la page sur le site.
  */
 export function ResourceCard({
   resource,
@@ -25,10 +27,8 @@ export function ResourceCard({
   const format = useFormatter();
   const locale = useLocale();
   const { title, summary, url, file, category, publishedAt } = resource;
-  const pageUrl = absoluteUrl(locale, {
-    pathname: "/ressources/[slug]",
-    params: { slug: resource.slug },
-  });
+  const pageHref: Href = { pathname: "/ressources/[slug]", params: { slug: resource.slug } };
+  const pageUrl = absoluteUrl(locale, pageHref);
   const shareItems = useShareItems(pageUrl, title);
   const Icon = file ? FileText : Link2;
 
@@ -49,7 +49,14 @@ export function ResourceCard({
         )}
       </div>
       <div className="mt-auto flex flex-col gap-3 pt-1 sm:flex-row sm:items-center">
-        <ConsultLink url={url} title={title} />
+        {file ? (
+          <Link href={pageHref} aria-label={t("consultPageLabel", { title })} className={consultClass}>
+            {t("consult")}
+            <ArrowRight size={16} aria-hidden="true" />
+          </Link>
+        ) : (
+          <ConsultLink url={url} title={title} />
+        )}
         <ShareMenu
           url={pageUrl}
           items={shareItems}

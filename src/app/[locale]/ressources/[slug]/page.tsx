@@ -5,6 +5,7 @@ import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import { AlternateLinks } from "@/components/layout/alternate-links";
 import { BreadcrumbJsonLd } from "@/components/seo/json-ld";
 import { ConsultLink, formatFileMeta } from "@/components/ui/file-row";
+import { PdfViewer } from "@/components/ui/pdf-viewer";
 import { ShareLinks } from "@/components/ui/share-links";
 import { TextLink } from "@/components/ui/text-link";
 import type { Href } from "@/i18n/navigation";
@@ -77,7 +78,7 @@ export default async function ResourcePage({ params }: Props) {
           { name: title, href: getResourceHref(slug) },
         ]}
       />
-      <article className="mx-auto flex max-w-196 flex-col gap-8 px-5 pt-6 pb-12 md:gap-10 md:px-8 md:pt-14 md:pb-20">
+      <article className="mx-auto flex max-w-216 flex-col gap-7 px-5 pt-6 pb-12 md:gap-8 md:px-8 md:pt-12 md:pb-20">
         <TextLink href="/ressources">
           <ArrowLeft size={16} aria-hidden="true" className="mr-2" />
           {t("backToList")}
@@ -96,30 +97,33 @@ export default async function ResourcePage({ params }: Props) {
               date: resource.publishedAt,
             })}
           </p>
-          <h1 className="display text-[36px] leading-[1.12] text-balance md:text-[56px]">
+          <h1 className="display text-[30px] leading-[1.15] text-balance md:text-[44px]">
             {title}
           </h1>
           {summary && (
-            <p className="text-lg leading-relaxed whitespace-pre-line text-muted">
+            <p className="leading-relaxed whitespace-pre-line text-muted md:text-lg">
               {summary}
             </p>
           )}
         </header>
-        <div className="flex flex-col gap-6 border-t border-line pt-8">
-          <div className="flex">
+        <ShareLinks url={pageUrl} title={title} compact />
+        {/* Le document s'affiche ici ; une publication parue ailleurs s'ouvre sur son site */}
+        {file?.extension === "pdf" ? (
+          <PdfViewer
+            url={url}
+            labels={{
+              label: t("viewer.label", { title }),
+              loading: t("viewer.loading"),
+              error: t("viewer.error"),
+              open: t("viewer.open"),
+              pages: t.raw("viewer.pages") as string,
+            }}
+          />
+        ) : (
+          <div className="flex border-t border-line pt-8">
             <ConsultLink url={url} title={title} />
           </div>
-          {/* Aperçu du PDF sur grand écran ; les téléphones l'ouvrent avec « Consulter » */}
-          {file?.extension === "pdf" && (
-            <iframe
-              src={url}
-              title={title}
-              loading="lazy"
-              className="hidden aspect-[3/4] max-h-[85vh] w-full border border-line md:block"
-            />
-          )}
-        </div>
-        <ShareLinks url={pageUrl} title={title} />
+        )}
       </article>
     </>
   );

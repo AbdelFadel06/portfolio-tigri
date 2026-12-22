@@ -75,7 +75,15 @@
     "consult": "Consulter",
     "consultLabel": "Consulter : {title} (nouvel onglet)",
     "backToList": "Toutes les publications",
-    "shareLabel": "Partager : {title}"
+    "shareLabel": "Partager : {title}",
+    "consultPageLabel": "Consulter : {title}",
+    "viewer": {
+      "label": "Document : {title}",
+      "loading": "Chargement du document…",
+      "error": "Le document n'a pas pu s'afficher ici.",
+      "open": "Ouvrir dans un nouvel onglet",
+      "pages": "Nombre de pages : {count}"
+    }
   },
   "About": {
     "expertise": "Mes domaines d'intervention",

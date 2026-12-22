@@ -44,13 +44,30 @@ export function useShareItems(url: string, title: string): ShareItem[] {
   ];
 }
 
-export function ShareLinks({ url, title }: { url: string; title: string }) {
+export function ShareLinks({
+  url,
+  title,
+  compact,
+}: {
+  url: string;
+  title: string;
+  /** Sur une ligne, sans filet ni titre au-dessus : en tête de page */
+  compact?: boolean;
+}) {
   const t = useTranslations("Share");
   const items = useShareItems(url, title);
 
   return (
-    <section className="flex flex-col gap-4 border-t border-line pt-8">
-      <h2 className="text-lg font-semibold">{t("title")}</h2>
+    <section
+      className={
+        compact
+          ? "flex flex-wrap items-center gap-x-4 gap-y-3"
+          : "flex flex-col gap-4 border-t border-line pt-8"
+      }
+    >
+      <h2 className={compact ? "text-sm font-semibold text-subtle" : "text-lg font-semibold"}>
+        {t("title")}
+      </h2>
       <ul className="flex flex-wrap gap-2.5">
         {items.map(({ name, href, label }) => (
           <li key={name}>
