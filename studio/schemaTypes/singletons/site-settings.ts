@@ -35,7 +35,8 @@ export const siteSettings = defineType({
     localizedString({
       name: "jobTitle",
       title: "Titre professionnel",
-      description: "Par exemple : Gestion de projets | Suivi et évaluation.",
+      description:
+        "Affiché sous votre nom sur l'accueil et dans le sceau rond. Séparez les parties par « | », par exemple : Gestion de projets | Suivi & évaluation.",
       required: true,
       group: "identity",
     }),

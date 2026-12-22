@@ -10,12 +10,11 @@ import { getWriteClient } from "@/lib/sanity/write-client";
 // Les messages sont des clés de traduction (Testimonials.errors.*)
 const schema = z.object({
   name: z.string().trim().min(2, "name").max(100, "name"),
-  role: z.string().trim().max(120, "tooLong"),
-  organization: z.string().trim().max(120, "tooLong"),
+  role: z.string().trim().min(2, "role").max(120, "tooLong"),
+  organization: z.string().trim().min(2, "organization").max(120, "tooLong"),
   quote: z.string().trim().min(20, "quoteShort").max(1500, "quoteLong"),
-  consent: z.literal("on", "consent"),
 });
-type ErrorKey = "name" | "tooLong" | "quoteShort" | "quoteLong" | "consent";
+type ErrorKey = "name" | "role" | "organization" | "tooLong" | "quoteShort" | "quoteLong";
 
 /** Enregistre le témoignage en brouillon : rien n'est publié sans validation. */
 export async function submitTestimonial(
@@ -41,8 +40,8 @@ export async function submitTestimonial(
           _id: `drafts.${crypto.randomUUID()}`,
           _type: "testimonial",
           name,
-          ...(role && { role }),
-          ...(organization && { organization }),
+          role,
+          organization,
           originalLanguage: locale,
           quote,
         });
@@ -58,8 +57,8 @@ export async function submitTestimonial(
           "Un nouveau témoignage attend votre validation.",
           "",
           `Nom : ${name}`,
-          `Fonction : ${role || "non précisée"}`,
-          `Structure : ${organization || "non précisée"}`,
+          `Fonction : ${role}`,
+          `Structure : ${organization}`,
           "",
           quote,
           "",

@@ -52,7 +52,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [
     navItems,
     aboutPage,
-    { posts, translations },
+    { posts, resources, translations },
     categoriesFr,
     categoriesEn,
     resourcesFr,
@@ -101,6 +101,35 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     );
   }
 
+  // Ressources : même principe que les articles
+  const resourceById = new Map(resources.map((item) => [item._id, item]));
+  const linkedResources = new Set<string>();
+  const resourcePages: Entry[] = [];
+  const resourceHref = (slug: string): Href => ({
+    pathname: "/ressources/[slug]",
+    params: { slug },
+  });
+  for (const { ids } of translations) {
+    const group = (ids ?? []).flatMap((id) => resourceById.get(id) ?? []);
+    if (group.length === 0) continue;
+    group.forEach(({ _id }) => linkedResources.add(_id));
+    resourcePages.push(
+      ...entries(
+        Object.fromEntries(group.map((item) => [item.language, resourceHref(item.slug)])),
+        Object.fromEntries(group.map((item) => [item.language, item._updatedAt])),
+      ),
+    );
+  }
+  for (const item of resources) {
+    if (linkedResources.has(item._id)) continue;
+    resourcePages.push(
+      ...entries(
+        { [item.language]: resourceHref(item.slug) },
+        { [item.language]: item._updatedAt },
+      ),
+    );
+  }
+
   // Catégories et types : seulement les langues où la liste n'est pas vide
   const categoryHref = (slug: string): Href => ({
     pathname: "/actualites/categorie/[slug]",
@@ -129,5 +158,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }),
   );
 
-  return [...pages, ...articles, ...categories, ...types];
+  return [...pages, ...articles, ...resourcePages, ...categories, ...types];
 }

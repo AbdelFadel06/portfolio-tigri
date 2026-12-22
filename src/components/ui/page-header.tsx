@@ -9,7 +9,7 @@ type Props = {
   children?: ReactNode;
 };
 
-export const pageTitleClass = "display text-[52px] text-balance md:text-[84px] lg:text-[104px]";
+export const pageTitleClass = "display text-[40px] leading-[1.1] text-balance md:text-[60px] md:leading-[1.08]";
 
 export function PageHeader({ title, eyebrow, intro, children }: Props) {
   return (

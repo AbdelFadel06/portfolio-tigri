@@ -1,7 +1,6 @@
 import { UserIcon } from "@sanity/icons/User";
 import { defineArrayMember, defineField, defineType } from "sanity";
-import { languages } from "../../lib/languages";
-import { localizedRichText, localizedString, localizedText } from "../fields";
+import { localizedRichText, localizedString } from "../fields";
 
 type LocalizedValue = { language?: string; value?: string }[] | undefined;
 const french = (items: LocalizedValue) =>
@@ -9,12 +8,11 @@ const french = (items: LocalizedValue) =>
 
 export const aboutPage = defineType({
   name: "aboutPage",
-  title: "À propos",
+  title: "À propos de moi",
   type: "document",
   icon: UserIcon,
   groups: [
     { name: "intro", title: "Présentation", default: true },
-    { name: "career", title: "Parcours" },
     { name: "skills", title: "Compétences" },
     { name: "seo", title: "Référencement" },
   ],
@@ -26,81 +24,10 @@ export const aboutPage = defineType({
       group: "intro",
     }),
     defineField({
-      name: "cv",
-      title: "CV en PDF (facultatif)",
-      description:
-        "Ce fichier est public : retirez votre adresse, votre téléphone et votre e-mail personnels.",
-      type: "object",
-      group: "intro",
-      fields: languages.map(({ id, title }) =>
-        defineField({
-          name: id,
-          title,
-          type: "file",
-          options: { accept: "application/pdf" },
-        }),
-      ),
-    }),
-    defineField({
-      name: "timeline",
-      title: "Étapes du parcours",
-      description: "De la plus récente à la plus ancienne. Glissez pour réordonner.",
-      type: "array",
-      group: "career",
-      of: [
-        defineArrayMember({
-          name: "timelineItem",
-          title: "Étape",
-          type: "object",
-          fields: [
-            localizedString({
-              name: "period",
-              title: "Période",
-              description: "Par exemple : 2021 - 2024, ou Depuis 2024.",
-              required: true,
-            }),
-            localizedString({ name: "title", title: "Poste ou mission", required: true }),
-            defineField({ name: "organization", title: "Structure", type: "string" }),
-            localizedText({ name: "description", title: "Description (facultatif)" }),
-          ],
-          preview: {
-            select: { title: "title", period: "period", organization: "organization" },
-            prepare: ({ title, period, organization }) => ({
-              title: french(title) ?? "Étape",
-              subtitle: [french(period), organization].filter(Boolean).join(" · "),
-            }),
-          },
-        }),
-      ],
-    }),
-    defineField({
-      name: "education",
-      title: "Formations",
-      type: "array",
-      group: "career",
-      of: [
-        defineArrayMember({
-          name: "educationItem",
-          title: "Formation",
-          type: "object",
-          fields: [
-            defineField({ name: "year", title: "Année", type: "string" }),
-            localizedString({ name: "title", title: "Diplôme ou formation", required: true }),
-            defineField({ name: "school", title: "Établissement", type: "string" }),
-          ],
-          preview: {
-            select: { title: "title", year: "year", school: "school" },
-            prepare: ({ title, year, school }) => ({
-              title: french(title) ?? "Formation",
-              subtitle: [year, school].filter(Boolean).join(" · "),
-            }),
-          },
-        }),
-      ],
-    }),
-    defineField({
       name: "skills",
-      title: "Compétences",
+      title: "Mes compétences",
+      description:
+        "Une compétence par ligne. Glissez pour réordonner. Les domaines d'intervention affichés sur cette page sont ceux de l'accueil (rubrique Accueil).",
       type: "array",
       group: "skills",
       of: [
@@ -123,5 +50,5 @@ export const aboutPage = defineType({
       group: "seo",
     }),
   ],
-  preview: { prepare: () => ({ title: "À propos" }) },
+  preview: { prepare: () => ({ title: "À propos de moi" }) },
 });

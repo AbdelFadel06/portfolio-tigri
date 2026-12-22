@@ -55,7 +55,7 @@ export function SecureForm({
         className="flex flex-col items-start gap-4 border border-line bg-badge p-6.5 outline-none md:p-10"
       >
         <CircleCheck size={32} aria-hidden="true" className="text-accent" />
-        <p className="display text-[32px] md:text-[40px]">{successTitle}</p>
+        <p className="display text-[28px] md:text-[36px]">{successTitle}</p>
         <p className="leading-[1.65] text-muted">{state.message}</p>
       </div>
     );

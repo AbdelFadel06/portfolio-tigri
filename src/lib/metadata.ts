@@ -4,7 +4,7 @@ import type { Locale } from "next-intl";
 import { getLocale } from "next-intl/server";
 import { getPathname, type Href } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
-import { urlFor } from "./sanity/image";
+import { shareImageUrl } from "./sanity/image";
 import type { Seo } from "./sanity/types";
 import { getSiteIdentity } from "./site-identity";
 
@@ -60,9 +60,11 @@ export async function buildMetadata({
     ...(image && {
       images: [
         {
-          url: urlFor(image).width(1200).height(630).fit("crop").url(),
+          url: shareImageUrl(image),
           width: 1200,
           height: 630,
+          type: "image/jpeg",
+          alt: (image as { alt?: string | null }).alt ?? pageTitle ?? site.name,
         },
       ],
     }),

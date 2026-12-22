@@ -7,8 +7,8 @@ import { getSiteIdentity } from "@/lib/site-identity";
 import { LanguageSwitcher } from "./language-switcher";
 
 const linkClass =
-  "display flex min-h-11 items-center text-xl text-white transition-colors duration-200 hover:text-on-accent md:text-2xl";
-const columnTitle = "mb-2 text-xs font-semibold tracking-[.12em] text-on-dark uppercase";
+  "display flex min-h-11 items-center text-lg text-white transition-colors duration-200 hover:text-on-accent md:text-xl";
+const columnTitle = "mb-2 text-xs font-semibold text-on-dark";
 
 export async function Footer() {
   const locale = await getLocale();
@@ -75,7 +75,7 @@ export async function Footer() {
         </div>
         {/* Grand nom en bas du site, comme une signature */}
         <div className="@container" aria-hidden="true">
-          <p className="display text-[13cqi] leading-[0.8] whitespace-nowrap text-white">
+          <p className="display text-[11cqi] leading-[1] whitespace-nowrap text-white">
             <TitleText dotClassName="text-accent-bright">{site.name}</TitleText>
           </p>
         </div>

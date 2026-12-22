@@ -1,5 +1,5 @@
-import { Download } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
+import { Expertise } from "@/components/sections/home/expertise";
 import { PlaceholderPage } from "@/components/sections/placeholder-page";
 import { BreadcrumbJsonLd } from "@/components/seo/json-ld";
 import { pageTitleClass } from "@/components/ui/page-header";
@@ -34,7 +34,7 @@ export default async function AboutPage() {
   ]);
   if (!page) return <PlaceholderPage title={tNav("about")} />;
 
-  const { presentation, cvUrl, timeline, skills, education } = page;
+  const { presentation, expertise, skills } = page;
   const photo = settings?.photo;
 
   return (
@@ -66,61 +66,17 @@ export default async function AboutPage() {
               />
             </div>
           )}
-          <div className="flex flex-col gap-8">
-            {presentation && <RichText value={presentation} />}
-            {cvUrl && (
-              <a
-                href={`${cvUrl}?dl=`}
-                className="inline-flex min-h-12 items-center justify-center gap-2 self-start rounded-full bg-accent px-6 py-3 text-sm font-semibold tracking-[.06em] text-white uppercase transition-colors duration-200 hover:bg-accent-dark"
-              >
-                <Download size={18} aria-hidden="true" />
-                {t("downloadCv")}
-              </a>
-            )}
-          </div>
+          {presentation && <RichText value={presentation} />}
         </div>
       </section>
 
-      {!!timeline?.length && (
-        <section className="site-container flex flex-col gap-8 py-10 md:gap-12 md:py-24">
-          <h2 className={sectionTitleClass}>
-            <TitleText>{t("timeline")}</TitleText>
-          </h2>
-          <ol
-            data-reveal="stagger"
-            className="flex flex-col border-l border-line-strong"
-          >
-            {timeline.map((item) => (
-              <li
-                key={item._key}
-                className="relative grid gap-x-10 gap-y-2 pb-10 pl-7 last:pb-0 md:grid-cols-[180px_1fr] md:pl-10"
-              >
-                <span
-                  aria-hidden="true"
-                  className="absolute top-1.5 -left-[6.5px] size-3 bg-accent ring-4 ring-white"
-                />
-                <p className="text-sm font-semibold text-accent md:pt-0.5">
-                  {item.period}
-                </p>
-                <div className="flex max-w-160 flex-col gap-1.5">
-                  <h3 className="display text-[26px] leading-[1.2] md:text-[30px]">
-                    {item.title}
-                  </h3>
-                  {item.organization && (
-                    <p className="text-[15px] text-subtle">
-                      {item.organization}
-                    </p>
-                  )}
-                  {item.description && (
-                    <p className="text-[15px] leading-[1.65] whitespace-pre-line text-muted">
-                      {item.description}
-                    </p>
-                  )}
-                </div>
-              </li>
-            ))}
-          </ol>
-        </section>
+      {!!expertise?.length && (
+        <Expertise
+          title={t("expertise")}
+          items={expertise}
+          eyebrow={null}
+          className="py-10 md:py-24"
+        />
       )}
 
       {!!skills?.length && (
@@ -133,41 +89,13 @@ export default async function AboutPage() {
               {skills.map(({ _key, name }) => (
                 <li
                   key={_key}
-                  className="border border-line bg-white px-5 py-3 text-sm font-semibold tracking-[.06em] uppercase"
+                  className="border border-line bg-white px-5 py-3 text-sm font-semibold"
                 >
                   {name}
                 </li>
               ))}
             </ul>
           </div>
-        </section>
-      )}
-
-      {!!education?.length && (
-        <section className="site-container flex flex-col gap-8 py-10 md:py-24">
-          <h2 className={sectionTitleClass}>
-            <TitleText>{t("education")}</TitleText>
-          </h2>
-          <ul data-reveal="stagger" className="flex flex-col">
-            {education.map(({ _key, year, title, school }) => (
-              <li
-                key={_key}
-                className="grid gap-x-10 gap-y-1 border-b border-line py-5 md:grid-cols-[180px_1fr]"
-              >
-                <p className="text-sm font-semibold text-accent md:pt-0.5">
-                  {year}
-                </p>
-                <div>
-                  <h3 className="display text-[24px] leading-[1.2] md:text-[26px]">
-                    {title}
-                  </h3>
-                  {school && (
-                    <p className="text-[15px] text-subtle">{school}</p>
-                  )}
-                </div>
-              </li>
-            ))}
-          </ul>
         </section>
       )}
     </>

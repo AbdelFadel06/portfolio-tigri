@@ -11,7 +11,7 @@ const components: PortableTextComponents = {
   block: {
     normal: ({ children }) => <p>{children}</p>,
     h2: ({ children }) => (
-      <h2 className="display pt-4 text-[30px] text-ink md:text-[38px]">
+      <h2 className="display pt-4 text-[26px] leading-[1.25] text-ink md:text-[32px]">
         {children}
       </h2>
     ),

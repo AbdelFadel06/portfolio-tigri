@@ -47,9 +47,9 @@ export const homePage = defineType({
         }),
         localizedText({
           name: "typedTitles",
-          title: "Titres qui s'écrivent au-dessus de la photo",
+          title: "Titres affichés au-dessus de la photo",
           description:
-            "Un titre court par ligne (25 caractères au plus). Ils s'écrivent puis s'effacent l'un après l'autre. Vide : votre titre professionnel des réglages du site.",
+            "Deux lignes conseillées, par exemple « Gestionnaire de projets » puis « Spécialiste en Suivi & Évaluation ». La première ligne est mise en avant. Vide : votre titre professionnel des réglages du site.",
         }),
       ],
       {
@@ -149,7 +149,7 @@ export const homePage = defineType({
     section("news", "4. Dernières actualités", [sectionTitle()], {
       description: "Les trois actualités les plus récentes s'affichent seules.",
     }),
-    section("resources", "5. Ressources à la une", [sectionTitle()], {
+    section("resources", "5. Publications et ressources à la une", [sectionTitle()], {
       description:
         "Affiche les ressources marquées « À la une ». Masquée s'il n'y en a aucune.",
     }),

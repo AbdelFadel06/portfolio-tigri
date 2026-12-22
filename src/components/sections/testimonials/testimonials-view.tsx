@@ -98,7 +98,7 @@ export async function TestimonialsView(params: Params) {
               pending: tForms("pending"),
               successTitle: t("form.successTitle"),
             }}
-            consentLabel={t.rich("form.consent", {
+            notice={t.rich("form.notice", {
               link: (chunks) => (
                 <Link
                   href="/confidentialite"

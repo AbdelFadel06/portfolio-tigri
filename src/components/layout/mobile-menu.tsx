@@ -73,7 +73,7 @@ export function MobileMenu({ links, labels, siteName, footer }: Props) {
                   href={href}
                   onClick={close}
                   aria-current={active ? "page" : undefined}
-                  className={`display border-b border-line py-4 text-[40px] ${active ? "text-accent" : "text-ink"}`}
+                  className={`display border-b border-line py-4 text-[30px] ${active ? "text-accent" : "text-ink"}`}
                 >
                   {label}
                 </Link>

@@ -88,11 +88,11 @@ Couleurs :
 | Vert foncé des grands blocs (hero, appel au contact) | `#14423A` |
 | Accent sur fond sombre (point des titres) | `#6CC7A3` |
 
-- Typographie avec `next/font/google` : **Anton** (titres en capitales, utilitaire `display`) et **Inter** (texte, 400–600).
+- Typographie avec `next/font/google` : **Gelasio** (serif aux proportions de Georgia, titres en minuscules, utilitaire `display`, inspiré d'eliassegla.com à la demande de la cliente) et **Inter** (texte, 400–600). Pas de texte en capitales, sauf le sceau rond du hero. Échelle : titre de page 60 px (40 px sur mobile), titre de section 40 px (32 px), titre de carte 24 px.
 - Titres terminés par un **point vert** (composant `TitleText`).
 - **Cadre de page** (utilitaire `frame`) : blanc, 1440 px max, sans marge extérieure, sans lignes de fond (les pointillés verticaux ont été retirés à la demande du porteur du projet). Marge intérieure : 20 px sur mobile, 40 px sur tablette, 48 px sur ordinateur (`site-container`). Sections espacées d'environ 96 px (40 px sur mobile).
 - Angles nets pour les cartes et les blocs ; boutons en pilule avec une flèche dans un rond (`ButtonLink`, `buttonClass`).
-- Sur-titres en Anton, capitales, couleur accent (utilitaire `eyebrow`), au-dessus de chaque titre de section.
+- Sur-titres en Inter gras 13–14 px, couleur accent (utilitaire `eyebrow`), au-dessus des titres de section de l'accueil.
 - Pas de barres de compétences en pourcentage ni de « récompenses » sans données réelles fournies par la cliente.
 - Icônes : SVG au trait (lucide-react accepté), jamais d'emoji.
 - Mobile d'abord. Cibles tactiles d'au moins 44 px. Contraste d'au moins 4.5:1.

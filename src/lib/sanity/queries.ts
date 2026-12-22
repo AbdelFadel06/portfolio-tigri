@@ -8,6 +8,7 @@ import type {
   LocalizedSlugs,
   Post,
   PostCard,
+  Resource,
   ResourceCard,
   SiteSettings,
   Testimonial,
@@ -114,18 +115,16 @@ export const getHomeData = cache((locale: Locale) =>
 
 const aboutQuery = `*[_id == "aboutPage"][0]{
   ${t("presentation")},
-  "cvUrl": select(
-    $locale == "en" => coalesce(cv.en.asset->url, cv.fr.asset->url),
-    cv.fr.asset->url
-  ),
-  timeline[]{ _key, ${t("period")}, ${t("title")}, organization, ${t("description")} },
-  education[]{ _key, year, ${t("title")}, school },
   skills[]{ _key, ${t("name")} },
+  // Les domaines d'intervention sont ceux de l'accueil : une seule liste à tenir à jour
+  "expertise": *[_id == "homePage"][0].expertise.items[]{
+    _key, icon, ${t("title")}, ${t("description")}
+  },
   ${seo}
 }`;
 
 export const getAboutPage = cache((locale: Locale) =>
-  sanityFetch<AboutPage>(aboutQuery, { locale }, ["aboutPage"]),
+  sanityFetch<AboutPage>(aboutQuery, { locale }, ["aboutPage", "homePage"]),
 );
 
 // Sans adresse anglaise, la catégorie garde son adresse française
@@ -162,6 +161,34 @@ export const getResources = cache((locale: Locale) =>
       | order(publishedAt desc, _createdAt desc)${resourceCard}`,
     { locale },
     ["resource"],
+  ),
+);
+
+export const getResourceSlugs = (locale: Locale) =>
+  sanityFetch<string[]>(
+    `*[_type == "resource" && language == $locale && defined(slug.current) && defined(file.asset)].slug.current`,
+    { locale },
+    ["resource"],
+  );
+
+export const getResource = cache((locale: Locale, slug: string) =>
+  sanityFetch<Resource | null>(
+    `*[_type == "resource" && language == $locale && slug.current == $slug && defined(file.asset)][0]{
+      _id,
+      _updatedAt,
+      title,
+      "slug": slug.current,
+      summary,
+      publishedAt,
+      resourceType,
+      "downloadable": downloadable != false,
+      "file": file.asset->{ url, extension, size },
+      "translationSlug": *[
+        _type == "translation.metadata" && references(^._id)
+      ][0].translations[language != $locale][0].value->slug.current
+    }`,
+    { locale, slug },
+    ["resource", "translation.metadata"],
   ),
 );
 
@@ -215,16 +242,20 @@ export const getPostSlugs = (locale: Locale) =>
 export const getSitemapData = () =>
   sanityFetch<{
     posts: { _id: string; language: Locale; slug: string; _updatedAt: string }[];
+    resources: { _id: string; language: Locale; slug: string; _updatedAt: string }[];
     translations: { ids: string[] }[];
   }>(
     `{
       "posts": *[_type == "post" && defined(slug.current) && language in ["fr", "en"]]{
         _id, language, "slug": slug.current, _updatedAt
       },
+      "resources": *[_type == "resource" && defined(slug.current) && defined(file.asset) && language in ["fr", "en"]]{
+        _id, language, "slug": slug.current, _updatedAt
+      },
       "translations": *[_type == "translation.metadata"]{ "ids": translations[].value._ref }
     }`,
     {},
-    ["post", "translation.metadata"],
+    ["post", "resource", "translation.metadata"],
   );
 
 export const getPost = cache((locale: Locale, slug: string) =>

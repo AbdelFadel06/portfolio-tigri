@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
-import { Anton, Inter } from "next/font/google";
+import { Gelasio, Inter } from "next/font/google";
 import { ViewTransition, type ReactNode } from "react";
 import { preconnect } from "react-dom";
 import { Footer } from "@/components/layout/footer";
@@ -13,7 +13,8 @@ import { getSiteIdentity } from "@/lib/site-identity";
 import "../globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
-const anton = Anton({ subsets: ["latin"], weight: "400", variable: "--font-anton" });
+// Gelasio : mêmes proportions que Georgia, pour des titres sobres et élégants
+const gelasio = Gelasio({ subsets: ["latin"], weight: ["500", "600"], variable: "--font-gelasio" });
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -38,7 +39,7 @@ export default async function LocaleLayout({
   preconnect("https://cdn.sanity.io");
 
   return (
-    <html lang={locale} className={`${inter.variable} ${anton.variable}`}>
+    <html lang={locale} className={`${inter.variable} ${gelasio.variable}`}>
       <body>
         {/* Les composants client reçoivent leurs textes en props : rien à envoyer ici */}
         <NextIntlClientProvider messages={null}>

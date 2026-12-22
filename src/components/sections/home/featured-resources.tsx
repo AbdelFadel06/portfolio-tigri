@@ -33,6 +33,7 @@ export function FeaturedResources({
             type={tResources(`types.${resource.resourceType}`)}
             file={resource.file}
             downloadable={resource.downloadable}
+            href={{ pathname: "/ressources/[slug]", params: { slug: resource.slug } }}
           />
         ))}
       </div>

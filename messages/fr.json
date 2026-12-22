@@ -1,8 +1,8 @@
 {
   "Site": {
-    "name": "Stéphania TIGRI",
-    "jobTitle": "Gestionnaire de projets",
-    "description": "Site professionnel de Stéphania TIGRI, spécialiste en gestion de projets et suivi-évaluation."
+    "name": "Stéphania Tigri",
+    "jobTitle": "Gestion de projets | Suivi & évaluation",
+    "description": "Site professionnel de Stéphania Tigri, spécialiste en gestion de projets et suivi-évaluation."
   },
   "Navigation": {
     "main": "Menu principal",
@@ -12,9 +12,9 @@
     "closeMenu": "Fermer le menu",
     "menu": "Menu",
     "home": "Accueil",
-    "about": "À propos",
+    "about": "À propos de moi",
     "news": "Actualités",
-    "resources": "Ressources",
+    "resources": "Publications et ressources",
     "testimonials": "Témoignages",
     "contact": "Contact",
     "privacy": "Politique de confidentialité",
@@ -48,9 +48,9 @@
       "all": "Toutes les actualités"
     },
     "resources": {
-      "eyebrow": "Ressources",
+      "eyebrow": "Publications et ressources",
       "title": "Documents à consulter",
-      "all": "Toutes les ressources"
+      "all": "Toutes les publications"
     },
     "testimonials": {
       "eyebrow": "Témoignages",
@@ -68,7 +68,7 @@
     }
   },
   "Resources": {
-    "intro": "Rapports, articles, guides et supports à consulter ou à télécharger.",
+    "intro": "Rapports, articles, guides et supports de présentation.",
     "empty": "Aucune ressource pour le moment.",
     "filters": "Filtrer par type de document",
     "filterBy": "Type",
@@ -83,13 +83,16 @@
     "download": "Télécharger",
     "view": "Consulter",
     "downloadLabel": "Télécharger : {title}",
-    "viewLabel": "Consulter : {title} (nouvel onglet)"
+    "viewLabel": "Consulter : {title} (nouvel onglet)",
+    "consult": "Consulter cette ressource",
+    "consultLabel": "Consulter cette ressource : {title}",
+    "open": "Consulter le document",
+    "openLabel": "Consulter le document (nouvel onglet)",
+    "backToList": "Toutes les publications"
   },
   "About": {
-    "timeline": "Mon parcours",
-    "skills": "Compétences",
-    "education": "Formations",
-    "downloadCv": "Télécharger mon CV (PDF)"
+    "expertise": "Mes domaines d'intervention",
+    "skills": "Mes compétences"
   },
   "News": {
     "intro": "Missions, ateliers, réflexions et retours d'expérience.",
@@ -100,32 +103,22 @@
     "backToList": "Toutes les actualités",
     "gallery": "Photos",
     "attachments": "Documents joints",
-    "related": "Publications similaires",
-    "share": {
-      "title": "Partager",
-      "whatsapp": "WhatsApp",
-      "linkedin": "LinkedIn",
-      "facebook": "Facebook",
-      "email": "E-mail",
-      "newTab": "Partager sur {network} (nouvel onglet)",
-      "copy": "Copier le lien",
-      "copied": "Lien copié"
-    }
+    "related": "Publications similaires"
   },
   "Testimonials": {
-    "intro": "Les mots de personnes et d'équipes qui ont collaboré avec moi.",
+    "intro": "Ils témoignent de leur expérience à mes côtés.",
     "empty": "Aucun témoignage publié pour le moment.",
     "form": {
       "title": "Laisser un témoignage",
       "intro": "Nous avons travaillé ensemble ? Votre retour m'intéresse. Il sera relu avant d'être publié.",
       "name": "Nom et prénom",
-      "role": "Fonction (facultatif)",
-      "organization": "Structure (facultatif)",
+      "role": "Fonction",
+      "organization": "Structure",
       "quote": "Votre témoignage",
       "quoteHint": "Entre 20 et 1 500 caractères.",
-      "consent": "J'accepte que mon nom, ma fonction, ma structure et mon témoignage soient publiés sur ce site. <link>Politique de confidentialité</link>",
       "submit": "Envoyer mon témoignage",
-      "successTitle": "Merci pour votre témoignage !"
+      "successTitle": "Merci pour votre témoignage !",
+      "notice": "En envoyant ce formulaire, vous acceptez que votre nom, votre fonction, votre structure et votre témoignage soient publiés sur ce site après relecture. <link>Politique de confidentialité</link>"
     },
     "success": "Il a bien été reçu et sera publié après relecture.",
     "errors": {
@@ -133,7 +126,8 @@
       "tooLong": "Ce texte est trop long : 120 caractères au maximum.",
       "quoteShort": "Votre témoignage est trop court : 20 caractères au minimum.",
       "quoteLong": "Votre témoignage est trop long : 1 500 caractères au maximum.",
-      "consent": "Votre accord est nécessaire pour publier le témoignage."
+      "role": "Indiquez votre fonction.",
+      "organization": "Indiquez votre structure."
     }
   },
   "Contact": {
@@ -185,5 +179,15 @@
     "page": "Page {page}",
     "status": "Page {page} sur {count}",
     "pageTitle": "{title} (page {page})"
+  },
+  "Share": {
+    "title": "Partager",
+    "whatsapp": "WhatsApp",
+    "linkedin": "LinkedIn",
+    "facebook": "Facebook",
+    "email": "E-mail",
+    "newTab": "Partager sur {network} (nouvel onglet)",
+    "copy": "Copier le lien",
+    "copied": "Lien copié"
   }
 }

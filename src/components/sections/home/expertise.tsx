@@ -30,12 +30,12 @@ function ExpertiseCard({ item, index }: { item: ExpertiseItem; index: number }) 
     <div className="card flex h-full flex-col gap-8 border border-line bg-white p-6 md:gap-12 md:p-8">
       <div className="flex items-start justify-between gap-4">
         <Icon strokeWidth={1.6} aria-hidden="true" className="size-9 text-accent" />
-        <span aria-hidden="true" className="outline-number text-[64px] md:text-[80px]">
+        <span aria-hidden="true" className="outline-number text-[40px] md:text-[48px]">
           {format.number(index + 1, { minimumIntegerDigits: 2 })}
         </span>
       </div>
       <div className="flex flex-col gap-3">
-        <h3 className="display text-[26px] md:text-[30px]">{item.title}</h3>
+        <h3 className="display text-[24px] leading-[1.25] md:text-[27px]">{item.title}</h3>
         {item.description && (
           <p className="text-[15px] leading-[1.65] text-muted">{item.description}</p>
         )}
@@ -44,12 +44,25 @@ function ExpertiseCard({ item, index }: { item: ExpertiseItem; index: number }) 
   );
 }
 
-export function Expertise({ title, items }: { title: string; items: ExpertiseItem[] }) {
+type Props = {
+  title: string;
+  items: ExpertiseItem[];
+  /** Sur-titre : celui de l'accueil par défaut, aucun avec null */
+  eyebrow?: string | null;
+  className?: string;
+};
+
+export function Expertise({ title, items, eyebrow, className }: Props) {
   const t = useTranslations("Home");
 
   return (
-    <section className="site-container flex flex-col gap-8 py-14 md:gap-12 md:pt-32 md:pb-24">
-      <SectionHeading eyebrow={t("expertise.eyebrow")} title={title} />
+    <section
+      className={`site-container flex flex-col gap-8 md:gap-12 ${className ?? "py-14 md:pt-32 md:pb-24"}`}
+    >
+      <SectionHeading
+        eyebrow={eyebrow === undefined ? t("expertise.eyebrow") : eyebrow}
+        title={title}
+      />
       {/* Mobile : carrousel automatique. Le CSS masque l'une des deux versions, lecteurs d'écran compris */}
       <div data-reveal className="md:hidden">
         <Carousel

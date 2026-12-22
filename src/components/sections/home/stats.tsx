@@ -13,10 +13,10 @@ export function Stats({ items }: { items: StatItem[] }) {
             key={_key}
             className="flex flex-col-reverse justify-end gap-2 bg-white px-1 py-7 md:px-6 md:py-10 md:not-first:border-l md:not-first:border-line"
           >
-            <dt className="text-xs font-semibold tracking-[.1em] text-muted uppercase md:text-[13px]">
+            <dt className="text-xs font-semibold text-muted md:text-[13px]">
               {label}
             </dt>
-            <dd className="display text-[56px] text-accent md:text-[80px]">
+            <dd className="display text-[48px] text-accent md:text-[64px]">
               <CountUp value={value} />
               {suffix}
             </dd>

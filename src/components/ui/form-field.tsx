@@ -37,7 +37,7 @@ function Wrapper({
 }: BaseProps & { children: React.ReactNode }) {
   return (
     <div className="flex flex-col gap-1.5">
-      <label htmlFor={field.name} className="text-[13px] font-semibold tracking-[.08em] uppercase">
+      <label htmlFor={field.name} className="text-[13px] font-semibold">
         {field.label}
       </label>
       {field.hint && (
