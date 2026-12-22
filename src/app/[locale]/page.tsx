@@ -50,6 +50,7 @@ export default async function HomePage() {
       )}
       {isOn(page?.expertise) && expertise.length > 0 && (
         <Expertise
+          id="expertise"
           title={page?.expertise?.title || t("expertise.title")}
           items={expertise}
         />
