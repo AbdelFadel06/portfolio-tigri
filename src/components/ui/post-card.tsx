@@ -14,7 +14,7 @@ export function PostCard({ post, heading: Heading = "h3" }: Props) {
   const format = useFormatter();
 
   return (
-    <article className="card relative isolate flex min-h-72 flex-col justify-between gap-10 overflow-hidden bg-accent-dark p-5 text-white md:min-h-80 md:p-6">
+    <article className="card relative isolate flex min-h-72 flex-col justify-between gap-10 overflow-hidden bg-accent p-5 text-white md:min-h-80 md:p-6">
       {post.coverImage && (
         <SanityImage
           image={post.coverImage}
@@ -34,7 +34,7 @@ export function PostCard({ post, heading: Heading = "h3" }: Props) {
         aria-hidden="true"
         className="absolute inset-0 -z-10 bg-linear-to-t from-ink/95 via-ink/75 via-45% to-transparent to-80%"
       />
-      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-xs font-semibold">
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-sm font-semibold">
         {post.category && <span>{post.category}</span>}
         <time dateTime={post.publishedAt} className="text-on-dark-strong">
           {format.dateTime(new Date(`${post.publishedAt}T12:00:00Z`), {

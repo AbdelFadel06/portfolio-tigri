@@ -2,7 +2,6 @@
 
 import { Menu, X } from "lucide-react";
 import { useEffect, useRef, type ReactNode } from "react";
-import { TitleText } from "@/components/ui/title-text";
 import { Link, usePathname } from "@/i18n/navigation";
 import type { NavLink } from "@/lib/nav-items";
 
@@ -51,7 +50,7 @@ export function MobileMenu({ links, labels, siteName, footer }: Props) {
         <div className="flex min-h-full flex-col px-5 pb-8">
           <div className="flex h-18 shrink-0 items-center justify-between">
             <span className="display text-2xl">
-              <TitleText>{siteName}</TitleText>
+              {siteName}
             </span>
             <button
               type="button"
@@ -73,7 +72,7 @@ export function MobileMenu({ links, labels, siteName, footer }: Props) {
                   href={href}
                   onClick={close}
                   aria-current={active ? "page" : undefined}
-                  className={`display border-b border-line py-4 text-[30px] ${active ? "text-accent" : "text-ink"}`}
+                  className={`border-b border-line py-4 text-2xl font-semibold ${active ? "text-accent" : "text-ink"}`}
                 >
                   {label}
                 </Link>

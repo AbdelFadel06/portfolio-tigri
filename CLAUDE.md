@@ -85,11 +85,12 @@ Couleurs :
 | Fond teinté | `#F2F6F4` / `#F5F8F7`, pastille `#E6F0EC` |
 | Bordures | `#E3EAE7`, boutons secondaires `#C9D5D1` |
 | Texte clair sur fond sombre | `#B8C7C2` |
-| Vert foncé des grands blocs (hero, appel au contact) | `#14423A` |
-| Accent sur fond sombre (point des titres) | `#6CC7A3` |
+| Grands blocs verts (hero, appel au contact) | `#1F5E4F`, le même vert que l'accent (bande du médaillon et sceau en `#14423A`) |
+| Accent décoratif sur fond vert (séparateurs) | `#6CC7A3`, jamais pour du petit texte (contraste insuffisant) |
 
 - Typographie avec `next/font/google` : **Gelasio** (serif aux proportions de Georgia, titres en minuscules, utilitaire `display`, inspiré d'eliassegla.com à la demande de la cliente) et **Inter** (texte, 400–600). Pas de texte en capitales, sauf le sceau rond du hero. Échelle : titre de page 60 px (40 px sur mobile), titre de section 40 px (32 px), titre de carte 24 px.
-- Titres terminés par un **point vert** (composant `TitleText`).
+- Pas de point final après les titres ni après le nom (demande de la cliente, décembre 2026). Pied de page clair, sans grand nom en signature.
+- Serif (Gelasio) seulement pour les titres, le nom en en-tête et les grands chiffres ; tout le reste en Inter (liens, menus, noms des témoins, boutons).
 - **Cadre de page** (utilitaire `frame`) : blanc, 1440 px max, sans marge extérieure, sans lignes de fond (les pointillés verticaux ont été retirés à la demande du porteur du projet). Marge intérieure : 20 px sur mobile, 40 px sur tablette, 48 px sur ordinateur (`site-container`). Sections espacées d'environ 96 px (40 px sur mobile).
 - Angles nets pour les cartes et les blocs ; boutons en pilule avec une flèche dans un rond (`ButtonLink`, `buttonClass`).
 - Sur-titres en Inter gras 13–14 px, couleur accent (utilitaire `eyebrow`), au-dessus des titres de section de l'accueil.
@@ -146,7 +147,8 @@ Ne jamais committer `.env*` (sauf `.env.example` sans valeurs). Ne jamais affich
 ## Studio Sanity
 
 - Libellés, descriptions et messages d'aide **en français**, simples, pour une personne non technique.
-- Structure par rubrique : Réglages du site, Accueil, À propos, Actualités, Catégories, Ressources, Témoignages, Pages légales.
+- Structure par rubrique : Réglages du site, Accueil, À propos de moi, Actualités, Catégories, Publications et ressources, Types de publications, Témoignages, Pages légales.
+- Ressources : un fichier ou un lien externe ; « Consulter » ouvre directement le document (pas de téléchargement) ; le partage diffuse l'adresse de la page `/ressources/[slug]`. Les types (`resourceCategory`) sont gérés par la cliente, comme les catégories.
 - `siteSettings`, `homePage`, `aboutPage` sont des documents uniques (singletons) : pas de bouton « créer » ni « supprimer ».
 - Chaque section de l'accueil a un interrupteur « Afficher ». Les sections Témoignages et Ressources se masquent automatiquement si elles sont vides.
 - Validation : titres obligatoires, slugs générés depuis le titre, texte alternatif obligatoire, longueur conseillée pour les descriptions SEO (50–160 caractères).
