@@ -167,7 +167,7 @@ const homePage = {
   resources: { enabled: true, title: str("Documents à consulter", "Documents to explore") },
   testimonials: {
     enabled: true,
-    title: str("Ils ont travaillé avec moi", "They have worked with me"),
+    title: str("Témoignages", "Testimonials"),
   },
   partners: {
     enabled: true,
@@ -234,6 +234,23 @@ const categories = [
 ].map(([slug, fr, en, slugEn]) => ({
   _id: `exemple-categorie-${slug}`,
   _type: "category",
+  name: str(fr, en),
+  slug: {
+    fr: { _type: "slug", current: slug },
+    en: { _type: "slug", current: slugEn },
+  },
+}));
+
+// --- Types de publications --------------------------------------------------
+
+const resourceCategories = [
+  ["rapport", "Rapport", "Report", "report"],
+  ["guide", "Guide méthodologique", "Methodological guide", "guide"],
+  ["support", "Support de formation", "Training material", "training-material"],
+  ["article", "Article", "Article", "article"],
+].map(([slug, fr, en, slugEn]) => ({
+  _id: `exemple-type-${slug}`,
+  _type: "resourceCategory",
   name: str(fr, en),
   slug: {
     fr: { _type: "slug", current: slug },
@@ -429,11 +446,10 @@ const resource = (id, language, { title, slug, date, type, summary, pdf, ...rest
   language,
   title: `${title}`,
   slug: { _type: "slug", current: slug },
-  resourceType: type,
+  category: ref(`exemple-type-${type}`),
   summary,
   file: file(pdf),
   publishedAt: date,
-  downloadable: true,
   featured: true,
   ...rest,
 });
@@ -443,7 +459,7 @@ const resources = [
     title: "Rapport d'évaluation : accès à l'eau dans le Borgou",
     slug: "rapport-evaluation-eau-borgou",
     date: "2026-12-10",
-    type: "report",
+    type: "rapport",
     summary: "Synthèse de l'évaluation à mi-parcours : méthode, résultats et recommandations.",
     pdf: "rapport-evaluation.pdf",
   }),
@@ -467,7 +483,7 @@ const resources = [
     title: "Choisir de bons indicateurs : support de formation",
     slug: "support-choisir-indicateurs",
     date: "2026-07-05",
-    type: "presentation",
+    type: "support",
     summary: "Support utilisé lors de la formation de Lomé, avec les exercices.",
     pdf: "support-indicateurs.pdf",
   }),
@@ -478,7 +494,6 @@ const resources = [
     type: "article",
     summary: "Pourquoi les données de suivi servent trop peu aux équipes, et comment y remédier.",
     pdf: "article-apprentissage.pdf",
-    downloadable: false,
     featured: false,
   }),
 ];
@@ -531,6 +546,7 @@ export const documents = [
   homePage,
   aboutPage,
   ...categories,
+  ...resourceCategories,
   ...posts,
   ...resources,
   ...testimonials,

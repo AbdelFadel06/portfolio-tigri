@@ -1,11 +1,21 @@
 import { useTranslations } from "next-intl";
 import { CopyLinkButton } from "./copy-link-button";
 
-const itemClass =
+export const shareItemClass =
   "inline-flex min-h-11 items-center gap-2 rounded-full border border-line-strong px-4.5 text-sm font-semibold transition-colors duration-200 hover:border-accent";
 
-/** De simples liens : aucun script de réseau social, donc aucun traceur. */
-export function ShareLinks({ url, title }: { url: string; title: string }) {
+export type ShareItem = {
+  name: string;
+  href: string;
+  /** Nom accessible : précise l'ouverture dans un nouvel onglet */
+  label?: string;
+};
+
+/**
+ * Liens de partage vers une page du site : de simples liens, sans script de
+ * réseau social, donc sans traceur.
+ */
+export function useShareItems(url: string, title: string): ShareItem[] {
   const t = useTranslations("Share");
   const encodedUrl = encodeURIComponent(url);
   const networks = [
@@ -22,38 +32,43 @@ export function ShareLinks({ url, title }: { url: string; title: string }) {
       href: `https://wa.me/?text=${encodeURIComponent(`${title} ${url}`)}`,
     },
   ];
+  return [
+    ...networks.map((network) => ({
+      ...network,
+      label: t("newTab", { network: network.name }),
+    })),
+    {
+      name: t("email"),
+      href: `mailto:?subject=${encodeURIComponent(title)}&body=${encodedUrl}`,
+    },
+  ];
+}
+
+export function ShareLinks({ url, title }: { url: string; title: string }) {
+  const t = useTranslations("Share");
+  const items = useShareItems(url, title);
 
   return (
     <section className="flex flex-col gap-4 border-t border-line pt-8">
       <h2 className="text-lg font-semibold">{t("title")}</h2>
       <ul className="flex flex-wrap gap-2.5">
-        {networks.map(({ name, href }) => (
+        {items.map(({ name, href, label }) => (
           <li key={name}>
             <a
               href={href}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={t("newTab", { network: name })}
-              className={itemClass}
+              {...(label && { target: "_blank", rel: "noopener noreferrer", "aria-label": label })}
+              className={shareItemClass}
             >
               {name}
             </a>
           </li>
         ))}
         <li>
-          <a
-            href={`mailto:?subject=${encodeURIComponent(title)}&body=${encodedUrl}`}
-            className={itemClass}
-          >
-            {t("email")}
-          </a>
-        </li>
-        <li>
           <CopyLinkButton
             url={url}
             label={t("copy")}
             copiedLabel={t("copied")}
-            className={itemClass}
+            className={shareItemClass}
           />
         </li>
       </ul>

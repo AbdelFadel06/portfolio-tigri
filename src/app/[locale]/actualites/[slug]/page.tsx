@@ -11,7 +11,6 @@ import { RichText } from "@/components/ui/rich-text";
 import { SanityImage } from "@/components/ui/sanity-image";
 import { sectionTitleClass } from "@/components/ui/section-heading";
 import { TextLink } from "@/components/ui/text-link";
-import { TitleText } from "@/components/ui/title-text";
 import { Link, type Href } from "@/i18n/navigation";
 import { absoluteUrl, buildMetadata } from "@/lib/metadata";
 import { getImageSize } from "@/lib/sanity/image";
@@ -130,7 +129,7 @@ export default async function PostPage({ params }: Props) {
               </time>
             </div>
             <h1 className="display text-[36px] leading-[1.12] text-balance md:text-[56px]">
-              <TitleText>{title}</TitleText>
+              {title}
             </h1>
             {post.excerpt && (
               <p className="text-lg leading-relaxed text-muted md:text-xl">
@@ -194,7 +193,7 @@ export default async function PostPage({ params }: Props) {
         <section className="site-container pb-10 md:pb-24">
           <div className="flex flex-col gap-8 border-t border-line pt-10 md:gap-12 md:pt-16">
             <h2 className={sectionTitleClass}>
-              <TitleText>{t("related")}</TitleText>
+              {t("related")}
             </h2>
             <div className="grid gap-4 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
               {related.map((item) => (

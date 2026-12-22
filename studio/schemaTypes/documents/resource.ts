@@ -2,14 +2,6 @@ import { DocumentPdfIcon } from "@sanity/icons/DocumentPdf";
 import { defineField, defineType } from "sanity";
 import { languageField, slugField } from "../fields";
 
-export const resourceTypes = [
-  { title: "Rapport", value: "report" },
-  { title: "Article", value: "article" },
-  { title: "Guide méthodologique", value: "guide" },
-  { title: "Support de présentation", value: "presentation" },
-  { title: "Autre", value: "other" },
-];
-
 export const resource = defineType({
   name: "resource",
   title: "Publication ou ressource",
@@ -25,11 +17,12 @@ export const resource = defineType({
     }),
     slugField(),
     defineField({
-      name: "resourceType",
-      title: "Type de document",
-      type: "string",
-      options: { list: resourceTypes },
-      validation: (rule) => rule.required().error("Choisissez un type."),
+      name: "category",
+      title: "Type de publication",
+      description:
+        "Rapport, article, ouvrage… La liste se gère dans « Types de publications » : ajoutez-y un nouveau type si besoin. Peut rester vide.",
+      type: "reference",
+      to: [{ type: "resourceCategory" }],
     }),
     defineField({
       name: "summary",
@@ -41,12 +34,24 @@ export const resource = defineType({
     }),
     defineField({
       name: "file",
-      title: "Fichier",
+      title: "Fichier (PDF ou autre document)",
       description:
-        "Tout fichier ajouté ici est public, même si le téléchargement est désactivé. N'ajoutez aucun document confidentiel. Le format et la taille s'affichent automatiquement.",
+        "Le bouton « Consulter » ouvre ce fichier directement. Tout fichier ajouté ici est public : n'ajoutez aucun document confidentiel.",
       type: "file",
       validation: (rule) =>
-        rule.required().error("Ajoutez un fichier.").assetRequired(),
+        rule.custom((file, context) => {
+          const link = (context.document as { link?: string } | undefined)?.link;
+          if (!file && !link) return "Ajoutez un fichier, ou un lien vers la publication.";
+          return true;
+        }),
+    }),
+    defineField({
+      name: "link",
+      title: "Ou lien vers la publication",
+      description:
+        "Pour une publication parue sur un autre site (revue, blog, LinkedIn…). Utilisé seulement s'il n'y a pas de fichier.",
+      type: "url",
+      validation: (rule) => rule.uri({ scheme: ["https", "http"] }).error("Collez une adresse complète, commençant par https://"),
     }),
     defineField({
       name: "publishedAt",
@@ -54,14 +59,6 @@ export const resource = defineType({
       type: "date",
       options: { dateFormat: "DD/MM/YYYY" },
       validation: (rule) => rule.required().error("La date est obligatoire."),
-    }),
-    defineField({
-      name: "downloadable",
-      title: "Autoriser le téléchargement",
-      description:
-        "Activé : les visiteurs peuvent consulter et télécharger le document. Désactivé : consultation seulement (pas de bouton « Télécharger »). Cela ne protège pas un document confidentiel.",
-      type: "boolean",
-      initialValue: true,
     }),
     defineField({
       name: "featured",
@@ -72,11 +69,13 @@ export const resource = defineType({
     }),
   ],
   preview: {
-    select: { title: "title", type: "resourceType", featured: "featured" },
+    select: { title: "title", type: "category.name", featured: "featured" },
     prepare: ({ title, type, featured }) => ({
       title,
       subtitle: [
-        resourceTypes.find(({ value }) => value === type)?.title,
+        (type as { language?: string; value?: string }[] | undefined)?.find(
+          (item) => item.language === "fr",
+        )?.value,
         featured && "À la une",
       ]
         .filter(Boolean)

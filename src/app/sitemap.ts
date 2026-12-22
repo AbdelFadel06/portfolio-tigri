@@ -4,11 +4,10 @@ import type { Href } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { absoluteUrl } from "@/lib/metadata";
 import { getNavItems } from "@/lib/nav-items";
-import { resourceTypes, resourceTypeSlugs } from "@/lib/resource-types";
 import {
   getAboutPage,
   getCategories,
-  getResources,
+  getResourceCategories,
   getSitemapData,
 } from "@/lib/sanity/queries";
 
@@ -55,8 +54,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { posts, resources, translations },
     categoriesFr,
     categoriesEn,
-    resourcesFr,
-    resourcesEn,
+    typesFr,
+    typesEn,
   ] = await Promise.all([
       // Le menu est le même dans les deux langues
       getNavItems(routing.defaultLocale),
@@ -64,8 +63,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       getSitemapData(),
       getCategories("fr"),
       getCategories("en"),
-      getResources("fr"),
-      getResources("en"),
+      getResourceCategories("fr"),
+      getResourceCategories("en"),
     ]);
 
   const pages = navItems
@@ -145,17 +144,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       });
     });
 
-  const typeHref = (locale: Locale, type: (typeof resourceTypes)[number]): Href => ({
+  const typeHref = (slug: string): Href => ({
     pathname: "/ressources/type/[type]",
-    params: { type: resourceTypeSlugs[type][locale] },
+    params: { type: slug },
   });
-  const hasType = (list: typeof resourcesFr, type: string) =>
-    list.some(({ resourceType }) => resourceType === type);
-  const types = resourceTypes.flatMap((type) =>
-    entries({
-      ...(hasType(resourcesFr, type) && { fr: typeHref("fr", type) }),
-      ...(hasType(resourcesEn, type) && { en: typeHref("en", type) }),
-    }),
+  const types = [...new Set([...typesFr, ...typesEn].map(({ _id }) => _id))].flatMap(
+    (id) => {
+      const fr = typesFr.find(({ _id }) => _id === id);
+      const en = typesEn.find(({ _id }) => _id === id);
+      return entries({
+        ...(fr && { fr: typeHref(fr.slug) }),
+        ...(en && { en: typeHref(en.slug) }),
+      });
+    },
   );
 
   return [...pages, ...articles, ...resourcePages, ...categories, ...types];

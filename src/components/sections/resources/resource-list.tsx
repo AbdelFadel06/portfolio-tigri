@@ -1,34 +1,33 @@
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { AlternateLinks } from "@/components/layout/alternate-links";
-import { FileRow } from "@/components/ui/file-row";
-import { FilterNav } from "@/components/ui/filter-nav";
 import { BreadcrumbJsonLd } from "@/components/seo/json-ld";
+import { FilterNav } from "@/components/ui/filter-nav";
 import { PageHeader } from "@/components/ui/page-header";
 import { Pagination } from "@/components/ui/pagination";
+import { ResourceCard } from "@/components/ui/resource-card";
 import type { Href } from "@/i18n/navigation";
 import { buildMetadata } from "@/lib/metadata";
-import { resourceTypes, resourceTypeSlugs } from "@/lib/resource-types";
-import { getResources, parsePage, RESOURCES_PER_PAGE } from "@/lib/sanity/queries";
-import type { ResourceType } from "@/lib/sanity/types";
+import {
+  getResourceCategories,
+  getResources,
+  parsePage,
+  RESOURCES_PER_PAGE,
+} from "@/lib/sanity/queries";
+import type { LocalizedSlugs } from "@/lib/sanity/types";
 
 type Params = {
-  /** Segment d'URL du type ; absent sur la liste complète */
+  /** Adresse du type de publication ; absente sur la liste complète */
   typeSlug?: string;
   /** Segment d'URL ; absent sur la première page */
   page?: string;
 };
 
-const getTypeHref = (type: string): Href => ({
-  pathname: "/ressources/type/[type]",
-  params: { type },
-});
-
 /** Adresse d'une page de la liste, avec ou sans type */
-const getListHref = (page: number, type?: string): Href => {
+export const getResourceListHref = (page: number, type?: string): Href => {
   if (type) {
     return page === 1
-      ? getTypeHref(type)
+      ? { pathname: "/ressources/type/[type]", params: { type } }
       : {
           pathname: "/ressources/type/[type]/page/[page]",
           params: { type, page: String(page) },
@@ -39,33 +38,32 @@ const getListHref = (page: number, type?: string): Href => {
     : { pathname: "/ressources/page/[page]", params: { page: String(page) } };
 };
 
-const getAlternates = (type: ResourceType) => ({
-  fr: getTypeHref(resourceTypeSlugs[type].fr),
-  en: getTypeHref(resourceTypeSlugs[type].en),
+const getAlternates = (slugs: LocalizedSlugs) => ({
+  fr: getResourceListHref(1, slugs.fr ?? undefined),
+  en: getResourceListHref(1, slugs.en ?? undefined),
 });
 
-/** Seuls les types ayant au moins un document dans cette langue sont proposés. */
+/** Seuls les types ayant au moins une ressource dans cette langue sont proposés. */
 async function loadList({ typeSlug, page: pageParam }: Params) {
   const locale = await getLocale();
   const page = parsePage(pageParam);
   if (page === null) notFound();
-  const all = await getResources(locale);
-  const types = resourceTypes.filter((type) =>
-    all.some(({ resourceType }) => resourceType === type),
-  );
-  const activeType = types.find((type) => resourceTypeSlugs[type][locale] === typeSlug);
-  if (typeSlug && !activeType) notFound();
 
-  // L'autre langue peut n'avoir aucun document de ce type : sa page n'existerait pas
+  const [all, types] = await Promise.all([
+    getResources(locale),
+    getResourceCategories(locale),
+  ]);
+  const type = typeSlug ? types.find(({ slug }) => slug === typeSlug) : undefined;
+  if (typeSlug && !type) notFound();
+
+  // Sans ressource de ce type dans l'autre langue, sa page n'y existe pas
   const translated =
-    !!activeType &&
-    (await getResources(locale === "fr" ? "en" : "fr")).some(
-      ({ resourceType }) => resourceType === activeType,
+    !!type &&
+    (await getResourceCategories(locale === "fr" ? "en" : "fr")).some(
+      ({ _id }) => _id === type._id,
     );
 
-  const filtered = activeType
-    ? all.filter(({ resourceType }) => resourceType === activeType)
-    : all;
+  const filtered = type ? all.filter(({ category }) => category?._id === type._id) : all;
   const resources = filtered.slice(
     (page - 1) * RESOURCES_PER_PAGE,
     page * RESOURCES_PER_PAGE,
@@ -73,85 +71,72 @@ async function loadList({ typeSlug, page: pageParam }: Params) {
   if (page > 1 && resources.length === 0) notFound();
 
   return {
-    locale,
     page,
     pageCount: Math.ceil(filtered.length / RESOURCES_PER_PAGE),
     types,
-    activeType,
+    type,
     translated,
     resources,
   };
 }
 
 export async function getResourceListMetadata(params: Params) {
-  const [{ locale, page, activeType, translated }, t, tNav, tPages] = await Promise.all([
+  const [{ page, type, translated }, t, tNav, tPages] = await Promise.all([
     loadList(params),
     getTranslations("Resources"),
     getTranslations("Navigation"),
     getTranslations("Pagination"),
   ]);
-  const title = activeType
-    ? `${t(`types.${activeType}`)} | ${tNav("resources")}`
-    : tNav("resources");
-  const typeSlug = activeType ? resourceTypeSlugs[activeType][locale] : undefined;
+  const title = type ? `${type.name} | ${tNav("resources")}` : tNav("resources");
 
   return buildMetadata({
-    href: getListHref(page, typeSlug),
+    href: getResourceListHref(page, type?.slug),
     title: page > 1 ? tPages("pageTitle", { title, page }) : title,
     description: t("intro"),
     // Le nombre de pages diffère selon la langue : pas d'équivalent à déclarer
     alternates:
       page > 1
         ? null
-        : activeType
+        : type
           ? translated
-            ? getAlternates(activeType)
+            ? getAlternates(type.slugs)
             : null
           : { fr: "/ressources", en: "/ressources" },
   });
 }
 
 export async function ResourceList(params: Params) {
-  const [{ locale, page, pageCount, types, activeType, translated, resources }, t, tNav] =
+  const [{ page, pageCount, types, type, translated, resources }, t, tNav] =
     await Promise.all([
-    loadList(params),
-    getTranslations("Resources"),
-    getTranslations("Navigation"),
-  ]);
+      loadList(params),
+      getTranslations("Resources"),
+      getTranslations("Navigation"),
+    ]);
 
   return (
     <>
-      {activeType && translated && (
-        <AlternateLinks alternates={getAlternates(activeType)} />
-      )}
+      {type && translated && <AlternateLinks alternates={getAlternates(type.slugs)} />}
       <BreadcrumbJsonLd
         items={[
           { name: tNav("resources"), href: "/ressources" },
-          ...(activeType
-            ? [
-                {
-                  name: t(`types.${activeType}`),
-                  href: getTypeHref(resourceTypeSlugs[activeType][locale]),
-                },
-              ]
-            : []),
+          ...(type ? [{ name: type.name, href: getResourceListHref(1, type.slug) }] : []),
         ]}
       />
       <PageHeader
-        title={activeType ? t(`types.${activeType}`) : tNav("resources")}
-        eyebrow={activeType && tNav("resources")}
-        intro={activeType ? undefined : t("intro")}
+        title={type ? type.name : tNav("resources")}
+        eyebrow={type && tNav("resources")}
+        intro={type ? undefined : t("intro")}
       >
         {types.length > 1 && (
           <FilterNav
             label={t("filters")}
             prefix={t("filterBy")}
             items={[
-              { name: t("all"), href: "/ressources", active: !activeType },
-              ...types.map((type) => ({
-                name: t(`types.${type}`),
-                href: getAlternates(type)[locale],
-                active: type === activeType,
+              { name: t("all"), href: "/ressources", active: !type },
+              ...types.map(({ _id, name, slug }) => ({
+                name,
+                href: getResourceListHref(1, slug),
+                active: _id === type?._id,
               })),
             ]}
           />
@@ -161,17 +146,7 @@ export async function ResourceList(params: Params) {
         {resources.length > 0 ? (
           <div data-reveal="stagger" className="grid gap-4 md:gap-6 lg:grid-cols-2">
             {resources.map((resource) => (
-              <FileRow
-                key={resource._id}
-                heading="h2"
-                href={{ pathname: "/ressources/[slug]", params: { slug: resource.slug } }}
-                title={resource.title}
-                type={t(`types.${resource.resourceType}`)}
-                date={resource.publishedAt}
-                summary={resource.summary}
-                file={resource.file}
-                downloadable={resource.downloadable}
-              />
+              <ResourceCard key={resource._id} resource={resource} heading="h2" />
             ))}
           </div>
         ) : (
@@ -180,9 +155,7 @@ export async function ResourceList(params: Params) {
         <Pagination
           page={page}
           pageCount={pageCount}
-          getHref={(n) =>
-            getListHref(n, activeType ? resourceTypeSlugs[activeType][locale] : undefined)
-          }
+          getHref={(n) => getResourceListHref(n, type?.slug)}
         />
       </section>
     </>
