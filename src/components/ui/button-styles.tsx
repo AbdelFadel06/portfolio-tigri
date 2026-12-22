@@ -14,6 +14,11 @@ const variants = {
     button: "border border-line-strong bg-white text-ink hover:border-accent",
     circle: "bg-accent text-white",
   },
+  /** Bouton secondaire sur fond vert */
+  onDark: {
+    button: "border border-white/50 text-white hover:border-white hover:bg-white/10",
+    circle: "bg-white text-accent",
+  },
 };
 
 export type ButtonVariant = keyof typeof variants;

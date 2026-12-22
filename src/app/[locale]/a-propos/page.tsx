@@ -6,7 +6,6 @@ import { pageTitleClass } from "@/components/ui/page-header";
 import { RichText } from "@/components/ui/rich-text";
 import { SanityImage } from "@/components/ui/sanity-image";
 import { sectionTitleClass } from "@/components/ui/section-heading";
-import { TitleText } from "@/components/ui/title-text";
 import { buildMetadata } from "@/lib/metadata";
 import { getAboutPage, getSiteSettings } from "@/lib/sanity/queries";
 
@@ -43,7 +42,7 @@ export default async function AboutPage() {
       <section>
         <div className="site-container grid gap-8 pt-10 pb-10 md:pt-20 md:pb-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:gap-x-20">
           <h1 className={pageTitleClass}>
-            <TitleText>{tNav("about")}</TitleText>
+            {tNav("about")}
           </h1>
           {photo && (
             <div className="relative self-start overflow-hidden bg-tint max-lg:max-w-sm lg:col-start-2 lg:row-span-2 lg:row-start-1">
@@ -83,7 +82,7 @@ export default async function AboutPage() {
         <section>
           <div className="site-container flex flex-col gap-8 py-10 md:py-24">
             <h2 className={sectionTitleClass}>
-              <TitleText>{t("skills")}</TitleText>
+              {t("skills")}
             </h2>
             <ul data-reveal="stagger" className="flex flex-wrap gap-3">
               {skills.map(({ _key, name }) => (

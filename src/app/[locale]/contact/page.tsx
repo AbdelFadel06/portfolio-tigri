@@ -4,7 +4,6 @@ import { ContactForm } from "@/components/sections/contact/contact-form";
 import { BreadcrumbJsonLd } from "@/components/seo/json-ld";
 import { PageHeader } from "@/components/ui/page-header";
 import { sectionTitleClass } from "@/components/ui/section-heading";
-import { TitleText } from "@/components/ui/title-text";
 import { Link } from "@/i18n/navigation";
 import { buildMetadata } from "@/lib/metadata";
 import { getSiteIdentity } from "@/lib/site-identity";
@@ -39,7 +38,7 @@ export default async function ContactPage() {
         <div className="grid gap-8 border-t border-line bg-white pt-10 md:pt-16 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
           <div className="flex flex-col items-start gap-4">
             <h2 className={sectionTitleClass}>
-              <TitleText>{t("form.title")}</TitleText>
+              {t("form.title")}
             </h2>
             <p className="text-[17px] leading-relaxed text-muted">{t("form.intro")}</p>
             {site.linkedinUrl && (

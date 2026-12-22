@@ -66,22 +66,17 @@ export type Post = Omit<PostCard, "category"> & {
   related: PostCard[];
 };
 
-export type ResourceType =
-  | "report"
-  | "article"
-  | "guide"
-  | "presentation"
-  | "other";
-
 export type ResourceCard = {
   _id: string;
   title: string;
   slug: string;
   summary: string | null;
   publishedAt: string;
-  resourceType: ResourceType;
-  downloadable: boolean;
-  file: SanityFile;
+  category: Category | null;
+  /** Le fichier, ou le lien vers la publication */
+  url: string;
+  /** Absent quand la ressource est un lien */
+  file: Pick<SanityFile, "extension" | "size"> | null;
 };
 
 export type Resource = ResourceCard & {

@@ -1,9 +1,10 @@
 import type { ReactNode } from "react";
-import { TitleText } from "./title-text";
 
 type Props = {
   eyebrow?: string | null;
   title: string;
+  /** Phrase sous le titre */
+  intro?: string;
   /** Bouton « Tout voir », à droite du titre sur grand écran */
   action?: ReactNode;
   centered?: boolean;
@@ -12,7 +13,7 @@ type Props = {
 export const sectionTitleClass =
   "display text-[32px] leading-[1.15] text-balance md:text-[40px]";
 
-export function SectionHeading({ eyebrow, title, action, centered }: Props) {
+export function SectionHeading({ eyebrow, title, intro, action, centered }: Props) {
   return (
     <div
       data-reveal
@@ -20,9 +21,8 @@ export function SectionHeading({ eyebrow, title, action, centered }: Props) {
     >
       <div className="flex max-w-200 flex-col gap-3 md:gap-4">
         {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-        <h2 className={sectionTitleClass}>
-          <TitleText>{title}</TitleText>
-        </h2>
+        <h2 className={sectionTitleClass}>{title}</h2>
+        {intro && <p className="text-lg leading-relaxed text-muted">{intro}</p>}
       </div>
       {action}
     </div>

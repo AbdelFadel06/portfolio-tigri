@@ -1,14 +1,13 @@
-import { ArrowLeft, Download, ExternalLink, FileText } from "lucide-react";
+import { ArrowLeft, FileText, Link2 } from "lucide-react";
 import { notFound } from "next/navigation";
 import type { Locale } from "next-intl";
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import { AlternateLinks } from "@/components/layout/alternate-links";
 import { BreadcrumbJsonLd } from "@/components/seo/json-ld";
-import { buttonClass } from "@/components/ui/button-styles";
-import { formatFileMeta } from "@/components/ui/file-row";
+import { ConsultLink, formatFileMeta } from "@/components/ui/file-row";
+import { PdfViewer } from "@/components/ui/pdf-viewer";
 import { ShareLinks } from "@/components/ui/share-links";
 import { TextLink } from "@/components/ui/text-link";
-import { TitleText } from "@/components/ui/title-text";
 import type { Href } from "@/i18n/navigation";
 import { absoluteUrl, buildMetadata } from "@/lib/metadata";
 import { getResource, getResourceSlugs } from "@/lib/sanity/queries";
@@ -66,8 +65,9 @@ export default async function ResourcePage({ params }: Props) {
   const resource = await getResource(locale, slug);
   if (!resource) notFound();
 
-  const { title, summary, file, downloadable } = resource;
-  const url = absoluteUrl(locale, getResourceHref(slug));
+  const { title, summary, file, url } = resource;
+  const Icon = file ? FileText : Link2;
+  const pageUrl = absoluteUrl(locale, getResourceHref(slug));
 
   return (
     <>
@@ -78,14 +78,14 @@ export default async function ResourcePage({ params }: Props) {
           { name: title, href: getResourceHref(slug) },
         ]}
       />
-      <article className="mx-auto flex max-w-196 flex-col gap-8 px-5 pt-6 pb-12 md:gap-10 md:px-8 md:pt-14 md:pb-20">
+      <article className="mx-auto flex max-w-216 flex-col gap-7 px-5 pt-6 pb-12 md:gap-8 md:px-8 md:pt-12 md:pb-20">
         <TextLink href="/ressources">
           <ArrowLeft size={16} aria-hidden="true" className="mr-2" />
           {t("backToList")}
         </TextLink>
         <header className="flex flex-col gap-5">
           <p className="flex items-center gap-2.5 text-sm text-subtle">
-            <FileText
+            <Icon
               size={20}
               strokeWidth={1.6}
               aria-hidden="true"
@@ -93,52 +93,37 @@ export default async function ResourcePage({ params }: Props) {
             />
             {formatFileMeta(format, {
               file,
-              type: t(`types.${resource.resourceType}`),
+              type: resource.category?.name,
               date: resource.publishedAt,
             })}
           </p>
-          <h1 className="display text-[36px] leading-[1.12] text-balance md:text-[56px]">
-            <TitleText>{title}</TitleText>
+          <h1 className="display text-[30px] leading-[1.15] text-balance md:text-[44px]">
+            {title}
           </h1>
           {summary && (
-            <p className="text-lg leading-relaxed whitespace-pre-line text-muted">
+            <p className="leading-relaxed whitespace-pre-line text-muted md:text-lg">
               {summary}
             </p>
           )}
         </header>
-        <div className="flex flex-col gap-3 border-t border-line pt-8 sm:flex-row sm:flex-wrap">
-          <a
-            href={file.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={t("openLabel")}
-            className={buttonClass("accent")}
-          >
-            {t("open")}
-            <span
-              aria-hidden="true"
-              className="flex size-9 shrink-0 items-center justify-center rounded-full bg-white text-accent"
-            >
-              <ExternalLink size={17} />
-            </span>
-          </a>
-          {downloadable && (
-            <a
-              // ?dl force le téléchargement au lieu de l'ouverture dans le navigateur
-              href={`${file.url}?dl=`}
-              className={buttonClass("outline")}
-            >
-              {t("download")}
-              <span
-                aria-hidden="true"
-                className="flex size-9 shrink-0 items-center justify-center rounded-full bg-accent text-white"
-              >
-                <Download size={17} />
-              </span>
-            </a>
-          )}
-        </div>
-        <ShareLinks url={url} title={title} />
+        <ShareLinks url={pageUrl} title={title} compact />
+        {/* Le document s'affiche ici ; une publication parue ailleurs s'ouvre sur son site */}
+        {file?.extension === "pdf" ? (
+          <PdfViewer
+            url={url}
+            labels={{
+              label: t("viewer.label", { title }),
+              loading: t("viewer.loading"),
+              error: t("viewer.error"),
+              open: t("viewer.open"),
+              pages: t.raw("viewer.pages") as string,
+            }}
+          />
+        ) : (
+          <div className="flex border-t border-line pt-8">
+            <ConsultLink url={url} title={title} />
+          </div>
+        )}
       </article>
     </>
   );

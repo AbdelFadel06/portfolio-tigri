@@ -50,14 +50,17 @@ type Props = {
   /** Sur-titre : celui de l'accueil par défaut, aucun avec null */
   eyebrow?: string | null;
   className?: string;
+  /** Ancre, visée par le bouton du hero */
+  id?: string;
 };
 
-export function Expertise({ title, items, eyebrow, className }: Props) {
+export function Expertise({ title, items, eyebrow, className, id }: Props) {
   const t = useTranslations("Home");
 
   return (
     <section
-      className={`site-container flex flex-col gap-8 md:gap-12 ${className ?? "py-14 md:pt-32 md:pb-24"}`}
+      id={id}
+      className={`site-container flex scroll-mt-20 flex-col gap-8 md:gap-12 ${className ?? "bg-tint pt-9 pb-12 md:pt-20 md:pb-24"}`}
     >
       <SectionHeading
         eyebrow={eyebrow === undefined ? t("expertise.eyebrow") : eyebrow}

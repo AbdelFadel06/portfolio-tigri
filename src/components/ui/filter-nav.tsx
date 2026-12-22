@@ -1,8 +1,9 @@
 "use client";
 
 import { Check, ChevronDown } from "lucide-react";
-import { useEffect, useRef } from "react";
-import { Link, usePathname, type Href } from "@/i18n/navigation";
+import { useRef } from "react";
+import { Link, type Href } from "@/i18n/navigation";
+import { useCloseDetails } from "./use-close-details";
 
 export type FilterItem = { name: string; href: Href; active: boolean };
 
@@ -21,33 +22,8 @@ type Props = {
  */
 export function FilterNav({ label, prefix, items }: Props) {
   const ref = useRef<HTMLDetailsElement>(null);
-  const pathname = usePathname();
   const current = items.find(({ active }) => active) ?? items[0];
-
-  useEffect(() => {
-    const details = ref.current;
-    if (details) details.open = false;
-  }, [pathname]);
-
-  useEffect(() => {
-    const close = (event: Event) => {
-      const details = ref.current;
-      if (!details?.open) return;
-      if (event instanceof KeyboardEvent) {
-        if (event.key !== "Escape") return;
-        details.open = false;
-        details.querySelector("summary")?.focus();
-      } else if (!details.contains(event.target as Node)) {
-        details.open = false;
-      }
-    };
-    document.addEventListener("click", close);
-    document.addEventListener("keydown", close);
-    return () => {
-      document.removeEventListener("click", close);
-      document.removeEventListener("keydown", close);
-    };
-  }, []);
+  useCloseDetails(ref);
 
   return (
     <nav aria-label={label}>

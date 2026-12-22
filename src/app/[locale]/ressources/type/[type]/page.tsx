@@ -3,8 +3,7 @@ import {
   getResourceListMetadata,
   ResourceList,
 } from "@/components/sections/resources/resource-list";
-import { resourceTypes, resourceTypeSlugs } from "@/lib/resource-types";
-import { getResources } from "@/lib/sanity/queries";
+import { getResourceCategories } from "@/lib/sanity/queries";
 
 type Props = PageProps<"/[locale]/ressources/type/[type]">;
 
@@ -13,11 +12,8 @@ export async function generateStaticParams({
 }: {
   params: { locale: string };
 }) {
-  const locale = params.locale as Locale;
-  const resources = await getResources(locale);
-  return resourceTypes
-    .filter((type) => resources.some(({ resourceType }) => resourceType === type))
-    .map((type) => ({ type: resourceTypeSlugs[type][locale] }));
+  const types = await getResourceCategories(params.locale as Locale);
+  return types.map(({ slug }) => ({ type: slug }));
 }
 
 export async function generateMetadata({ params }: Props) {

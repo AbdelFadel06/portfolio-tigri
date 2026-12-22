@@ -12,19 +12,21 @@ export function Testimonials({
   testimonials: Testimonial[];
 }) {
   const t = useTranslations("Home");
+  const tPage = useTranslations("Testimonials");
 
+  // Même présentation que la page Témoignages : le titre, puis la phrase d'introduction
   return (
-    <section className="site-container flex flex-col gap-6 py-10 md:gap-10 md:py-24">
-      <SectionHeading centered eyebrow={t("testimonials.eyebrow")} title={title} />
+    <section className="site-container flex flex-col gap-8 bg-tint py-12 md:gap-12 md:py-24">
+      <SectionHeading centered title={title} intro={tPage("intro")} />
       <div data-reveal>
         <Carousel
-        label={title}
-        previousLabel={t("testimonials.previous")}
-        nextLabel={t("testimonials.next")}
-      >
-        {testimonials.map((testimonial) => (
-          <TestimonialCard key={testimonial._id} testimonial={testimonial} />
-        ))}
+          label={title}
+          previousLabel={t("testimonials.previous")}
+          nextLabel={t("testimonials.next")}
+        >
+          {testimonials.map((testimonial) => (
+            <TestimonialCard key={testimonial._id} testimonial={testimonial} />
+          ))}
         </Carousel>
       </div>
     </section>

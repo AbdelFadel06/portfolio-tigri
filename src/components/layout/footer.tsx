@@ -1,14 +1,13 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { ButtonLink } from "@/components/ui/button-link";
-import { TitleText } from "@/components/ui/title-text";
 import { Link } from "@/i18n/navigation";
 import { getNavItems } from "@/lib/nav-items";
 import { getSiteIdentity } from "@/lib/site-identity";
 import { LanguageSwitcher } from "./language-switcher";
 
 const linkClass =
-  "display flex min-h-11 items-center text-lg text-white transition-colors duration-200 hover:text-on-accent md:text-xl";
-const columnTitle = "mb-2 text-xs font-semibold text-on-dark";
+  "flex min-h-11 items-center text-[15px] text-ink transition-colors duration-200 hover:text-accent md:min-h-10";
+const columnTitle = "mb-2 text-sm font-semibold text-accent";
 
 export async function Footer() {
   const locale = await getLocale();
@@ -25,12 +24,13 @@ export async function Footer() {
   const hasSocial = socialLinks.some(({ url }) => url);
 
   return (
-    <footer className="site-container pb-5 md:pb-(--frame-pad)">
-      <div className="flex flex-col gap-10 bg-ink px-5 pt-10 pb-6 text-on-dark md:gap-14 md:px-12 md:pt-16">
+    <footer className="site-container">
+      <div className="flex flex-col gap-10 border-t border-line pt-12 pb-6 md:gap-12 md:pt-16">
         <div className="flex flex-wrap items-start justify-between gap-x-16 gap-y-10">
-          <div className="flex max-w-90 flex-col items-start gap-5">
-            <p className="text-[15px] leading-relaxed">{site.jobTitle}</p>
-            <ButtonLink href="/contact" variant="light">
+          <div className="flex max-w-90 flex-col items-start gap-4">
+            <p className="display text-2xl">{site.name}</p>
+            <p className="text-[15px] leading-relaxed text-muted">{site.jobTitle}</p>
+            <ButtonLink href="/contact" className="mt-2">
               {t("contactMe")}
             </ButtonLink>
           </div>
@@ -73,32 +73,25 @@ export async function Footer() {
             )}
           </div>
         </div>
-        {/* Grand nom en bas du site, comme une signature */}
-        <div className="@container" aria-hidden="true">
-          <p className="display text-[11cqi] leading-[1] whitespace-nowrap text-white">
-            <TitleText dotClassName="text-accent-bright">{site.name}</TitleText>
-          </p>
-        </div>
-        <div className="flex flex-col gap-x-6 gap-y-2 border-t border-line-dark pt-6 text-sm md:flex-row md:flex-wrap md:items-center md:justify-between">
+        <div className="flex flex-col gap-x-6 gap-y-2 border-t border-line pt-6 text-sm text-muted md:flex-row md:flex-wrap md:items-center md:justify-between">
           <span>
             © {new Date().getFullYear()} {site.name}
           </span>
           <div className="flex flex-wrap items-center gap-x-6">
             <Link
               href="/confidentialite"
-              className="flex min-h-11 items-center underline transition-colors duration-200 hover:text-white"
+              className="flex min-h-11 items-center underline transition-colors duration-200 hover:text-accent"
             >
               {t("privacy")}
             </Link>
             <Link
               href="/mentions-legales"
-              className="flex min-h-11 items-center underline transition-colors duration-200 hover:text-white"
+              className="flex min-h-11 items-center underline transition-colors duration-200 hover:text-accent"
             >
               {t("legalNotice")}
             </Link>
             <div className="py-2">
               <LanguageSwitcher
-                tone="dark"
                 label={tLang("label")}
                 localeLabels={{ fr: tLang("fr"), en: tLang("en") }}
               />

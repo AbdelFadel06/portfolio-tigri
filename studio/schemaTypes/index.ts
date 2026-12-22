@@ -1,5 +1,5 @@
 import type { SchemaTypeDefinition } from "sanity";
-import { category } from "./documents/category";
+import { category, resourceCategory } from "./documents/category";
 import { legalPage } from "./documents/legal-page";
 import { post } from "./documents/post";
 import { resource } from "./documents/resource";
@@ -18,6 +18,7 @@ export const schemaTypes: SchemaTypeDefinition[] = [
   post,
   category,
   resource,
+  resourceCategory,
   testimonial,
   legalPage,
   imageWithAlt,

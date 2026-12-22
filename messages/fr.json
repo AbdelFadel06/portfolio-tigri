@@ -32,7 +32,6 @@
   },
   "Home": {
     "welcome": "Bienvenue sur mon espace professionnel",
-    "seeNews": "Voir mes actualités",
     "expertise": {
       "eyebrow": "Domaines d'expertise",
       "title": "Ce que j'apporte à vos projets",
@@ -53,8 +52,7 @@
       "all": "Toutes les publications"
     },
     "testimonials": {
-      "eyebrow": "Témoignages",
-      "title": "Ils ont travaillé avec moi",
+      "title": "Témoignages",
       "previous": "Témoignages précédents",
       "next": "Témoignages suivants"
     },
@@ -65,30 +63,27 @@
       "eyebrow": "Travaillons ensemble",
       "title": "Un projet, une mission, une collaboration ?",
       "text": "Écrivez-moi : je vous réponds dans les meilleurs délais."
-    }
+    },
+    "discoverExpertise": "Découvrir mes domaines d'expertise"
   },
   "Resources": {
-    "intro": "Rapports, articles, guides et supports de présentation.",
+    "intro": "Publications, analyses et ressources professionnelles, à consulter librement.",
     "empty": "Aucune ressource pour le moment.",
     "filters": "Filtrer par type de document",
     "filterBy": "Type",
     "all": "Toutes",
-    "types": {
-      "report": "Rapport",
-      "article": "Article",
-      "guide": "Guide méthodologique",
-      "presentation": "Support de présentation",
-      "other": "Autre document"
-    },
-    "download": "Télécharger",
-    "view": "Consulter",
-    "downloadLabel": "Télécharger : {title}",
-    "viewLabel": "Consulter : {title} (nouvel onglet)",
-    "consult": "Consulter cette ressource",
-    "consultLabel": "Consulter cette ressource : {title}",
-    "open": "Consulter le document",
-    "openLabel": "Consulter le document (nouvel onglet)",
-    "backToList": "Toutes les publications"
+    "consult": "Consulter",
+    "consultLabel": "Consulter : {title} (nouvel onglet)",
+    "backToList": "Toutes les publications",
+    "shareLabel": "Partager : {title}",
+    "consultPageLabel": "Consulter : {title}",
+    "viewer": {
+      "label": "Document : {title}",
+      "loading": "Chargement du document…",
+      "error": "Le document n'a pas pu s'afficher ici.",
+      "open": "Ouvrir dans un nouvel onglet",
+      "pages": "Nombre de pages : {count}"
+    }
   },
   "About": {
     "expertise": "Mes domaines d'intervention",
@@ -106,7 +101,7 @@
     "related": "Publications similaires"
   },
   "Testimonials": {
-    "intro": "Ils témoignent de leur expérience à mes côtés.",
+    "intro": "Ils témoignent de leur expérience.",
     "empty": "Aucun témoignage publié pour le moment.",
     "form": {
       "title": "Laisser un témoignage",

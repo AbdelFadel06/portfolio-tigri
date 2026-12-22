@@ -75,6 +75,7 @@ export const structure: StructureResolver = (S) =>
       byLanguage(S, "post", "Actualités", DocumentTextIcon, "publishedAt"),
       S.documentTypeListItem("category").title("Catégories").icon(TagIcon),
       byLanguage(S, "resource", "Publications et ressources", DocumentPdfIcon, "publishedAt"),
+      S.documentTypeListItem("resourceCategory").title("Types de publications").icon(TagIcon),
       S.documentTypeListItem("testimonial").title("Témoignages").icon(CommentIcon),
       S.divider(),
       byLanguage(S, "legalPage", "Pages légales", BookIcon),

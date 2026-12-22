@@ -3,8 +3,7 @@ import {
   getResourceListMetadata,
   ResourceList,
 } from "@/components/sections/resources/resource-list";
-import { resourceTypes, resourceTypeSlugs } from "@/lib/resource-types";
-import { getResources, RESOURCES_PER_PAGE } from "@/lib/sanity/queries";
+import { getResourceCategories, getResources, RESOURCES_PER_PAGE } from "@/lib/sanity/queries";
 
 type Props = PageProps<"/[locale]/ressources/type/[type]/page/[page]">;
 
@@ -14,12 +13,15 @@ export async function generateStaticParams({
   params: { locale: string };
 }) {
   const locale = params.locale as Locale;
-  const resources = await getResources(locale);
-  return resourceTypes.flatMap((type) => {
-    const count = resources.filter(({ resourceType }) => resourceType === type).length;
+  const [resources, types] = await Promise.all([
+    getResources(locale),
+    getResourceCategories(locale),
+  ]);
+  return types.flatMap(({ _id, slug }) => {
+    const count = resources.filter(({ category }) => category?._id === _id).length;
     const pageCount = Math.ceil(count / RESOURCES_PER_PAGE);
     return Array.from({ length: Math.max(pageCount - 1, 0) }, (_, index) => ({
-      type: resourceTypeSlugs[type][locale],
+      type: slug,
       page: String(index + 2),
     }));
   });

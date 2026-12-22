@@ -50,16 +50,32 @@ const postCard = `{
   coverImage
 }`;
 
-const resourceCard = `{
+// Sans adresse anglaise, la catégorie garde son adresse française
+const category = `{
+  _id,
+  ${t("name")},
+  "slug": select(
+    $locale == "en" => coalesce(slug.en.current, slug.fr.current),
+    slug.fr.current
+  )
+}`;
+
+// Un fichier, ou à défaut un lien vers une publication parue ailleurs
+const resourceFields = `
   _id,
   title,
   "slug": slug.current,
   summary,
   publishedAt,
-  resourceType,
-  "downloadable": downloadable != false,
-  "file": file.asset->{ url, extension, size }
+  "category": category->${category},
+  "url": coalesce(file.asset->url, link),
+  "file": file.asset->{ extension, size }`;
+
+const resourceCard = `{${resourceFields}
 }`;
+
+const resourceFilter = `_type == "resource" && language == $locale
+  && defined(slug.current) && (defined(file.asset) || defined(link))`;
 
 // La citation traduite si elle existe, sinon l'original avec sa langue
 const testimonialCard = `{
@@ -97,7 +113,7 @@ const homeQuery = `{
   "posts": *[_type == "post" && language == $locale && defined(slug.current)]
     | order(publishedAt desc, _createdAt desc)[0...3]${postCard},
   "resources": *[
-    _type == "resource" && language == $locale && featured == true && defined(file.asset)
+    ${resourceFilter} && featured == true
   ] | order(publishedAt desc)[0...3]${resourceCard},
   "testimonials": *[_type == "testimonial"]
     | order(_createdAt desc)[0...6]${testimonialCard}
@@ -127,16 +143,6 @@ export const getAboutPage = cache((locale: Locale) =>
   sanityFetch<AboutPage>(aboutQuery, { locale }, ["aboutPage", "homePage"]),
 );
 
-// Sans adresse anglaise, la catégorie garde son adresse française
-const category = `{
-  _id,
-  ${t("name")},
-  "slug": select(
-    $locale == "en" => coalesce(slug.en.current, slug.fr.current),
-    slug.fr.current
-  )
-}`;
-
 /** Catégories ayant au moins une actualité dans cette langue */
 export const getCategories = cache((locale: Locale) =>
   sanityFetch<(Category & { slugs: LocalizedSlugs; count: number })[]>(
@@ -155,40 +161,48 @@ export const getCategories = cache((locale: Locale) =>
   ),
 );
 
+/** Types de publications ayant au moins une ressource dans cette langue */
+export const getResourceCategories = cache((locale: Locale) =>
+  sanityFetch<(Category & { slugs: LocalizedSlugs })[]>(
+    `*[_type == "resourceCategory" && defined(slug.fr.current)]{
+      ...${category},
+      "slugs": {
+        "fr": slug.fr.current,
+        "en": coalesce(slug.en.current, slug.fr.current)
+      },
+      "count": count(*[${resourceFilter} && category._ref == ^._id])
+    }[count > 0] | order(name asc)`,
+    { locale },
+    ["resourceCategory", "resource"],
+  ),
+);
+
 export const getResources = cache((locale: Locale) =>
   sanityFetch<ResourceCard[]>(
-    `*[_type == "resource" && language == $locale && defined(file.asset)]
+    `*[${resourceFilter}]
       | order(publishedAt desc, _createdAt desc)${resourceCard}`,
     { locale },
-    ["resource"],
+    ["resource", "resourceCategory"],
   ),
 );
 
 export const getResourceSlugs = (locale: Locale) =>
   sanityFetch<string[]>(
-    `*[_type == "resource" && language == $locale && defined(slug.current) && defined(file.asset)].slug.current`,
+    `*[${resourceFilter}].slug.current`,
     { locale },
     ["resource"],
   );
 
 export const getResource = cache((locale: Locale, slug: string) =>
   sanityFetch<Resource | null>(
-    `*[_type == "resource" && language == $locale && slug.current == $slug && defined(file.asset)][0]{
-      _id,
+    `*[${resourceFilter} && slug.current == $slug][0]{${resourceFields},
       _updatedAt,
-      title,
-      "slug": slug.current,
-      summary,
-      publishedAt,
-      resourceType,
-      "downloadable": downloadable != false,
-      "file": file.asset->{ url, extension, size },
       "translationSlug": *[
         _type == "translation.metadata" && references(^._id)
       ][0].translations[language != $locale][0].value->slug.current
     }`,
     { locale, slug },
-    ["resource", "translation.metadata"],
+    ["resource", "resourceCategory", "translation.metadata"],
   ),
 );
 
@@ -249,7 +263,7 @@ export const getSitemapData = () =>
       "posts": *[_type == "post" && defined(slug.current) && language in ["fr", "en"]]{
         _id, language, "slug": slug.current, _updatedAt
       },
-      "resources": *[_type == "resource" && defined(slug.current) && defined(file.asset) && language in ["fr", "en"]]{
+      "resources": *[_type == "resource" && defined(slug.current) && (defined(file.asset) || defined(link)) && language in ["fr", "en"]]{
         _id, language, "slug": slug.current, _updatedAt
       },
       "translations": *[_type == "translation.metadata"]{ "ids": translations[].value._ref }
