@@ -22,7 +22,7 @@ export function TestimonialCard({ testimonial }: { testimonial: Testimonial }) {
       </svg>
       <blockquote
         lang={quoteLanguage}
-        className="text-lg leading-[1.6] font-medium whitespace-pre-line md:text-xl"
+        className="text-lg leading-[1.65] whitespace-pre-line md:text-[21px]"
       >
         {quote}
       </blockquote>
@@ -39,14 +39,14 @@ export function TestimonialCard({ testimonial }: { testimonial: Testimonial }) {
         ) : (
           <span
             aria-hidden="true"
-            className="display flex size-14 shrink-0 items-center justify-center rounded-full bg-accent text-[22px] text-white"
+            className="flex size-14 shrink-0 items-center justify-center rounded-full bg-accent text-lg font-semibold text-white"
           >
             {getInitials(name)}
           </span>
         )}
         <div className="flex flex-col gap-1">
-          <p className="display text-xl">{name}</p>
-          <p className="text-xs font-semibold text-subtle">
+          <p className="text-lg font-semibold">{name}</p>
+          <p className="text-sm text-subtle">
             {[role, organization].filter(Boolean).join(" · ")}
           </p>
         </div>

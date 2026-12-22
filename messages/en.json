@@ -32,7 +32,6 @@
   },
   "Home": {
     "welcome": "Welcome to my professional space",
-    "seeNews": "See my news",
     "expertise": {
       "eyebrow": "Areas of expertise",
       "title": "What I bring to your projects",
@@ -53,8 +52,7 @@
       "all": "All publications"
     },
     "testimonials": {
-      "eyebrow": "Testimonials",
-      "title": "They have worked with me",
+      "title": "Testimonials",
       "previous": "Previous testimonials",
       "next": "Next testimonials"
     },
@@ -65,30 +63,19 @@
       "eyebrow": "Let's work together",
       "title": "A project, an assignment, a collaboration?",
       "text": "Write to me: I will reply as soon as possible."
-    }
+    },
+    "discoverExpertise": "Discover my areas of expertise"
   },
   "Resources": {
-    "intro": "Reports, articles, guides and presentations.",
+    "intro": "Publications, analyses and professional resources, free to view.",
     "empty": "No resources yet.",
     "filters": "Filter by document type",
     "filterBy": "Type",
     "all": "All",
-    "types": {
-      "report": "Report",
-      "article": "Article",
-      "guide": "Methodology guide",
-      "presentation": "Presentation",
-      "other": "Other document"
-    },
-    "download": "Download",
-    "view": "View",
-    "downloadLabel": "Download: {title}",
-    "viewLabel": "View: {title} (new tab)",
-    "consult": "View this resource",
-    "consultLabel": "View this resource: {title}",
-    "open": "Open the document",
-    "openLabel": "Open the document (new tab)",
-    "backToList": "All publications"
+    "consult": "View",
+    "consultLabel": "View: {title} (new tab)",
+    "backToList": "All publications",
+    "shareLabel": "Share: {title}"
   },
   "About": {
     "expertise": "My areas of intervention",
@@ -106,7 +93,7 @@
     "related": "Related posts"
   },
   "Testimonials": {
-    "intro": "They share their experience of working with me.",
+    "intro": "They share their experience.",
     "empty": "No testimonials published yet.",
     "form": {
       "title": "Leave a testimonial",
